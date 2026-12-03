@@ -1,0 +1,12 @@
+name = "ct-crowd"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ct-crowd"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+
+# Daily cleanup of anti-spam keys (free tier allows cron triggers)
+[triggers]
+crons = ["17 3 * * *"]

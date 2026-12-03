@@ -1,0 +1,20 @@
+name: Publish crowd data (measured speeds, fix feedback)
+on:
+  schedule: [{ cron: "5 10 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/crowd-export.mjs
+        env: { CROWD_API_URL: "${{ vars.CROWD_API_URL }}" }
+      - run: node scripts/sync-data.mjs
+      - run: |
+          git config user.name "computertech-bot"
+          git config user.email "bot@computertech.co"
+          git add -A data site packages/data/data
+          git diff --cached --quiet || (git commit -m "Daily crowd data export" && git push)

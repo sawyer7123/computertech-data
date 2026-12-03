@@ -24,3 +24,12 @@ Run it by hand: Actions → Refresh Models → Run workflow.
 - `site/llms.txt` and `site/api/`: published to GitHub Pages by `.github/workflows/pages.yml`; copy `llms.txt` to the root of computertech.co too.
 - Publishing steps for beginners: `docs/PUBLISHING-FOR-BEGINNERS.md`.
 - After editing anything in `data/`, run `node scripts/sync-data.mjs` (CI does this for the site copy).
+
+## Crowdsourced data: measured GPU speeds and verified fixes
+
+Two datasets that only exist because people (and agents) report back from real machines:
+
+- `data/measured-speeds.json`: real tokens/sec from the in-browser "Benchmark my GPU" on the [checker](https://computertech.co/tools/can-my-pc-run-it/) (WebGPU, small fixed model, per GPU and OS, outliers rejected).
+- `data/fix-feedback.json`: "did this fix work?" votes from the [error fixer](https://computertech.co/tools/error-code-fixer/) and from agents, as success rates per error, OS and GPU family. The fixes themselves are in `data/error-fixes.json`.
+- Writes go to a free Cloudflare Worker + D1 database (`workers/crowd`, see its README). Only coarse, anonymous fields are stored; no IP, account or device ID. `scripts/crowd-export.mjs` publishes aggregates daily via `.github/workflows/crowd-export.yml` (needs repo variable `CROWD_API_URL`).
+- MCP tools: `measured_speed`, `fix_success_rate`, `report_fix_result`.

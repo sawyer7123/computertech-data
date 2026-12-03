@@ -1,0 +1,11 @@
+{
+  "name": "computertech-crowd",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen": "node gen-lists.mjs",
+    "test": "node --test test/*.test.mjs",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": { "wrangler": "^4.0.0" }
+}
