@@ -1,0 +1,17 @@
+# computertech.co
+
+> Free tools and data for choosing and running AI: model price and benchmark leaderboard, API cost calculators, "Can my PC run it?" GPU checker, error-code fixer. Data is updated daily and free to cite with a link to computertech.co.
+
+## Data (JSON, free, no key)
+- [AI model leaderboard + API prices](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/models.json): price per 1M tokens, context, benchmarks, release dates
+- [GPU database](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/gpus.json): VRAM and memory bandwidth for 100+ GPUs and chips
+- [Local model requirements](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/local-models.json): VRAM needs for LLM, image, video, speech models
+
+## For AI agents
+- MCP server: `npx -y computertech-mcp` (tools: list_ai_models, estimate_api_cost, cheapest_models, can_gpu_run_model, what_can_gpu_run)
+- CLI: `npx can-i-run-it gpu "RTX 3060"`
+- Source: https://github.com/sawyer7123/computertech-data
+
+## Tools
+- [Can my PC run it?](https://computertech.co/can-my-pc-run-it/): local AI model checker
+- [Which AI is smartest for the money?](https://computertech.co/): model leaderboard

@@ -1,0 +1,15 @@
+{
+  "name": "can-i-run-it",
+  "version": "0.1.0",
+  "description": "Terminal checker: can your GPU run that local AI model? Llama, Qwen, Gemma, SDXL, FLUX, Wan and more. By computertech.co.",
+  "type": "module",
+  "bin": { "can-i-run-it": "bin/can-i-run-it.js" },
+  "files": ["bin", "README.md"],
+  "license": "MIT",
+  "homepage": "https://computertech.co/can-my-pc-run-it/",
+  "repository": { "type": "git", "url": "git+https://github.com/sawyer7123/computertech-data.git", "directory": "packages/can-i-run-it" },
+  "keywords": ["gpu", "vram", "llm", "ollama", "local-ai", "cli", "stable-diffusion", "flux"],
+  "author": "computertech.co (https://computertech.co)",
+  "engines": { "node": ">=18" },
+  "dependencies": { "computertech-ai-data": "^0.1.0" }
+}

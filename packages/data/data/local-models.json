@@ -1,0 +1,310 @@
+{
+ "updated": "2026-12-03",
+ "source": "https://computertech.co",
+ "models": [
+  {
+   "name": "Gemma 4 E2B",
+   "category": "chat",
+   "q4SizeGB": 2,
+   "totalParamsB": 5.1,
+   "activeParamsB": 5.1,
+   "note": "Google, tiny, runs on phones"
+  },
+  {
+   "name": "Phi-4-mini",
+   "category": "chat",
+   "q4SizeGB": 2.5,
+   "totalParamsB": 3.8,
+   "activeParamsB": 3.8,
+   "note": "Microsoft 3.8B, good on CPU"
+  },
+  {
+   "name": "Gemma 4 E4B",
+   "category": "chat",
+   "q4SizeGB": 4.5,
+   "totalParamsB": 8,
+   "activeParamsB": 8,
+   "note": "Text, image and audio input"
+  },
+  {
+   "name": "Qwen2.5-Coder 7B",
+   "category": "coding",
+   "q4SizeGB": 5,
+   "totalParamsB": 7,
+   "activeParamsB": 7,
+   "note": "Autocomplete in your editor"
+  },
+  {
+   "name": "Llama 3.1 8B",
+   "category": "chat",
+   "q4SizeGB": 5,
+   "totalParamsB": 8,
+   "activeParamsB": 8,
+   "note": "Meta classic, huge ecosystem"
+  },
+  {
+   "name": "LFM2.5-8B-A1B",
+   "category": "chat",
+   "q4SizeGB": 5.2,
+   "totalParamsB": 8.3,
+   "activeParamsB": 1.5,
+   "note": "MoE, built for speed"
+  },
+  {
+   "name": "Gemma 4 12B",
+   "category": "chat",
+   "q4SizeGB": 6.7,
+   "totalParamsB": 12,
+   "activeParamsB": 12,
+   "note": "Best all-rounder under 8 GB"
+  },
+  {
+   "name": "Mellum2.1 12B",
+   "category": "coding",
+   "q4SizeGB": 8.1,
+   "totalParamsB": 12,
+   "activeParamsB": 2.5,
+   "note": "JetBrains coding MoE"
+  },
+  {
+   "name": "Devstral Small 2",
+   "category": "coding",
+   "q4SizeGB": 15,
+   "totalParamsB": 24,
+   "activeParamsB": 24,
+   "note": "Mistral agentic coder"
+  },
+  {
+   "name": "Qwen3.8-27B",
+   "category": "chat",
+   "q4SizeGB": 16.5,
+   "totalParamsB": 27.8,
+   "activeParamsB": 27.8,
+   "note": "Chat, vision, code"
+  },
+  {
+   "name": "Gemma 4 26B-A4B",
+   "category": "chat",
+   "q4SizeGB": 17,
+   "totalParamsB": 26,
+   "activeParamsB": 4,
+   "note": "MoE reasoning, fast"
+  },
+  {
+   "name": "Gemma 4 31B",
+   "category": "chat",
+   "q4SizeGB": 19.5,
+   "totalParamsB": 31,
+   "activeParamsB": 31,
+   "note": "Google's largest open model"
+  },
+  {
+   "name": "Nemotron 3.5 Lightning",
+   "category": "coding",
+   "q4SizeGB": 20,
+   "totalParamsB": 30,
+   "activeParamsB": 3,
+   "note": "NVIDIA agent model, MoE"
+  },
+  {
+   "name": "Qwen3.6-35B-A3B",
+   "category": "chat",
+   "q4SizeGB": 22.1,
+   "totalParamsB": 36,
+   "activeParamsB": 3,
+   "note": "MoE, fine with RAM offload"
+  },
+  {
+   "name": "Llama 3.1 70B",
+   "category": "chat",
+   "q4SizeGB": 40,
+   "totalParamsB": 70,
+   "activeParamsB": 70,
+   "note": "Dense 70B, needs 48 GB"
+  },
+  {
+   "name": "Llama 4 Scout",
+   "category": "chat",
+   "q4SizeGB": 62,
+   "totalParamsB": 109,
+   "activeParamsB": 17,
+   "note": "MoE, 10M context"
+  },
+  {
+   "name": "Qwen3.8-Flash-Next",
+   "category": "chat",
+   "q4SizeGB": 111,
+   "totalParamsB": 125,
+   "activeParamsB": 6,
+   "note": "125B MoE, 6B active"
+  },
+  {
+   "name": "DeepSeek V4-Flash",
+   "category": "chat",
+   "q4SizeGB": 142,
+   "totalParamsB": 284,
+   "activeParamsB": 13,
+   "note": "Frontier-class MoE"
+  },
+  {
+   "name": "FLUX.2 Klein 4B",
+   "category": "image",
+   "vramTiersGB": [
+    8,
+    10,
+    13
+   ],
+   "tierSpeed": [
+    "4-step images, a few seconds",
+    "",
+    ""
+   ],
+   "cpuOk": false,
+   "note": "Black Forest Labs, fast"
+  },
+  {
+   "name": "FLUX 3 Image Klein",
+   "category": "image",
+   "vramTiersGB": [
+    8,
+    12,
+    16
+   ],
+   "tierSpeed": [
+    "INT8 build",
+    "BF16 weights",
+    "BF16 weights"
+   ],
+   "cpuOk": false,
+   "note": "5.6B, newest Klein"
+  },
+  {
+   "name": "SDXL",
+   "category": "image",
+   "vramTiersGB": [
+    8,
+    12,
+    16
+   ],
+   "tierSpeed": [
+    "~20 s/image",
+    "~8 s/image",
+    "~4 s/image"
+   ],
+   "cpuOk": false,
+   "note": "Biggest LoRA library"
+  },
+  {
+   "name": "FLUX.2 Klein 9B",
+   "category": "image",
+   "vramTiersGB": [
+    16,
+    20,
+    24
+   ],
+   "tierSpeed": [
+    "quantized",
+    "",
+    ""
+   ],
+   "cpuOk": false,
+   "note": "Better detail than 4B"
+  },
+  {
+   "name": "FLUX.2 [dev] 32B",
+   "category": "image",
+   "vramTiersGB": [
+    12,
+    16,
+    24
+   ],
+   "tierSpeed": [
+    "GGUF Q4, 60-80 s/image",
+    "40-55 s/image",
+    "12-30 s/image"
+   ],
+   "cpuOk": false,
+   "note": "Top open image quality"
+  },
+  {
+   "name": "Whisper large-v3",
+   "category": "speech",
+   "vramTiersGB": [
+    3,
+    4,
+    6
+   ],
+   "tierSpeed": [
+    "faster than real time",
+    "",
+    ""
+   ],
+   "cpuOk": true,
+   "note": "Speech to text, 99 languages"
+  },
+  {
+   "name": "Wan 2.1 1.3B",
+   "category": "video",
+   "vramTiersGB": [
+    8,
+    12,
+    16
+   ],
+   "tierSpeed": [
+    "480p 5 s clip in ~5 min",
+    "~3 min",
+    "~2 min"
+   ],
+   "cpuOk": false,
+   "note": "Smallest video model"
+  },
+  {
+   "name": "Wan 2.2 5B",
+   "category": "video",
+   "vramTiersGB": [
+    8,
+    12,
+    24
+   ],
+   "tierSpeed": [
+    "480p, light quant",
+    "480p",
+    "720p 24fps"
+   ],
+   "cpuOk": false,
+   "note": "Text or image to video"
+  },
+  {
+   "name": "Wan 2.2 A14B",
+   "category": "video",
+   "vramTiersGB": [
+    12,
+    16,
+    24
+   ],
+   "tierSpeed": [
+    "480p GGUF + offload, ~20 min",
+    "720p FP8, 2-4 min",
+    "720p, 3-5 min"
+   ],
+   "cpuOk": false,
+   "note": "Best open video model you can run"
+  },
+  {
+   "name": "Wan 2.7",
+   "category": "video",
+   "vramTiersGB": [
+    24,
+    32,
+    48
+   ],
+   "tierSpeed": [
+    "up to 4K / 20 s",
+    "",
+    ""
+   ],
+   "cpuOk": false,
+   "note": "Newest, heavy"
+  }
+ ]
+}

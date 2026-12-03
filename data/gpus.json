@@ -1,0 +1,706 @@
+{
+ "updated": "2026-12-03",
+ "source": "https://computertech.co",
+ "gpus": [
+  {
+   "name": "GTX 1060 6GB",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 6,
+   "bandwidthGBs": 192,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1070",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 256,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1070 Ti",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 256,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1080",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 320,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1080 Ti",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 11,
+   "bandwidthGBs": 484,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1650",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 4,
+   "bandwidthGBs": 128,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1660",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 6,
+   "bandwidthGBs": 192,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1660 Super",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 6,
+   "bandwidthGBs": 336,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "GTX 1660 Ti",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 6,
+   "bandwidthGBs": 288,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "RTX 2060",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 6,
+   "bandwidthGBs": 336,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2060 12GB",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 12,
+   "bandwidthGBs": 336,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2060 Super",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2070",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2070 Super",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2080",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2080 Super",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 8,
+   "bandwidthGBs": 496,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2080 Ti",
+   "group": "NVIDIA older (GTX 10/16, RTX 20)",
+   "vramGB": 11,
+   "bandwidthGBs": 616,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3050",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 224,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3060",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 360,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3060 Ti",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3070",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3070 Ti",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 608,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3080",
+   "group": "NVIDIA desktop",
+   "vramGB": 10,
+   "bandwidthGBs": 760,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3080 12GB",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 912,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3080 Ti",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 912,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3090",
+   "group": "NVIDIA desktop",
+   "vramGB": 24,
+   "bandwidthGBs": 936,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 3090 Ti",
+   "group": "NVIDIA desktop",
+   "vramGB": 24,
+   "bandwidthGBs": 1008,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4060",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 272,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4060 Ti 8GB",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 288,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4060 Ti 16GB",
+   "group": "NVIDIA desktop",
+   "vramGB": 16,
+   "bandwidthGBs": 288,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4070",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 504,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4070 Super",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 504,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4070 Ti",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 504,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4070 Ti Super",
+   "group": "NVIDIA desktop",
+   "vramGB": 16,
+   "bandwidthGBs": 672,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4080",
+   "group": "NVIDIA desktop",
+   "vramGB": 16,
+   "bandwidthGBs": 717,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 4090",
+   "group": "NVIDIA desktop",
+   "vramGB": 24,
+   "bandwidthGBs": 1008,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 5060",
+   "group": "NVIDIA desktop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 5060 Ti 16GB",
+   "group": "NVIDIA desktop",
+   "vramGB": 16,
+   "bandwidthGBs": 448,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 5070",
+   "group": "NVIDIA desktop",
+   "vramGB": 12,
+   "bandwidthGBs": 672,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 5070 Ti",
+   "group": "NVIDIA desktop",
+   "vramGB": 16,
+   "bandwidthGBs": 896,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 5080",
+   "group": "NVIDIA desktop",
+   "vramGB": 16,
+   "bandwidthGBs": 960,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 5090",
+   "group": "NVIDIA desktop",
+   "vramGB": 32,
+   "bandwidthGBs": 1792,
+   "kind": "desktop"
+  },
+  {
+   "name": "RTX 2060 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 6,
+   "bandwidthGBs": 336,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 2070 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 2080 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 3050 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 4,
+   "bandwidthGBs": 192,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 3060 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 6,
+   "bandwidthGBs": 336,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 3070 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 3070 Ti Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 3080 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 16,
+   "bandwidthGBs": 448,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 3080 Ti Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 16,
+   "bandwidthGBs": 512,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 4050 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 6,
+   "bandwidthGBs": 192,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 4060 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 8,
+   "bandwidthGBs": 256,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 4070 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 8,
+   "bandwidthGBs": 256,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 4080 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 12,
+   "bandwidthGBs": 432,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 4090 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 16,
+   "bandwidthGBs": 576,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 5070 Ti Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 12,
+   "bandwidthGBs": 384,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 5080 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 16,
+   "bandwidthGBs": 896,
+   "kind": "laptop"
+  },
+  {
+   "name": "RTX 5090 Laptop",
+   "group": "NVIDIA laptop",
+   "vramGB": 24,
+   "bandwidthGBs": 896,
+   "kind": "laptop"
+  },
+  {
+   "name": "RX 580",
+   "group": "AMD",
+   "vramGB": 8,
+   "bandwidthGBs": 256,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "RX 5600 XT",
+   "group": "AMD",
+   "vramGB": 6,
+   "bandwidthGBs": 288,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "RX 5700 XT",
+   "group": "AMD",
+   "vramGB": 8,
+   "bandwidthGBs": 448,
+   "kind": "desktop-legacy"
+  },
+  {
+   "name": "RX 6600",
+   "group": "AMD",
+   "vramGB": 8,
+   "bandwidthGBs": 224,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6600 XT",
+   "group": "AMD",
+   "vramGB": 8,
+   "bandwidthGBs": 256,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6650 XT",
+   "group": "AMD",
+   "vramGB": 8,
+   "bandwidthGBs": 280,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6700 XT",
+   "group": "AMD",
+   "vramGB": 12,
+   "bandwidthGBs": 384,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6750 XT",
+   "group": "AMD",
+   "vramGB": 12,
+   "bandwidthGBs": 432,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6800",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 512,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6800 XT",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 512,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6900 XT",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 512,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 6950 XT",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 576,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7600",
+   "group": "AMD",
+   "vramGB": 8,
+   "bandwidthGBs": 288,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7600 XT",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 288,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7700 XT",
+   "group": "AMD",
+   "vramGB": 12,
+   "bandwidthGBs": 432,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7800 XT",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 624,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7900 GRE",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 576,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7900 XT",
+   "group": "AMD",
+   "vramGB": 20,
+   "bandwidthGBs": 800,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 7900 XTX",
+   "group": "AMD",
+   "vramGB": 24,
+   "bandwidthGBs": 960,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 9060 XT 16GB",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 322,
+   "kind": "desktop"
+  },
+  {
+   "name": "RX 9070 XT",
+   "group": "AMD",
+   "vramGB": 16,
+   "bandwidthGBs": 640,
+   "kind": "desktop"
+  },
+  {
+   "name": "Arc B580",
+   "group": "Intel",
+   "vramGB": 12,
+   "bandwidthGBs": 456,
+   "kind": "desktop"
+  },
+  {
+   "name": "Arc A770",
+   "group": "Intel",
+   "vramGB": 16,
+   "bandwidthGBs": 560,
+   "kind": "desktop"
+  },
+  {
+   "name": "Apple M1",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 68,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M1 Pro",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 200,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M1 Max",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 400,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M1 Ultra",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 800,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M2",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 100,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M2 Pro",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 200,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M2 Max",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 400,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M2 Ultra",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 800,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M3",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 100,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M3 Pro",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 150,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M3 Max",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 400,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M4",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 120,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M5",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 153,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M4 Pro",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 273,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M4 Max",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 546,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Apple M3 Ultra",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 819,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "Ryzen AI Max+ 395",
+   "group": "Apple / unified memory",
+   "vramGB": 0,
+   "bandwidthGBs": 256,
+   "kind": "unified-memory"
+  },
+  {
+   "name": "CPU only / integrated",
+   "group": "No graphics card",
+   "vramGB": 0,
+   "bandwidthGBs": 0,
+   "kind": "cpu-only"
+  }
+ ]
+}
