@@ -15,3 +15,6 @@
 ## Tools
 - [Can my PC run it?](https://computertech.co/can-my-pc-run-it/): local AI model checker
 - [Which AI is smartest for the money?](https://computertech.co/): model leaderboard
+- [Measured GPU speeds](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/measured-speeds.json): real tokens/sec per GPU, crowdsourced from browser benchmarks
+- [Fix success rates](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/fix-feedback.json): how often each documented error fix worked, by OS and GPU family
+- [Error fixes](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/error-fixes.json): 269 documented AI/GPU/Python/Windows errors with causes and fixes

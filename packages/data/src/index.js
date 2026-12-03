@@ -101,3 +101,32 @@ export function checkModelId(id, lifecycle, models) {
   if (m) return { id, status: "live", matched: m.name, provider: m.lab, confidence: "high", note: "Listed on the computertech.co leaderboard, which is refreshed daily." };
   return { id, status: "unknown", note: "Not in the lifecycle list or the leaderboard. It may be a typo, a very old ID, or too new. Check the provider's deprecation page.", sources: ["https://docs.anthropic.com/en/docs/about-claude/model-deprecations", "https://platform.openai.com/docs/deprecations", "https://ai.google.dev/gemini-api/docs/deprecations"] };
 }
+
+// ---- Crowdsourced data: measured GPU speeds and fix success rates ----
+export const loadMeasured = (o) => load("measured-speeds.json", o);
+export const loadFixStats = (o) => load("fix-feedback.json", o);
+export const loadErrorFixes = (o) => load("error-fixes.json", o);
+export const loadCrowdConfig = (o) => load("crowd.json", o);
+
+/** Measured tokens/sec for a GPU from real browser runs. */
+export function measuredSpeed(measured, gpuName) {
+  const n = norm(gpuName);
+  const rows = measured.benchmarks.filter((b) => norm(b.gpu) === n);
+  const near = rows.length ? rows : measured.benchmarks.filter((b) => norm(b.gpu).includes(n) || n.split(" ").every((w) => norm(b.gpu).includes(w)));
+  return near;
+}
+
+/** Find a documented error by id or by pasted error text. */
+export function findError(errors, q) {
+  const id = errors.find((e) => e.id === q);
+  if (id) return id;
+  const nq = norm(q);
+  let best = null, bs = 0;
+  for (const e of errors) {
+    let s = 0;
+    for (const a of [e.code, ...(e.aliases || [])]) { const na = norm(a); if (na.length > 4 && (nq.includes(na) || na.includes(nq))) s += 10; }
+    for (const t of new Set(nq.split(" ").filter((t) => t.length > 3))) if (norm(e.code + " " + e.title + " " + (e.aliases || []).join(" ")).includes(t)) s += 1;
+    if (s > bs) { bs = s; best = e; }
+  }
+  return bs >= 3 ? best : null;
+}

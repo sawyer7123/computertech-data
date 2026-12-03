@@ -1,0 +1,5 @@
+{
+  "updated": null,
+  "about": "Real tokens/sec measured in visitors' browsers (WebGPU, WebLLM) on the computertech.co 'Can my PC run it?' checker. Benchmark model is a small fixed model so cards are comparable; use ratios between cards to extrapolate to larger models. Outliers are rejected. No personal data.",
+  "benchmarks": []
+}

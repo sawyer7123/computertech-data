@@ -29,3 +29,8 @@ Claude Code: `claude mcp add computertech -- npx -y computertech-mcp`
 | `list_gpus` / `list_local_models` | Browse the databases |
 
 Data: [sawyer7123/computertech-data](https://github.com/sawyer7123/computertech-data). Web tools: [computertech.co](https://computertech.co). MIT licence; please keep the source link when you cite results.
+
+## Crowdsourced tools
+- `measured_speed`: real tokens/sec for a GPU, measured in visitors' browsers.
+- `fix_success_rate`: documented fix steps for an error plus how often they worked, by OS and GPU family.
+- `report_fix_result`: send back whether a fix worked (anonymous; set `CT_CROWD_API` to override the endpoint).

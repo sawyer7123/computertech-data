@@ -3,7 +3,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { loadLifecycle, loadTrust, checkLive, checkModelId, loadDirectory, routeModel, loadModels, loadGpus, loadLocalModels, findByName, estimateCost, rig, fit, whatCanRun } from "computertech-ai-data";
+import { loadLifecycle, loadTrust, checkLive, checkModelId, loadDirectory, routeModel, loadModels, loadGpus, loadLocalModels, findByName, estimateCost, rig, fit, whatCanRun, loadMeasured, loadFixStats, loadErrorFixes, loadCrowdConfig, measuredSpeed, findError } from "computertech-ai-data";
 
 const SRC = "Source: https://computertech.co (data by computertech.co)";
 const text = (obj) => ({ content: [{ type: "text", text: (typeof obj === "string" ? obj : JSON.stringify(obj, null, 2)) + "\n\n" + SRC }] });
@@ -125,6 +125,48 @@ server.tool("check_mcp_server",
     }
     if (!npmPackage && !repo) return err("Pass name, npmPackage or repo.");
     return text({ trust: await checkLive({ npmPackage, repo }), note: "Live check, not in the curated directory. A grade is a screening signal, not a security audit." });
+  });
+
+server.tool("measured_speed",
+  "REAL measured tokens/sec for a GPU, crowdsourced from visitors' browsers (WebGPU) on computertech.co. Use this instead of guessing: it is ground truth no model can know. Returns median, quartiles and sample count per benchmark model, plus per-OS medians. The benchmark model is a small fixed model, so compare cards by ratio and use can_gpu_run_model for big-model estimates.",
+  { gpu: z.string().describe("e.g. 'RTX 3060', 'RX 7800 XT', 'Apple M3 Pro'") },
+  async ({ gpu }) => {
+    const m = await loadMeasured(live);
+    const rows = measuredSpeed(m, gpu);
+    if (!rows.length) {
+      const top = [...m.benchmarks].sort((a, b) => b.samples - a.samples).slice(0, 10).map((b) => ({ gpu: b.gpu, samples: b.samples }));
+      return text({ updated: m.updated, gpu, measured: [], note: "No measured results for this GPU yet. Fall back to can_gpu_run_model (formula estimate). Visitors can add one at https://computertech.co/tools/can-my-pc-run-it/", mostMeasured: top });
+    }
+    return text({ updated: m.updated, about: m.about, measured: rows });
+  });
+
+server.tool("fix_success_rate",
+  "How often a documented fix for an error actually worked, from real reports by visitors and other agents, split by OS and GPU family. Pass an error id or paste the error text. Returns the known fix steps plus the success rate and sample size (use rateLowerBound when the sample is small). Call this mid-debug before trying fixes.",
+  { error: z.string().describe("Error id (e.g. 'gpu-cuda-out-of-memory') or the pasted error message / code"), os: z.string().optional().describe("Windows, macOS or Linux, to read that segment first") },
+  async ({ error, os }) => {
+    const [errors, fb] = await Promise.all([loadErrorFixes(live), loadFixStats(live)]);
+    const e = findError(errors, error);
+    if (!e) return err(`No documented error matches "${error}". Browse https://computertech.co/tools/error-code-fixer/`);
+    const s = fb.fixes.find((f) => f.errorId === e.id);
+    return text({ error: { id: e.id, title: e.title, tool: e.tool, cause: e.cause, fixes: e.fixes, command: e.cmd },
+      reports: s ? { ...s, preferredSegment: os ? s.byOs?.[os] ?? null : undefined } : { votes: 0, note: "No worked / did-not-work reports yet. Fixes are reviewed but not yet verified by users." },
+      howToHelp: "After the user confirms whether a fix worked, call report_fix_result." });
+  });
+
+server.tool("report_fix_result",
+  "Report back whether a documented fix worked. This is how the success rates in fix_success_rate are built. Only call it after the user (or your own test) confirmed the outcome, once per error. Sends no personal data: just the error id, worked yes/no, and optional coarse OS and GPU family.",
+  { errorId: z.string().describe("The id returned by fix_success_rate"), worked: z.boolean(), os: z.enum(["Windows", "macOS", "Linux", "Other"]).optional(),
+    gpuFamily: z.enum(["nvidia-rtx-50", "nvidia-rtx-40", "nvidia-rtx-30", "nvidia-rtx-20", "nvidia-gtx", "amd-rx-9000", "amd-rx-7000", "amd-rx-6000", "amd-older", "intel-arc", "intel-integrated", "apple-silicon", "none", "unknown"]).optional(),
+    step: z.number().int().min(1).max(12).optional().describe("Which numbered fix step solved it") },
+  async ({ errorId, worked, os, gpuFamily, step }) => {
+    const cfg = await loadCrowdConfig(live);
+    if (!process.env.CT_CROWD_API && !cfg.api) return err("Fix reporting is not switched on yet. Nothing was sent.");
+    const api = (process.env.CT_CROWD_API || cfg.api).replace(/\/$/, "");
+    try {
+      const r = await fetch(api + "/v1/fix", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ errorId, worked, os, gpuFamily, step, source: "agent" }), signal: AbortSignal.timeout(8000) });
+      const j = await r.json().catch(() => ({}));
+      return r.ok ? text({ recorded: true }) : err(`Not recorded: ${j.error || r.status}`);
+    } catch (e) { return err("Could not reach the reporting service: " + e.message); }
   });
 
 await server.connect(new StdioServerTransport());
