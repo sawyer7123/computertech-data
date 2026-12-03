@@ -16,6 +16,23 @@ export async function load(name, { live = false } = {}) {
 export const loadModels = (o) => load("models.json", o);
 export const loadGpus = (o) => load("gpus.json", o);
 export const loadLocalModels = (o) => load("local-models.json", o);
+/** Directory of AI APIs and MCP servers, merged with the latest daily health check. */
+export async function loadDirectory(o) {
+  const [d, h] = await Promise.all([load("directory.json", o), load("directory-health.json", o)]);
+  return { updated: d.updated, healthUpdated: h.updated, entries: d.entries.map((e) => ({ ...e, health: h.entries?.[e.id] ? { ...h.entries[e.id], history: undefined } : null })) };
+}
+
+const TIERS = { simple: 40, general: 50, coding: 55, agentic: 58, reasoning: 62 };
+/** Cheapest models that clear the quality bar for a task. Blended price assumes 3:1 input:output. */
+export function routeModel(models, { task = "general", minAaIndex, minContext = 0, openOnly = false, maxBlendedPrice } = {}) {
+  const bar = minAaIndex ?? TIERS[task] ?? 50;
+  const blend = (m) => (3 * m.priceIn + m.priceOut) / 4;
+  const ok = models.filter((m) => m.priceIn != null && (m.bench?.aaIndex ?? 0) >= bar && (m.context ?? 0) >= minContext && (!openOnly || m.open) && (maxBlendedPrice == null || blend(m) <= maxBlendedPrice))
+    .sort((a, b) => blend(a) - blend(b) || b.bench.aaIndex - a.bench.aaIndex);
+  const best = [...models].filter((m) => m.priceIn != null && m.bench?.aaIndex).sort((a, b) => b.bench.aaIndex - a.bench.aaIndex)[0];
+  const fmt = (m) => m && { name: m.name, lab: m.lab, aaIndex: m.bench.aaIndex, blendedPricePer1M: Math.round(blend(m) * 100) / 100, priceInPer1M: m.priceIn, priceOutPer1M: m.priceOut, context: m.context };
+  return { qualityBar: bar, pick: fmt(ok[0]), alternatives: ok.slice(1, 4).map(fmt), strongestAvailable: fmt(best), cascadeTip: ok[0] && best && best.id !== ok[0].id ? `Try ${ok[0].name} first and escalate to ${best.name} only on failure or low confidence.` : undefined };
+}
 
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9.]+/g, " ").trim();
 export function findByName(list, q, key = "name") {

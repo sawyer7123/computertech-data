@@ -3,7 +3,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { loadModels, loadGpus, loadLocalModels, findByName, estimateCost, rig, fit, whatCanRun } from "computertech-ai-data";
+import { loadDirectory, routeModel, loadModels, loadGpus, loadLocalModels, findByName, estimateCost, rig, fit, whatCanRun } from "computertech-ai-data";
 
 const SRC = "Source: https://computertech.co (data by computertech.co)";
 const text = (obj) => ({ content: [{ type: "text", text: (typeof obj === "string" ? obj : JSON.stringify(obj, null, 2)) + "\n\n" + SRC }] });
@@ -88,6 +88,21 @@ server.tool("list_local_models", "List local/open models in the checker (LLMs, i
   async ({ category }) => {
     const { models } = await loadLocalModels(live);
     return text(models.filter((m) => !category || m.category === category));
+  });
+
+server.tool("route_model",
+  "Model router advice: the cheapest AI model that is good enough for a task, from live leaderboard prices. Returns a pick, alternatives, and a cascade tip (cheap first, escalate to the strongest). Use before choosing a model for an agent or pipeline.",
+  { task: z.enum(["simple", "general", "coding", "agentic", "reasoning"]).describe("simple=classification/extraction/summaries, general=chat, coding, agentic=tool use, reasoning=hard problems"), minAaIndex: z.number().optional().describe("Override the quality bar (Artificial Analysis index)"), minContext: z.number().optional().describe("Minimum context window in tokens"), openOnly: z.boolean().optional(), maxBlendedPrice: z.number().optional().describe("Max USD per 1M tokens, 3:1 input:output blend") },
+  async (a) => { const { models, updated } = await loadModels(live); return text({ updated, ...routeModel(models, a), source: "https://computertech.co" }); });
+
+server.tool("find_api_or_mcp",
+  "Directory of AI APIs and MCP servers: auth type, docs, transport and live health (up/down, uptime %, latency from daily checks). Use to discover which tools an agent can connect to and whether they are reachable right now.",
+  { query: z.string().optional().describe("Name or keyword, e.g. 'stripe', 'payments', 'oauth'"), kind: z.enum(["ai-api", "mcp-server"]).optional(), onlyUp: z.boolean().optional() },
+  async ({ query, kind, onlyUp }) => {
+    const d = await loadDirectory(live);
+    const q = query?.toLowerCase();
+    const l = d.entries.filter((e) => (!kind || e.kind === kind) && (!onlyUp || e.health?.status === "up") && (!q || JSON.stringify(e).toLowerCase().includes(q)));
+    return text({ listUpdated: d.updated, healthChecked: d.healthUpdated, count: l.length, entries: l.map(({ checkUrl, ...e }) => e) });
   });
 
 await server.connect(new StdioServerTransport());

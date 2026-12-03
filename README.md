@@ -16,6 +16,7 @@ Run it by hand: Actions → Refresh Models → Run workflow.
 
 ## Packages and agent access (by computertech.co)
 
+- `data/directory.json` + `directory-health.json`: directory of AI APIs and MCP servers; `scripts/check_directory.py` health-checks it daily via `.github/workflows/check-directory.yml`.
 - `data/gpus.json`, `data/local-models.json`: 100+ GPUs and local AI model VRAM needs (powers the "Can my PC run it?" checker).
 - `packages/data` (`computertech-ai-data`): the JSON plus helper functions.
 - `packages/mcp-server` (`computertech-mcp`): MCP server so AI assistants can query pricing, leaderboard and GPU data. `npx -y computertech-mcp`

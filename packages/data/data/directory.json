@@ -1,0 +1,332 @@
+{
+ "updated": "2026-12-03",
+ "note": "Curated list. Auth and URLs are reviewed by hand; 'health' is checked daily by scripts/check_directory.py. A 401/403 response counts as up (server reachable, auth required).",
+ "entries": [
+  {
+   "id": "anthropic",
+   "name": "Anthropic API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.anthropic.com/v1/models",
+   "auth": "api-key (x-api-key header)",
+   "docs": "https://docs.anthropic.com",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "openai",
+   "name": "OpenAI API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.openai.com/v1/models",
+   "auth": "bearer api-key",
+   "docs": "https://platform.openai.com/docs",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "gemini",
+   "name": "Google Gemini API",
+   "kind": "ai-api",
+   "checkUrl": "https://generativelanguage.googleapis.com/v1beta/models",
+   "auth": "api-key (free tier available)",
+   "docs": "https://ai.google.dev",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "mistral",
+   "name": "Mistral API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.mistral.ai/v1/models",
+   "auth": "bearer api-key",
+   "docs": "https://docs.mistral.ai",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "groq",
+   "name": "Groq API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.groq.com/openai/v1/models",
+   "auth": "bearer api-key (free tier)",
+   "docs": "https://console.groq.com/docs",
+   "notes": "OpenAI-compatible",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "openrouter",
+   "name": "OpenRouter",
+   "kind": "ai-api",
+   "checkUrl": "https://openrouter.ai/api/v1/models",
+   "auth": "bearer api-key; model list is public",
+   "docs": "https://openrouter.ai/docs",
+   "notes": "One key, many models",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "together",
+   "name": "Together AI",
+   "kind": "ai-api",
+   "checkUrl": "https://api.together.xyz/v1/models",
+   "auth": "bearer api-key",
+   "docs": "https://docs.together.ai",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "deepseek",
+   "name": "DeepSeek API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.deepseek.com/models",
+   "auth": "bearer api-key",
+   "docs": "https://api-docs.deepseek.com",
+   "notes": "OpenAI-compatible",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "xai",
+   "name": "xAI API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.x.ai/v1/models",
+   "auth": "bearer api-key",
+   "docs": "https://docs.x.ai",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "perplexity",
+   "name": "Perplexity API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.perplexity.ai/chat/completions",
+   "auth": "bearer api-key",
+   "docs": "https://docs.perplexity.ai",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "cohere",
+   "name": "Cohere API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.cohere.com/v1/models",
+   "auth": "bearer api-key (trial key free)",
+   "docs": "https://docs.cohere.com",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "fireworks",
+   "name": "Fireworks AI",
+   "kind": "ai-api",
+   "checkUrl": "https://api.fireworks.ai/inference/v1/models",
+   "auth": "bearer api-key",
+   "docs": "https://docs.fireworks.ai",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "replicate",
+   "name": "Replicate API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.replicate.com/v1/models",
+   "auth": "bearer api-token",
+   "docs": "https://replicate.com/docs",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "huggingface",
+   "name": "Hugging Face Hub API",
+   "kind": "ai-api",
+   "checkUrl": "https://huggingface.co/api/models?limit=1",
+   "auth": "none for public reads; token for inference",
+   "docs": "https://huggingface.co/docs/hub/api",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "elevenlabs",
+   "name": "ElevenLabs API",
+   "kind": "ai-api",
+   "checkUrl": "https://api.elevenlabs.io/v1/models",
+   "auth": "api-key (xi-api-key header)",
+   "docs": "https://elevenlabs.io/docs",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "github-mcp",
+   "name": "GitHub MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://api.githubcopilot.com/mcp/",
+   "auth": "OAuth or personal access token",
+   "docs": "https://github.com/github/github-mcp-server",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "notion-mcp",
+   "name": "Notion MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.notion.com/mcp",
+   "auth": "OAuth",
+   "docs": "https://developers.notion.com/docs/mcp",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "linear-mcp",
+   "name": "Linear MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.linear.app/mcp",
+   "auth": "OAuth",
+   "docs": "https://linear.app/docs/mcp",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "sentry-mcp",
+   "name": "Sentry MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.sentry.dev/mcp",
+   "auth": "OAuth",
+   "docs": "https://docs.sentry.io/product/sentry-mcp/",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "stripe-mcp",
+   "name": "Stripe MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.stripe.com",
+   "auth": "OAuth or restricted API key",
+   "docs": "https://docs.stripe.com/mcp",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "cloudflare-docs-mcp",
+   "name": "Cloudflare Docs MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://docs.mcp.cloudflare.com/mcp",
+   "auth": "none",
+   "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "atlassian-mcp",
+   "name": "Atlassian (Jira/Confluence) MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.atlassian.com/v1/sse",
+   "auth": "OAuth",
+   "docs": "https://www.atlassian.com/platform/remote-mcp-server",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "context7-mcp",
+   "name": "Context7 (library docs) MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.context7.com/mcp",
+   "auth": "none (optional api key for limits)",
+   "docs": "https://github.com/upstash/context7",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "asana-mcp",
+   "name": "Asana MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.asana.com/sse",
+   "auth": "OAuth",
+   "docs": "https://developers.asana.com/docs/using-asanas-mcp-server",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "paypal-mcp",
+   "name": "PayPal MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.paypal.com/mcp",
+   "auth": "OAuth",
+   "docs": "https://developer.paypal.com/tools/mcp-server/",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "canva-mcp",
+   "name": "Canva MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.canva.com/mcp",
+   "auth": "OAuth",
+   "docs": "https://www.canva.dev/docs/connect/canva-mcp-server-setup/",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "vercel-mcp",
+   "name": "Vercel MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.vercel.com",
+   "auth": "OAuth",
+   "docs": "https://vercel.com/docs/mcp/vercel-mcp",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "supabase-mcp",
+   "name": "Supabase MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://mcp.supabase.com/mcp",
+   "auth": "OAuth or personal access token",
+   "docs": "https://supabase.com/docs/guides/getting-started/mcp",
+   "transport": "remote-http",
+   "notes": "",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "playwright-mcp",
+   "name": "Playwright MCP (@playwright/mcp)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@playwright/mcp",
+   "auth": "none (runs locally)",
+   "docs": "https://github.com/microsoft/playwright-mcp",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "filesystem-mcp",
+   "name": "Filesystem MCP (reference server)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem",
+   "auth": "none (runs locally)",
+   "docs": "https://github.com/modelcontextprotocol/servers",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03"
+  },
+  {
+   "id": "computertech-mcp",
+   "name": "computertech-mcp (this server)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/computertech-mcp",
+   "auth": "none (runs locally)",
+   "docs": "https://computertech.co",
+   "transport": "stdio",
+   "notes": "Becomes healthy once published to npm",
+   "reviewed": "2026-12-03"
+  }
+ ]
+}

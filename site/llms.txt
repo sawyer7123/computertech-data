@@ -8,7 +8,7 @@
 - [Local model requirements](https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/local-models.json): VRAM needs for LLM, image, video, speech models
 
 ## For AI agents
-- MCP server: `npx -y computertech-mcp` (tools: list_ai_models, estimate_api_cost, cheapest_models, can_gpu_run_model, what_can_gpu_run)
+- MCP server: `npx -y computertech-mcp` (tools: route_model, find_api_or_mcp, list_ai_models, estimate_api_cost, cheapest_models, can_gpu_run_model, what_can_gpu_run)
 - CLI: `npx can-i-run-it gpu "RTX 3060"`
 - Source: https://github.com/sawyer7123/computertech-data
 
