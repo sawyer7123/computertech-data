@@ -1,0 +1,222 @@
+[
+ {
+  "id": "p001",
+  "category": "Writing",
+  "title": "Blog post outline from a keyword",
+  "prompt": "Create a detailed outline for a blog post targeting the keyword \"{keyword}\". Include a working title, a 2-sentence hook, H2/H3 headings, the question each section answers, and 3 FAQs. Audience: {audience}.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "writing"
+  ]
+ },
+ {
+  "id": "p002",
+  "category": "Writing",
+  "title": "Rewrite in plain English",
+  "prompt": "Rewrite the text below at an 8th-grade reading level. Keep every fact, cut filler, use short sentences and active voice. Return only the rewrite.\n\n{text}",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "writing"
+  ]
+ },
+ {
+  "id": "p003",
+  "category": "Writing",
+  "title": "Cold email that gets replies",
+  "prompt": "Write a 90-word cold email to {role} at {company} offering {offer}. One specific observation about their business, one clear benefit, one low-friction question as the call to action. No buzzwords.",
+  "models": "ChatGPT, Claude",
+  "tags": [
+   "writing"
+  ]
+ },
+ {
+  "id": "p004",
+  "category": "Writing",
+  "title": "Turn notes into meeting minutes",
+  "prompt": "Turn these raw notes into meeting minutes: decisions made, action items (owner + due date), open questions. Be terse.\n\n{notes}",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "writing"
+  ]
+ },
+ {
+  "id": "p005",
+  "category": "Coding",
+  "title": "Explain this error and fix it",
+  "prompt": "I get this error:\n\n{error}\n\nStack: {language/framework/OS}. Explain the root cause in two sentences, give the most likely fix, then two alternatives if that fails. Show corrected code.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "coding"
+  ]
+ },
+ {
+  "id": "p006",
+  "category": "Coding",
+  "title": "Code review like a senior engineer",
+  "prompt": "Review the code below. List bugs, security issues, and unclear naming, ordered by severity. For each give the line, the problem, and a concrete fix. Skip style nitpicks.\n\n{code}",
+  "models": "Claude, ChatGPT",
+  "tags": [
+   "coding"
+  ]
+ },
+ {
+  "id": "p007",
+  "category": "Coding",
+  "title": "Write tests for a function",
+  "prompt": "Write unit tests for this function using {test framework}. Cover happy path, edge cases, and invalid input. Name tests as sentences.\n\n{code}",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "coding"
+  ]
+ },
+ {
+  "id": "p008",
+  "category": "Coding",
+  "title": "Convert a script between languages",
+  "prompt": "Convert this {from} code to idiomatic {to}. Keep behaviour identical, use the standard library where possible, and note anything that has no direct equivalent.\n\n{code}",
+  "models": "Claude, ChatGPT",
+  "tags": [
+   "coding"
+  ]
+ },
+ {
+  "id": "p009",
+  "category": "Local AI",
+  "title": "Pick the right local model for my GPU",
+  "prompt": "I have a {GPU} with {VRAM} GB VRAM and {RAM} GB system RAM. Recommend 3 open-weight models I can run locally for {task}. For each: parameter count, best quantization, expected tokens/sec, and the Ollama pull command.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "local ai"
+  ]
+ },
+ {
+  "id": "p010",
+  "category": "Local AI",
+  "title": "Ollama system prompt for a focused assistant",
+  "prompt": "Write a concise system prompt for a local model that acts as {role}. Include tone, output format, what to refuse, and instructions to say \"I don't know\" instead of guessing. Under 150 words.",
+  "models": "Any local model",
+  "tags": [
+   "local ai"
+  ]
+ },
+ {
+  "id": "p011",
+  "category": "Business",
+  "title": "SWOT and next-step plan",
+  "prompt": "Run a SWOT analysis for {business or idea}. Then give the 3 highest-leverage actions for the next 30 days, each with the metric that proves it worked.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "business"
+  ]
+ },
+ {
+  "id": "p012",
+  "category": "Business",
+  "title": "Competitor teardown",
+  "prompt": "Compare {my product} with {competitor 1}, {competitor 2}. Table: pricing, key features, weaknesses, ideal customer. End with 3 gaps I could exploit.",
+  "models": "ChatGPT, Gemini",
+  "tags": [
+   "business"
+  ]
+ },
+ {
+  "id": "p013",
+  "category": "Business",
+  "title": "Customer interview questions",
+  "prompt": "Write 10 non-leading customer interview questions to learn whether people would pay for {product}. Focus on past behaviour and current workarounds, not opinions about the idea.",
+  "models": "ChatGPT, Claude",
+  "tags": [
+   "business"
+  ]
+ },
+ {
+  "id": "p014",
+  "category": "Marketing",
+  "title": "YouTube title and hook ideas",
+  "prompt": "Give 15 YouTube title ideas for a video about {topic}, under 60 characters each, mixing curiosity, numbers and contrarian angles. Then write a 15-second opening hook for the best three.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "marketing"
+  ]
+ },
+ {
+  "id": "p015",
+  "category": "Marketing",
+  "title": "Product description that sells",
+  "prompt": "Write a 120-word product description for {product}. Lead with the customer's problem, list 3 concrete benefits, end with a reason to act today. No clichés like \"game-changing\".",
+  "models": "ChatGPT, Claude",
+  "tags": [
+   "marketing"
+  ]
+ },
+ {
+  "id": "p016",
+  "category": "Marketing",
+  "title": "Social posts from one article",
+  "prompt": "Turn the article below into: 1 LinkedIn post, 5 tweets, and 1 short-form video script (45 s). Keep the facts, vary the angle.\n\n{article}",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "marketing"
+  ]
+ },
+ {
+  "id": "p017",
+  "category": "Productivity",
+  "title": "Weekly plan from a messy brain dump",
+  "prompt": "Here is everything on my mind: {brain dump}. Sort into must-do, should-do, and drop. Build a realistic Monday-Friday plan with 3 priorities a day and buffer time.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "productivity"
+  ]
+ },
+ {
+  "id": "p018",
+  "category": "Productivity",
+  "title": "Summarise a long document",
+  "prompt": "Summarise the document below: a 3-bullet TL;DR, key numbers, decisions required, and anything that looks risky or contradictory.\n\n{document}",
+  "models": "Claude, Gemini",
+  "tags": [
+   "productivity"
+  ]
+ },
+ {
+  "id": "p019",
+  "category": "Automation",
+  "title": "Design an n8n workflow from a plain-English goal",
+  "prompt": "I want to automate: {goal}. Design an n8n workflow: trigger, each node in order with its purpose, credentials needed, error handling, and a test plan. Output a numbered node list I can build from.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "automation"
+  ]
+ },
+ {
+  "id": "p020",
+  "category": "Automation",
+  "title": "Debug a failing n8n node",
+  "prompt": "My n8n {node name} node fails with: {error message}. Input item looks like: {sample JSON}. Explain why, and give the exact expression or setting change that fixes it.",
+  "models": "ChatGPT, Claude",
+  "tags": [
+   "automation"
+  ]
+ },
+ {
+  "id": "p021",
+  "category": "Research",
+  "title": "Explain like I'm learning it for the first time",
+  "prompt": "Teach me {topic} in 5 steps. Start with an everyday analogy, then add one layer of detail per step, and finish with 3 quiz questions with answers hidden at the end.",
+  "models": "ChatGPT, Claude, Gemini",
+  "tags": [
+   "research"
+  ]
+ },
+ {
+  "id": "p022",
+  "category": "Research",
+  "title": "Fact-check and find weak claims",
+  "prompt": "List every factual claim in the text below, rate how verifiable each is, and flag the ones that need a source. Do not invent sources.\n\n{text}",
+  "models": "Claude, Gemini",
+  "tags": [
+   "research"
+  ]
+ }
+]
