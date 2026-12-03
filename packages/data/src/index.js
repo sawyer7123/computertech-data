@@ -34,6 +34,10 @@ export function routeModel(models, { task = "general", minAaIndex, minContext = 
   return { qualityBar: bar, pick: fmt(ok[0]), alternatives: ok.slice(1, 4).map(fmt), strongestAvailable: fmt(best), cascadeTip: ok[0] && best && best.id !== ok[0].id ? `Try ${ok[0].name} first and escalate to ${best.name} only on failure or low confidence.` : undefined };
 }
 
+export const loadLifecycle = (o) => load("model-lifecycle.json", o);
+export const loadTrust = (o) => load("trust.json", o);
+export { checkLive } from "./trust.js";
+
 const norm = (s) => String(s).toLowerCase().replace(/[^a-z0-9.]+/g, " ").trim();
 export function findByName(list, q, key = "name") {
   const n = norm(q);
@@ -86,4 +90,14 @@ const round = (n) => Math.round(n * 10) / 10;
 export function whatCanRun(gpu, localModels, ramGB = 32) {
   const r = rig(gpu, ramGB);
   return localModels.map((m) => ({ model: m.name, category: m.category, ...fit(m, r) }));
+}
+
+/** Is this model ID live, deprecated or retired? Looks in the curated lifecycle list, then the leaderboard. */
+export function checkModelId(id, lifecycle, models) {
+  const q = norm(id.replace(/^[a-z0-9-]+\//, ""));
+  const hit = lifecycle.models.find((e) => [e.id, e.openrouterId?.replace(/^[^/]+\//, ""), ...(e.aliases || [])].some((x) => x && norm(x) === q));
+  if (hit) return { id, status: hit.status, shutdownDate: hit.shutdownDate, replacement: hit.replacement, provider: hit.provider, listedOnOpenRouter: hit.listed ?? null, source: hit.source, confidence: hit.confidence, lastVerified: hit.lastVerified };
+  const m = findByName(models, id);
+  if (m) return { id, status: "live", matched: m.name, provider: m.lab, confidence: "high", note: "Listed on the computertech.co leaderboard, which is refreshed daily." };
+  return { id, status: "unknown", note: "Not in the lifecycle list or the leaderboard. It may be a typo, a very old ID, or too new. Check the provider's deprecation page.", sources: ["https://docs.anthropic.com/en/docs/about-claude/model-deprecations", "https://platform.openai.com/docs/deprecations", "https://ai.google.dev/gemini-api/docs/deprecations"] };
 }

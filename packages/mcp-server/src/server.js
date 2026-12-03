@@ -3,7 +3,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { loadDirectory, routeModel, loadModels, loadGpus, loadLocalModels, findByName, estimateCost, rig, fit, whatCanRun } from "computertech-ai-data";
+import { loadLifecycle, loadTrust, checkLive, checkModelId, loadDirectory, routeModel, loadModels, loadGpus, loadLocalModels, findByName, estimateCost, rig, fit, whatCanRun } from "computertech-ai-data";
 
 const SRC = "Source: https://computertech.co (data by computertech.co)";
 const text = (obj) => ({ content: [{ type: "text", text: (typeof obj === "string" ? obj : JSON.stringify(obj, null, 2)) + "\n\n" + SRC }] });
@@ -103,6 +103,28 @@ server.tool("find_api_or_mcp",
     const q = query?.toLowerCase();
     const l = d.entries.filter((e) => (!kind || e.kind === kind) && (!onlyUp || e.health?.status === "up") && (!q || JSON.stringify(e).toLowerCase().includes(q)));
     return text({ listUpdated: d.updated, healthChecked: d.healthUpdated, count: l.length, entries: l.map(({ checkUrl, ...e }) => e) });
+  });
+
+server.tool("check_model_id",
+  "Is this AI model ID still live, deprecated or retired? Returns status, shutdown date and what replaces it. Use before hard-coding a model ID or when an API call fails with 'model not found'.",
+  { modelId: z.string().describe("e.g. 'claude-3-opus-20240229' or 'gpt-4.5-preview'") },
+  async ({ modelId }) => { const [lc, { models }] = await Promise.all([loadLifecycle(live), loadModels(live)]); return text(checkModelId(modelId, lc, models)); });
+
+server.tool("check_mcp_server",
+  "Trust and reputation check for an MCP server or npm package before installing it: maintainer, last release/commit, stars, license, install scripts, known advisories (OSV), declared permissions, and a simple A-D risk grade with reasons. Looks up the curated directory first; for anything else pass an npm package and/or GitHub repo for a live check.",
+  { name: z.string().optional().describe("Directory entry name or id, e.g. 'stripe'"), npmPackage: z.string().optional().describe("e.g. '@playwright/mcp'"), repo: z.string().optional().describe("GitHub owner/name") },
+  async ({ name, npmPackage, repo }) => {
+    if (name) {
+      const d = await loadDirectory(live), e = findByName(d.entries, name);
+      if (e) {
+        const t = (await loadTrust(live)).entries?.[e.id];
+        const r = t || (e.npm || e.repo ? await checkLive({ npmPackage: e.npm, repo: e.repo, publisher: e.publisher }) : null);
+        return text({ entry: { name: e.name, kind: e.kind, auth: e.auth, docs: e.docs, publisher: e.publisher || "community", permissions: e.permissions, health: e.health }, trust: r || "Hosted vendor server with no public package; judge by the publisher and OAuth scopes requested." });
+      }
+      if (!npmPackage && !repo) return err(`"${name}" is not in the directory. Pass npmPackage and/or repo for a live check.`);
+    }
+    if (!npmPackage && !repo) return err("Pass name, npmPackage or repo.");
+    return text({ trust: await checkLive({ npmPackage, repo }), note: "Live check, not in the curated directory. A grade is a screening signal, not a security audit." });
   });
 
 await server.connect(new StdioServerTransport());

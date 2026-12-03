@@ -161,7 +161,10 @@
    "docs": "https://github.com/github/github-mcp-server",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "github/github-mcp-server",
+   "publisher": "vendor",
+   "permissions": "Repo, issues, PRs, Actions per token scopes; use a least-privilege token"
   },
   {
    "id": "notion-mcp",
@@ -172,7 +175,11 @@
    "docs": "https://developers.notion.com/docs/mcp",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "makenotion/notion-mcp-server",
+   "npm": "@notionhq/notion-mcp-server",
+   "publisher": "vendor",
+   "permissions": "Reads/writes pages shared with the integration"
   },
   {
    "id": "linear-mcp",
@@ -183,7 +190,9 @@
    "docs": "https://linear.app/docs/mcp",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "publisher": "vendor",
+   "permissions": "OAuth: issues, projects, comments"
   },
   {
    "id": "sentry-mcp",
@@ -194,7 +203,11 @@
    "docs": "https://docs.sentry.io/product/sentry-mcp/",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "getsentry/sentry-mcp",
+   "npm": "@sentry/mcp-server",
+   "publisher": "vendor",
+   "permissions": "Read issues/events; OAuth scopes"
   },
   {
    "id": "stripe-mcp",
@@ -205,7 +218,11 @@
    "docs": "https://docs.stripe.com/mcp",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "stripe/agent-toolkit",
+   "npm": "@stripe/mcp",
+   "publisher": "vendor",
+   "permissions": "Payments API; use a restricted key. Can move money if scopes allow"
   },
   {
    "id": "cloudflare-docs-mcp",
@@ -216,7 +233,10 @@
    "docs": "https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare/",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "cloudflare/mcp-server-cloudflare",
+   "publisher": "vendor",
+   "permissions": "Docs search only, no account access"
   },
   {
    "id": "atlassian-mcp",
@@ -227,7 +247,9 @@
    "docs": "https://www.atlassian.com/platform/remote-mcp-server",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "publisher": "vendor",
+   "permissions": "OAuth: Jira and Confluence read/write"
   },
   {
    "id": "context7-mcp",
@@ -238,7 +260,11 @@
    "docs": "https://github.com/upstash/context7",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "upstash/context7",
+   "npm": "@upstash/context7-mcp",
+   "publisher": "community",
+   "permissions": "None; fetches public library docs"
   },
   {
    "id": "asana-mcp",
@@ -249,7 +275,9 @@
    "docs": "https://developers.asana.com/docs/using-asanas-mcp-server",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "publisher": "vendor",
+   "permissions": "OAuth: tasks and projects"
   },
   {
    "id": "paypal-mcp",
@@ -260,7 +288,9 @@
    "docs": "https://developer.paypal.com/tools/mcp-server/",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "publisher": "vendor",
+   "permissions": "OAuth: payments/invoicing, can move money"
   },
   {
    "id": "canva-mcp",
@@ -271,7 +301,9 @@
    "docs": "https://www.canva.dev/docs/connect/canva-mcp-server-setup/",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "publisher": "vendor",
+   "permissions": "OAuth: designs and assets"
   },
   {
    "id": "vercel-mcp",
@@ -282,7 +314,9 @@
    "docs": "https://vercel.com/docs/mcp/vercel-mcp",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "publisher": "vendor",
+   "permissions": "OAuth: projects and deployments"
   },
   {
    "id": "supabase-mcp",
@@ -293,7 +327,11 @@
    "docs": "https://supabase.com/docs/guides/getting-started/mcp",
    "transport": "remote-http",
    "notes": "",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "supabase-community/supabase-mcp",
+   "npm": "@supabase/mcp-server-supabase",
+   "publisher": "vendor",
+   "permissions": "Database and project management; use read-only mode on production data"
   },
   {
    "id": "playwright-mcp",
@@ -304,7 +342,11 @@
    "docs": "https://github.com/microsoft/playwright-mcp",
    "transport": "stdio",
    "notes": "Health check hits the npm registry entry",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "microsoft/playwright-mcp",
+   "npm": "@playwright/mcp",
+   "publisher": "vendor",
+   "permissions": "Controls a browser: can open pages, click, run scripts"
   },
   {
    "id": "filesystem-mcp",
@@ -315,7 +357,11 @@
    "docs": "https://github.com/modelcontextprotocol/servers",
    "transport": "stdio",
    "notes": "Health check hits the npm registry entry",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "modelcontextprotocol/servers",
+   "npm": "@modelcontextprotocol/server-filesystem",
+   "publisher": "reference",
+   "permissions": "Reads/writes files in the directories you pass it"
   },
   {
    "id": "computertech-mcp",
@@ -326,7 +372,176 @@
    "docs": "https://computertech.co",
    "transport": "stdio",
    "notes": "Becomes healthy once published to npm",
-   "reviewed": "2026-12-03"
+   "reviewed": "2026-12-03",
+   "repo": "sawyer7123/computertech-data",
+   "npm": "computertech-mcp",
+   "publisher": "vendor",
+   "permissions": "None; read-only public data over network"
+  },
+  {
+   "id": "memory-mcp",
+   "name": "Memory MCP (reference server)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@modelcontextprotocol%2Fserver-memory",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/modelcontextprotocol/servers",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "modelcontextprotocol/servers",
+   "npm": "@modelcontextprotocol/server-memory",
+   "publisher": "reference",
+   "permissions": "Writes a local knowledge-graph file"
+  },
+  {
+   "id": "sequential-thinking-mcp",
+   "name": "Sequential Thinking MCP (reference server)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@modelcontextprotocol%2Fserver-sequential-thinking",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/modelcontextprotocol/servers",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "modelcontextprotocol/servers",
+   "npm": "@modelcontextprotocol/server-sequential-thinking",
+   "publisher": "reference",
+   "permissions": "None"
+  },
+  {
+   "id": "firecrawl-mcp",
+   "name": "Firecrawl MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/firecrawl-mcp",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/firecrawl/firecrawl-mcp-server",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "firecrawl/firecrawl-mcp-server",
+   "npm": "firecrawl-mcp",
+   "publisher": "vendor",
+   "permissions": "Web scraping via Firecrawl API key; sends URLs to Firecrawl"
+  },
+  {
+   "id": "exa-mcp",
+   "name": "Exa Search MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/exa-mcp-server",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/exa-labs/exa-mcp-server",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "exa-labs/exa-mcp-server",
+   "npm": "exa-mcp-server",
+   "publisher": "vendor",
+   "permissions": "Web search via Exa API key; sends queries to Exa"
+  },
+  {
+   "id": "tavily-mcp",
+   "name": "Tavily MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/tavily-mcp",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/tavily-ai/tavily-mcp",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "tavily-ai/tavily-mcp",
+   "npm": "tavily-mcp",
+   "publisher": "vendor",
+   "permissions": "Web search via Tavily API key; sends queries to Tavily"
+  },
+  {
+   "id": "neon-mcp",
+   "name": "Neon MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@neondatabase%2Fmcp-server-neon",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/neondatabase/mcp-server-neon",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "neondatabase/mcp-server-neon",
+   "npm": "@neondatabase/mcp-server-neon",
+   "publisher": "vendor",
+   "permissions": "Manages Neon Postgres projects and runs SQL"
+  },
+  {
+   "id": "mongodb-mcp",
+   "name": "MongoDB MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/mongodb-mcp-server",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/mongodb-js/mongodb-mcp-server",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "mongodb-js/mongodb-mcp-server",
+   "npm": "mongodb-mcp-server",
+   "publisher": "vendor",
+   "permissions": "Connects to your database; use read-only mode on production"
+  },
+  {
+   "id": "browserbase-mcp",
+   "name": "Browserbase MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@browserbasehq%2Fmcp-server-browserbase",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/browserbase/mcp-server-browserbase",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "browserbase/mcp-server-browserbase",
+   "npm": "@browserbasehq/mcp-server-browserbase",
+   "publisher": "vendor",
+   "permissions": "Controls cloud browsers with your Browserbase key"
+  },
+  {
+   "id": "puppeteer-mcp",
+   "name": "Puppeteer MCP (archived reference server)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/@modelcontextprotocol%2Fserver-puppeteer",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/modelcontextprotocol/servers-archived",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "modelcontextprotocol/servers-archived",
+   "npm": "@modelcontextprotocol/server-puppeteer",
+   "publisher": "reference",
+   "permissions": "Controls a local browser; archived and deprecated in favor of Playwright"
+  },
+  {
+   "id": "chrome-devtools-mcp",
+   "name": "Chrome DevTools MCP",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/chrome-devtools-mcp",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "ChromeDevTools/chrome-devtools-mcp",
+   "npm": "chrome-devtools-mcp",
+   "publisher": "vendor",
+   "permissions": "Drives and inspects a local Chrome instance"
+  },
+  {
+   "id": "n8n-mcp",
+   "name": "n8n MCP (community)",
+   "kind": "mcp-server",
+   "checkUrl": "https://registry.npmjs.org/n8n-mcp",
+   "auth": "none (runs locally; some need a service API key)",
+   "docs": "https://github.com/czlonkowski/n8n-mcp",
+   "transport": "stdio",
+   "notes": "Health check hits the npm registry entry",
+   "reviewed": "2026-12-03",
+   "repo": "czlonkowski/n8n-mcp",
+   "npm": "n8n-mcp",
+   "publisher": "community",
+   "permissions": "Reads n8n node docs; optional API access to your n8n instance"
   }
  ]
 }

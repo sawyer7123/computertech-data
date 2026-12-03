@@ -24,6 +24,8 @@ Claude Code: `claude mcp add computertech -- npx -y computertech-mcp`
 | `what_can_gpu_run` | Everything a GPU can run ("What can an RTX 3060 run?") |
 | `route_model` | Cheapest model good enough for a task, with cascade tip |
 | `find_api_or_mcp` | Directory of AI APIs and MCP servers: auth, docs, daily health |
+| `check_model_id` | Is a model ID live, deprecated or retired, and what replaces it |
+| `check_mcp_server` | Trust grade (A-D) for an MCP server or npm package: maintainer, license, install scripts, advisories |
 | `list_gpus` / `list_local_models` | Browse the databases |
 
 Data: [sawyer7123/computertech-data](https://github.com/sawyer7123/computertech-data). Web tools: [computertech.co](https://computertech.co). MIT licence; please keep the source link when you cite results.
