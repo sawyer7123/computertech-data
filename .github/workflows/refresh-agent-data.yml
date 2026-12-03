@@ -1,0 +1,21 @@
+name: Refresh trust grades and model lifecycle
+on:
+  schedule: [{ cron: "45 9 * * *" }]
+  workflow_dispatch:
+permissions: { contents: write }
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/refresh_lifecycle.mjs
+      - run: node scripts/refresh_trust.mjs
+        env: { GITHUB_TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+      - run: node scripts/sync-data.mjs
+      - run: |
+          git config user.name "computertech-bot"
+          git config user.email "bot@computertech.co"
+          git add -A data site packages/data/data
+          git diff --cached --quiet || (git commit -m "Daily trust and lifecycle refresh" && git push)

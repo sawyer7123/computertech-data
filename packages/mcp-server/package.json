@@ -1,0 +1,16 @@
+{
+  "name": "computertech-mcp",
+  "mcpName": "io.github.sawyer7123/computertech-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for AI model pricing, leaderboard and 'can my GPU run it' data, by computertech.co.",
+  "type": "module",
+  "bin": { "computertech-mcp": "src/server.js" },
+  "files": ["src", "README.md"],
+  "license": "MIT",
+  "homepage": "https://computertech.co",
+  "repository": { "type": "git", "url": "git+https://github.com/sawyer7123/computertech-data.git", "directory": "packages/mcp-server" },
+  "keywords": ["mcp", "model-context-protocol", "ai", "llm", "pricing", "gpu", "vram", "leaderboard"],
+  "author": "computertech.co (https://computertech.co)",
+  "engines": { "node": ">=18" },
+  "dependencies": { "@modelcontextprotocol/sdk": "^1.0.0", "computertech-ai-data": "^0.1.0", "zod": "^3.23.8" }
+}

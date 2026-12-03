@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.sawyer7123/computertech-mcp",
+  "description": "AI model pricing, leaderboard and GPU 'can it run' data from computertech.co. Free, no API key.",
+  "repository": { "url": "https://github.com/sawyer7123/computertech-data", "source": "github", "subfolder": "packages/mcp-server" },
+  "version": "0.1.0",
+  "websiteUrl": "https://computertech.co",
+  "packages": [{ "registryType": "npm", "identifier": "computertech-mcp", "version": "0.1.0", "transport": { "type": "stdio" } }]
+}

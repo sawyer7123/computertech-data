@@ -1,0 +1,6 @@
+{
+  "name": "computertech-data-monorepo",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": { "sync": "node scripts/sync-data.mjs" }
+}

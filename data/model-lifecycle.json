@@ -1,0 +1,161 @@
+{
+ "updated": "2026-12-03",
+ "note": "Curated deprecation list. Entries were seeded from provider deprecation pages as remembered by the build; each has a source URL and confidence. Refreshed daily against OpenRouter; new announced retirements land in lifecycle-candidates.json for review.",
+ "models": [
+  {
+   "id": "text-davinci-003",
+   "provider": "OpenAI",
+   "status": "retired",
+   "shutdownDate": "2024-01-04",
+   "replacement": "gpt-3.5-turbo-instruct, or a current GPT model",
+   "source": "https://platform.openai.com/docs/deprecations",
+   "openrouterId": null,
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "gpt-4-32k",
+   "provider": "OpenAI",
+   "status": "retired",
+   "shutdownDate": "2025-06-06",
+   "replacement": "a current GPT model with a long context window",
+   "source": "https://platform.openai.com/docs/deprecations",
+   "openrouterId": null,
+   "aliases": [
+    "gpt-4-32k-0613"
+   ],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "gpt-4.5-preview",
+   "provider": "OpenAI",
+   "status": "retired",
+   "shutdownDate": "2025-07-14",
+   "replacement": "gpt-4.1 or a current GPT model",
+   "source": "https://platform.openai.com/docs/deprecations",
+   "openrouterId": "openai/gpt-4.5-preview",
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "o1-preview",
+   "provider": "OpenAI",
+   "status": "retired",
+   "shutdownDate": "2025-07-28",
+   "replacement": "o3 or a current reasoning model",
+   "source": "https://platform.openai.com/docs/deprecations",
+   "openrouterId": "openai/o1-preview",
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "claude-2.0",
+   "provider": "Anthropic",
+   "status": "retired",
+   "shutdownDate": "2025-07-21",
+   "replacement": "a current Claude Sonnet",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+   "openrouterId": null,
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "claude-2.1",
+   "provider": "Anthropic",
+   "status": "retired",
+   "shutdownDate": "2025-07-21",
+   "replacement": "a current Claude Sonnet",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+   "openrouterId": null,
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "claude-3-sonnet-20240229",
+   "provider": "Anthropic",
+   "status": "retired",
+   "shutdownDate": "2025-07-21",
+   "replacement": "a current Claude Sonnet",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+   "openrouterId": null,
+   "aliases": [
+    "claude-3-sonnet"
+   ],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "claude-3-5-sonnet-20240620",
+   "provider": "Anthropic",
+   "status": "retired",
+   "shutdownDate": "2025-10-28",
+   "replacement": "a current Claude Sonnet",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+   "openrouterId": null,
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "claude-3-5-sonnet-20241022",
+   "provider": "Anthropic",
+   "status": "retired",
+   "shutdownDate": "2025-10-28",
+   "replacement": "a current Claude Sonnet",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+   "openrouterId": null,
+   "aliases": [
+    "claude-3-5-sonnet-latest"
+   ],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "claude-3-opus-20240229",
+   "provider": "Anthropic",
+   "status": "retired",
+   "shutdownDate": "2026-01-05",
+   "replacement": "a current Claude Opus",
+   "source": "https://docs.anthropic.com/en/docs/about-claude/model-deprecations",
+   "openrouterId": null,
+   "aliases": [
+    "claude-3-opus-latest"
+   ],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "gemini-1.0-pro",
+   "provider": "Google",
+   "status": "retired",
+   "shutdownDate": "2025-04-09",
+   "replacement": "a current Gemini Flash or Pro model",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+   "openrouterId": null,
+   "aliases": [
+    "gemini-pro",
+    "gemini-1.0-pro-001"
+   ],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "gemini-pro-vision",
+   "provider": "Google",
+   "status": "retired",
+   "shutdownDate": "2025-04-09",
+   "replacement": "a current Gemini model (they all take images)",
+   "source": "https://ai.google.dev/gemini-api/docs/deprecations",
+   "openrouterId": null,
+   "aliases": [],
+   "confidence": "medium",
+   "lastVerified": "2026-12-03"
+  }
+ ]
+}

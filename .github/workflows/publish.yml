@@ -1,0 +1,25 @@
+name: Publish to npm and MCP Registry
+on:
+  workflow_dispatch:
+permissions: { contents: read, id-token: write }
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, registry-url: "https://registry.npmjs.org" }
+      - run: node scripts/sync-data.mjs
+      - name: Publish packages (skips any version already published)
+        env: { NODE_AUTH_TOKEN: "${{ secrets.NPM_TOKEN }}" }
+        run: |
+          for p in data mcp-server can-i-run-it; do
+            dir=packages/$p
+            name=$(node -p "require('./$dir/package.json').name"); ver=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$ver" version >/dev/null 2>&1; then echo "$name@$ver already published"; else (cd $dir && npm publish --access public); fi
+          done
+      - name: List in the official MCP Registry
+        continue-on-error: true
+        run: |
+          curl -sL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+          cd packages/mcp-server && ../../mcp-publisher login github-oidc && ../../mcp-publisher publish
