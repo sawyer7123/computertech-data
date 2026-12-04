@@ -633,7 +633,7 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.0505,
+      "priceIn": 0.0503,
       "priceOut": 0.48,
       "modalities": [
         "text",
@@ -873,8 +873,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.075,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image",
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-04",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
     {
       "date": "2026-12-04",
       "lab": "Moonshot AI",
