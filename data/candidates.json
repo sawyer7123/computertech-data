@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "minimax/minimax-m4",
+    "name": "MiniMax: MiniMax M4",
+    "created": "2026-12-03",
+    "context": 1000000,
+    "prices": {
+      "in": 0.8,
+      "out": 3.1
+    }
+  },
+  {
+    "slug": "z-ai/glm-5.4",
+    "name": "Z.ai: GLM 5.4",
+    "created": "2026-12-02",
+    "context": 1048576,
+    "prices": {
+      "in": 1.4,
+      "out": 4.4
+    }
+  }
+]
