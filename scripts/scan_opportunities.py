@@ -48,7 +48,7 @@ QUESTION_RE = re.compile(r"(\?|^how |^why |^what |^is there |^can i |^does |^whi
 LAUNCH_RE = re.compile(r"(launch|released?|introduc|announc|now available|open[- ]sourc|"
                        r"\bv\d+(\.\d+)+\b|new model|preview|beta)", re.I)
 PRICE_RE = re.compile(r"(pric|per million|rate limit|usage limit|free tier|subscription|"
-                      r"\$\d|cheaper|plan )", re.I)
+                      r"cheaper|plan |\$\d+(\.\d+)?\s*(/|per)\s*(m|1m|million|month|mo)\b)", re.I)
 AI_RE = re.compile(r"(\bai\b|llm|gpt|claude|gemini|llama|mistral|qwen|deepseek|ollama|"
                    r"diffusion|comfy|cuda|gpu|vram|model|agent|copilot|cursor|whisper|"
                    r"openai|anthropic|hugging ?face|transformer|lora|gguf|mcp)", re.I)
@@ -145,11 +145,11 @@ def src_github(log):
     since = datetime.fromtimestamp(NOW - 2 * 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for repo in GITHUB_REPOS:
         try:
-            rels = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases?per_page=5",
+            rels = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases?per_page=10",
                                     token=token))
-            for r in rels[:1]:  # latest only; nightly build tags are noise
+            for r in [r for r in rels if not r.get("prerelease")][:1]:  # latest stable only
                 ts = iso_to_ts(r.get("published_at") or "")
-                if NOW - ts > 3 * 86400 or r.get("draft") or re.fullmatch(r"b\d+", r.get("tag_name") or ""):
+                if NOW - ts > 3 * 86400 or r.get("draft") or r.get("prerelease") or re.fullmatch(r"b\d+", r.get("tag_name") or ""):
                     continue
                 out.append(item("github-release", f"{repo} {r.get('name') or r.get('tag_name')}",
                                 r.get("html_url"), ts, 60, kind="launch"))
