@@ -31,7 +31,7 @@ KEEP_DAYS = 7
 
 # Projects whose new releases and fresh error reports we want first.
 GITHUB_REPOS = [
-    "ollama/ollama", "ggml-org/llama.cpp", "comfyanonymous/ComfyUI",
+    "ollama/ollama", "ggml-org/llama.cpp", "Comfy-Org/ComfyUI",
     "lmstudio-ai/lmstudio-bug-tracker", "pytorch/pytorch", "open-webui/open-webui",
     "vllm-project/vllm", "AUTOMATIC1111/stable-diffusion-webui", "huggingface/transformers",
     "openai/codex", "anthropics/claude-code", "google-gemini/gemini-cli",
@@ -70,7 +70,7 @@ def iso_to_ts(s):
         return NOW
 
 
-def kind_of(title, default="question"):
+def kind_of(title, default="discussion"):
     if ERROR_RE.search(title):
         return "error"
     if PRICE_RE.search(title):
@@ -123,6 +123,9 @@ def src_reddit(log):
                         accept="application/atom+xml")
         except Exception as e:
             log.append(f"reddit r/{sub}: {e}")
+            if "429" in str(e):
+                log.append("reddit: throttled from this IP, skipping the rest (Mon/Thu run covers Reddit)")
+                break
             continue
         root = ET.fromstring(raw)
         entries = root.findall("a:entry", ns)
@@ -133,7 +136,7 @@ def src_reddit(log):
             ts = iso_to_ts(en.findtext("a:published", "", ns) or en.findtext("a:updated", "", ns))
             # RSS has no score; top-of-day rank is the engagement proxy.
             out.append(item(f"reddit/{sub}", title, href, ts, max(5, 120 - rank * 3)))
-        time.sleep(2)
+        time.sleep(6)
     return out
 
 
@@ -144,9 +147,9 @@ def src_github(log):
         try:
             rels = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases?per_page=5",
                                     token=token))
-            for r in rels:
+            for r in rels[:1]:  # latest only; nightly build tags are noise
                 ts = iso_to_ts(r.get("published_at") or "")
-                if NOW - ts > 3 * 86400 or r.get("draft"):
+                if NOW - ts > 3 * 86400 or r.get("draft") or re.fullmatch(r"b\d+", r.get("tag_name") or ""):
                     continue
                 out.append(item("github-release", f"{repo} {r.get('name') or r.get('tag_name')}",
                                 r.get("html_url"), ts, 60, kind="launch"))
@@ -167,12 +170,17 @@ def src_github(log):
 
 
 def src_huggingface(log):
-    out = []
+    out, seen = [], set()
     data = json.loads(fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=40"))
     for m in data:
         created = iso_to_ts(m.get("createdAt") or "")
         if NOW - created > 21 * 86400:  # trending but old = not first-to-punch
             continue
+        base = re.sub(r"(-(gguf|awq|gptq|mlx|fp8|int4|\d+bit|abliterated|uncensored|heretic))+$", "",
+                      m["id"].split("/")[1], flags=re.I).lower()
+        if re.search(r"abliterat|uncensor|heretic|nsfw", m["id"], re.I) or base in seen:
+            continue
+        seen.add(base)
         out.append(item("huggingface", f"New trending model: {m['id']}",
                         f"https://huggingface.co/{m['id']}", created,
                         (m.get("likes") or 0) + (m.get("trendingScore") or 0) * 3, kind="launch"))
@@ -229,7 +237,7 @@ def score(it, errors_cov, models_cov):
     age_h = max(0.5, (NOW - it["ts"]) / 3600)
     freshness = math.exp(-age_h / 36)                     # half-ish life ~1 day
     velocity = math.log1p(it["engagement"]) / math.log1p(500)
-    fit = {"error": 1.0, "launch": 0.9, "pricing": 0.85, "question": 0.6}[it["kind"]]
+    fit = {"error": 1.0, "launch": 0.9, "pricing": 0.85, "question": 0.7, "discussion": 0.4}[it["kind"]]
     t = it["title"].lower()
     covered = None
     if it["kind"] == "error" and any(c in t for c in errors_cov):
@@ -246,6 +254,7 @@ def score(it, errors_cov, models_cov):
         "launch": "Quick answer page or leaderboard/checker entry",
         "pricing": "Update leaderboard + cost calculator note",
         "question": "Answer-first section on an existing guide",
+        "discussion": "Watch only, unless it turns into a how-to question",
     }[it["kind"]]
     return it
 
