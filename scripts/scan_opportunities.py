@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Daily first-to-publish scanner for computertech.co.
+
+Collects fresh signals from free, ToS-friendly sources (Hacker News Algolia API,
+Reddit RSS, GitHub releases/issues, Hugging Face trending, OpenRouter models),
+scores each one, marks what computertech.co already covers, and writes a ranked
+list to data/opportunities.json. Nothing is published: this only feeds the
+twice-weekly shortlist that Sawyer approves.
+
+Standard library only. Every source is optional: a failing source is logged in
+the output and skipped.
+"""
+import json
+import math
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timezone
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DATA = os.path.join(ROOT, "data")
+OUT = os.path.join(DATA, "opportunities.json")
+STATE = os.path.join(DATA, "opportunities-state.json")
+UA = "computertech-opportunity-scanner/1.0 (+https://computertech.co)"
+NOW = time.time()
+KEEP_DAYS = 7
+
+# Projects whose new releases and fresh error reports we want first.
+GITHUB_REPOS = [
+    "ollama/ollama", "ggml-org/llama.cpp", "comfyanonymous/ComfyUI",
+    "lmstudio-ai/lmstudio-bug-tracker", "pytorch/pytorch", "open-webui/open-webui",
+    "vllm-project/vllm", "AUTOMATIC1111/stable-diffusion-webui", "huggingface/transformers",
+    "openai/codex", "anthropics/claude-code", "google-gemini/gemini-cli",
+]
+SUBREDDITS = ["LocalLLaMA", "ollama", "StableDiffusion", "OpenAI", "ClaudeAI",
+              "ChatGPT", "comfyui", "singularity"]
+HN_QUERIES = ["AI", "LLM", "GPT", "Claude", "Gemini", "Ollama", "local model", "open source model"]
+
+ERROR_RE = re.compile(
+    r"(error|exception|failed|failure|crash|not found|cannot|can't|unable|"
+    r"0x[0-9a-f]{6,}|traceback|out of memory|oom|segfault|refused|invalid|"
+    r"not working|broken|denied)", re.I)
+QUESTION_RE = re.compile(r"(\?|^how |^why |^what |^is there |^can i |^does |^which |best way)", re.I)
+LAUNCH_RE = re.compile(r"(launch|released?|introduc|announc|now available|open[- ]sourc|"
+                       r"\bv\d+(\.\d+)+\b|new model|preview|beta)", re.I)
+PRICE_RE = re.compile(r"(pric|per million|rate limit|usage limit|free tier|subscription|"
+                      r"\$\d|cheaper|plan )", re.I)
+AI_RE = re.compile(r"(\bai\b|llm|gpt|claude|gemini|llama|mistral|qwen|deepseek|ollama|"
+                   r"diffusion|comfy|cuda|gpu|vram|model|agent|copilot|cursor|whisper|"
+                   r"openai|anthropic|hugging ?face|transformer|lora|gguf|mcp)", re.I)
+
+
+def fetch(url, accept="application/json", token=None, timeout=25):
+    headers = {"User-Agent": UA, "Accept": accept}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def iso_to_ts(s):
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return NOW
+
+
+def kind_of(title, default="question"):
+    if ERROR_RE.search(title):
+        return "error"
+    if PRICE_RE.search(title):
+        return "pricing"
+    if LAUNCH_RE.search(title):
+        return "launch"
+    if QUESTION_RE.search(title):
+        return "question"
+    return default
+
+
+def item(source, title, url, ts, engagement, kind=None, extra=None):
+    d = {
+        "id": re.sub(r"[^a-z0-9]+", "-", (source + "-" + url).lower())[-120:],
+        "source": source,
+        "title": " ".join(title.split())[:220],
+        "url": url,
+        "ts": int(ts),
+        "engagement": int(engagement or 0),
+        "kind": kind or kind_of(title),
+    }
+    if extra:
+        d.update(extra)
+    return d
+
+
+# ---------------------------------------------------------------- sources
+
+def src_hn(log):
+    out, since = [], int(NOW - 2 * 86400)
+    for q in HN_QUERIES:
+        url = ("https://hn.algolia.com/api/v1/search_by_date?tags=story&hitsPerPage=50"
+               f"&numericFilters=created_at_i>{since},points>15&query={urllib.parse.quote(q)}")
+        for h in json.loads(fetch(url)).get("hits", []):
+            title = h.get("title") or ""
+            if not AI_RE.search(title):
+                continue
+            link = f"https://news.ycombinator.com/item?id={h['objectID']}"
+            out.append(item("hn", title, link, h.get("created_at_i", NOW),
+                            (h.get("points") or 0) + 2 * (h.get("num_comments") or 0),
+                            extra={"ext_url": h.get("url")}))
+    return out
+
+
+def src_reddit(log):
+    out, ns = [], {"a": "http://www.w3.org/2005/Atom"}
+    for sub in SUBREDDITS:
+        try:
+            raw = fetch(f"https://www.reddit.com/r/{sub}/top/.rss?t=day&limit=40",
+                        accept="application/atom+xml")
+        except Exception as e:
+            log.append(f"reddit r/{sub}: {e}")
+            continue
+        root = ET.fromstring(raw)
+        entries = root.findall("a:entry", ns)
+        for rank, en in enumerate(entries):
+            title = en.findtext("a:title", "", ns)
+            link = en.find("a:link", ns)
+            href = link.get("href") if link is not None else ""
+            ts = iso_to_ts(en.findtext("a:published", "", ns) or en.findtext("a:updated", "", ns))
+            # RSS has no score; top-of-day rank is the engagement proxy.
+            out.append(item(f"reddit/{sub}", title, href, ts, max(5, 120 - rank * 3)))
+        time.sleep(2)
+    return out
+
+
+def src_github(log):
+    out, token = [], os.environ.get("GITHUB_TOKEN")
+    since = datetime.fromtimestamp(NOW - 2 * 86400, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    for repo in GITHUB_REPOS:
+        try:
+            rels = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases?per_page=5",
+                                    token=token))
+            for r in rels:
+                ts = iso_to_ts(r.get("published_at") or "")
+                if NOW - ts > 3 * 86400 or r.get("draft"):
+                    continue
+                out.append(item("github-release", f"{repo} {r.get('name') or r.get('tag_name')}",
+                                r.get("html_url"), ts, 60, kind="launch"))
+            q = urllib.parse.quote(f"repo:{repo} is:issue created:>{since[:10]}")
+            res = json.loads(fetch(f"https://api.github.com/search/issues?q={q}&sort=reactions&per_page=30",
+                                   token=token))
+            for i in res.get("items", []):
+                title = i.get("title", "")
+                if not ERROR_RE.search(title):
+                    continue
+                eng = (i.get("comments") or 0) * 3 + (i.get("reactions", {}).get("total_count") or 0) * 2
+                out.append(item("github-issue", f"[{repo.split('/')[1]}] {title}", i.get("html_url"),
+                                iso_to_ts(i.get("created_at", "")), eng, kind="error"))
+            time.sleep(2.5)  # search API: 30 req/min with token
+        except Exception as e:
+            log.append(f"github {repo}: {e}")
+    return out
+
+
+def src_huggingface(log):
+    out = []
+    data = json.loads(fetch("https://huggingface.co/api/models?sort=trendingScore&direction=-1&limit=40"))
+    for m in data:
+        created = iso_to_ts(m.get("createdAt") or "")
+        if NOW - created > 21 * 86400:  # trending but old = not first-to-punch
+            continue
+        out.append(item("huggingface", f"New trending model: {m['id']}",
+                        f"https://huggingface.co/{m['id']}", created,
+                        (m.get("likes") or 0) + (m.get("trendingScore") or 0) * 3, kind="launch"))
+    return out
+
+
+def src_openrouter(log, state):
+    out = []
+    data = json.loads(fetch("https://openrouter.ai/api/v1/models")).get("data", [])
+    old_prices = state.get("openrouter_prices", {})
+    new_prices = {}
+    for m in data:
+        p = m.get("pricing") or {}
+        try:
+            price = [round(float(p.get("prompt") or 0) * 1e6, 4), round(float(p.get("completion") or 0) * 1e6, 4)]
+        except ValueError:
+            continue
+        new_prices[m["id"]] = price
+        created = m.get("created") or 0
+        if NOW - created < 3 * 86400:
+            out.append(item("openrouter", f"New on OpenRouter: {m.get('name') or m['id']}",
+                            f"https://openrouter.ai/{m['id']}", created, 80, kind="launch",
+                            extra={"price_per_m": price}))
+        elif old_prices and m["id"] in old_prices and old_prices[m["id"]] != price and price != [0, 0]:
+            out.append(item("openrouter", f"Price change: {m.get('name') or m['id']} "
+                            f"${old_prices[m['id']][0]}/${old_prices[m['id']][1]} -> ${price[0]}/${price[1]} per 1M",
+                            f"https://openrouter.ai/{m['id']}", NOW, 70, kind="pricing"))
+    state["openrouter_prices"] = new_prices
+    return out
+
+
+# ---------------------------------------------------------------- scoring
+
+def load_coverage():
+    """Words/phrases computertech.co already has pages or entries for."""
+    cov = []
+    try:
+        for e in json.load(open(os.path.join(DATA, "error-fixes.json"))):
+            cov.append(e.get("code", "").lower())
+            cov.extend(a.lower() for a in e.get("aliases", []))
+    except Exception:
+        pass
+    models = []
+    try:
+        for m in json.load(open(os.path.join(DATA, "models.json")))["models"]:
+            models.append(m["name"].lower())
+            models.append(m["id"].lower())
+    except Exception:
+        pass
+    return [c for c in cov if len(c) > 12], [m for m in models if len(m) > 4]
+
+
+def score(it, errors_cov, models_cov):
+    age_h = max(0.5, (NOW - it["ts"]) / 3600)
+    freshness = math.exp(-age_h / 36)                     # half-ish life ~1 day
+    velocity = math.log1p(it["engagement"]) / math.log1p(500)
+    fit = {"error": 1.0, "launch": 0.9, "pricing": 0.85, "question": 0.6}[it["kind"]]
+    t = it["title"].lower()
+    covered = None
+    if it["kind"] == "error" and any(c in t for c in errors_cov):
+        covered = "error-fixer"
+    elif any(m in t for m in models_cov) and it["kind"] == "launch":
+        covered = "leaderboard"
+    s = 100 * (0.40 * freshness + 0.35 * min(1, velocity) + 0.25 * fit)
+    if covered:
+        s *= 0.5
+    it["score"] = round(s, 1)
+    it["covered_by"] = covered
+    it["action"] = {
+        "error": "Add to error fixer + /errors/ guide",
+        "launch": "Quick answer page or leaderboard/checker entry",
+        "pricing": "Update leaderboard + cost calculator note",
+        "question": "Answer-first section on an existing guide",
+    }[it["kind"]]
+    return it
+
+
+def dedupe(items):
+    seen, out = {}, []
+    for it in sorted(items, key=lambda x: -x["score"]):
+        key = re.sub(r"[^a-z0-9]+", " ", it["title"].lower()).strip()[:60]
+        if key in seen:
+            seen[key].setdefault("also_seen", []).append(it["url"])
+            continue
+        seen[key] = it
+        out.append(it)
+    return out
+
+
+def main():
+    log = []
+    state = {}
+    if os.path.exists(STATE):
+        state = json.load(open(STATE))
+    prev = []
+    if os.path.exists(OUT):
+        prev = [p for p in json.load(open(OUT)).get("items", []) if NOW - p.get("first_seen", NOW) < KEEP_DAYS * 86400]
+    first_seen = {p["id"]: p.get("first_seen", NOW) for p in prev}
+    status = {p["id"]: p.get("status", "new") for p in prev}
+
+    items = []
+    for name, fn in [("hn", src_hn), ("reddit", src_reddit), ("github", src_github),
+                     ("huggingface", src_huggingface)]:
+        try:
+            got = fn(log)
+            log.append(f"{name}: {len(got)} items")
+            items += got
+        except Exception as e:
+            log.append(f"{name}: FAILED {e}")
+    try:
+        got = src_openrouter(log, state)
+        log.append(f"openrouter: {len(got)} items")
+        items += got
+    except Exception as e:
+        log.append(f"openrouter: FAILED {e}")
+
+    errors_cov, models_cov = load_coverage()
+    items = [score(i, errors_cov, models_cov) for i in items]
+    # Carry forward last week's items that did not reappear (rescored so they age out).
+    ids = {i["id"] for i in items}
+    items += [score(p, errors_cov, models_cov) for p in prev if p["id"] not in ids]
+    for i in items:
+        i["first_seen"] = int(first_seen.get(i["id"], NOW))
+        i["status"] = status.get(i["id"], "new")
+    items = dedupe(items)[:150]
+
+    json.dump({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "log": log, "items": items}, open(OUT, "w"), indent=1)
+    json.dump(state, open(STATE, "w"))
+    print("\n".join(log))
+    print(f"wrote {len(items)} items; top 10:")
+    for i in items[:10]:
+        print(f"  {i['score']:5.1f} [{i['kind']}] {i['title'][:90]}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

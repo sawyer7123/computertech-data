@@ -1,0 +1,31 @@
+{
+ "updated": "2026-12-04T22:45:31Z",
+ "log": [
+  "hn: FAILED <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/LocalLLaMA: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/ollama: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/StableDiffusion: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/OpenAI: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/ClaudeAI: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/ChatGPT: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/comfyui: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit r/singularity: <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "reddit: 0 items",
+  "github ollama/ollama: HTTP Error 403: Forbidden",
+  "github ggml-org/llama.cpp: HTTP Error 403: Forbidden",
+  "github comfyanonymous/ComfyUI: HTTP Error 403: Forbidden",
+  "github lmstudio-ai/lmstudio-bug-tracker: HTTP Error 403: Forbidden",
+  "github pytorch/pytorch: HTTP Error 403: Forbidden",
+  "github open-webui/open-webui: HTTP Error 403: Forbidden",
+  "github vllm-project/vllm: HTTP Error 403: Forbidden",
+  "github AUTOMATIC1111/stable-diffusion-webui: HTTP Error 403: Forbidden",
+  "github huggingface/transformers: HTTP Error 403: Forbidden",
+  "github openai/codex: HTTP Error 403: Forbidden",
+  "github anthropics/claude-code: HTTP Error 403: Forbidden",
+  "github google-gemini/gemini-cli: HTTP Error 403: Forbidden",
+  "github: 0 items",
+  "huggingface: FAILED <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>",
+  "openrouter: FAILED <urlopen error Tunnel connection failed: 403 Forbidden (agent proxy: no rule or network setting allows this host)>"
+ ],
+ "items": []
+}
