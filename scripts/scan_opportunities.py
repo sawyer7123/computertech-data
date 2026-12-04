@@ -204,7 +204,8 @@ def src_openrouter(log, state):
             out.append(item("openrouter", f"New on OpenRouter: {m.get('name') or m['id']}",
                             f"https://openrouter.ai/{m['id']}", created, 80, kind="launch",
                             extra={"price_per_m": price}))
-        elif old_prices and m["id"] in old_prices and old_prices[m["id"]] != price and price != [0, 0]:
+        elif (old_prices and m["id"] in old_prices and price != [0, 0]
+              and any(abs(n - o) / max(o, 1e-9) >= 0.10 for n, o in zip(price, old_prices[m["id"]]))):
             out.append(item("openrouter", f"Price change: {m.get('name') or m['id']} "
                             f"${old_prices[m['id']][0]}/${old_prices[m['id']][1]} -> ${price[0]}/${price[1]} per 1M",
                             f"https://openrouter.ai/{m['id']}", NOW, 70, kind="pricing"))
