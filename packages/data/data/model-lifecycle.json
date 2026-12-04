@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03",
+ "updated": "2026-12-04T07:01:44.395Z",
  "note": "Curated deprecation list. Entries were seeded from provider deprecation pages as remembered by the build; each has a source URL and confidence. Refreshed daily against OpenRouter; new announced retirements land in lifecycle-candidates.json for review.",
  "models": [
   {
@@ -38,7 +38,8 @@
    "openrouterId": "openai/gpt-4.5-preview",
    "aliases": [],
    "confidence": "medium",
-   "lastVerified": "2026-12-03"
+   "lastVerified": "2026-12-03",
+   "listed": false
   },
   {
    "id": "o1-preview",
@@ -50,7 +51,8 @@
    "openrouterId": "openai/o1-preview",
    "aliases": [],
    "confidence": "medium",
-   "lastVerified": "2026-12-03"
+   "lastVerified": "2026-12-03",
+   "listed": false
   },
   {
    "id": "claude-2.0",
