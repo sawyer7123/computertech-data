@@ -1,0 +1,38 @@
+name: Scan Opportunities
+
+# Daily first-to-publish scan for computertech.co. Writes data/opportunities.json.
+# Publishes nothing: the twice-weekly shortlist is approved by Sawyer first.
+on:
+  schedule:
+    - cron: "30 11 * * *"   # 4:30 AM Mountain
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: scan-opportunities
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Scan sources
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/scan_opportunities.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/opportunities.json data/opportunities-state.json
+          if ! git diff --cached --quiet; then
+            git commit -m "data: daily opportunity scan"
+            git pull --rebase -q
+            git push
+          fi
