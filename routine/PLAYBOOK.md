@@ -6,7 +6,7 @@ Goal: find things people are asking for that don't exist yet (tools, answers, fi
 
 ## 1. Gather (scripts do the heavy lifting; read only the top of each list)
 1. `data/opportunities.json` on main (daily scan, 4:30 AM MT): take items with status "new", top 25 by score, skip kind "discussion".
-2. Laptop signals, if present: `C:\Users\sawye\clawd\signals\latest.json` (X burner + Reddit + autocomplete, written by the laptop task Mon/Thu 5:00 AM MT). Read it with device_stage_files; skip if missing or older than 2 days.
+2. Laptop signals, if present: `C:\Users\sawye\clawd\signals\latest.json` (X burner + autocomplete, written by the laptop task Mon/Thu 5:00 AM MT). Read it with device_stage_files; skip if missing or older than 2 days.
 3. Cloud X and Reddit lane (always, ~6 searches total, standard mode):
    - WebSearch with allowed_domains ["x.com","twitter.com"]: `"is there a tool" AI`, `"I wish there was" AI app`, `"how do I fix" ollama OR cuda OR comfyui`.
    - WebSearch with allowed_domains ["reddit.com"]: `"is there a tool" OR "is there an app" AI this week`, `"error" ollama OR llama.cpp OR comfyui`, `new model "can I run" VRAM`.
