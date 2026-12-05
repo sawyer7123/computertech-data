@@ -12,7 +12,7 @@ $result = [ordered]@{ updated = (Get-Date).ToUniversalTime().ToString("yyyy-MM-d
 # ---- X (burner, modest: 8 searches x 30 posts, 20 s apart)
 $envFile = Join-Path $env:USERPROFILE ".agent-reach\twitter.env"
 if (Test-Path $envFile) {
-  Get-Content $envFile | ForEach-Object { $k, $v = $_ -split '=', 2; if ($k) { Set-Item "env:$k" $v } }
+  Get-Content $envFile | ForEach-Object { $k, $v = $_ -split '=', 2; if ($k) { Set-Item "env:$($k.Trim())" $v.Trim().Trim('"', "'") } }
   $xQueries = @(
     '"is there a tool" AI',
     '"is there an app" AI',
