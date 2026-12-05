@@ -140,6 +140,55 @@ def src_hn_requests(log):
     return out
 
 
+SE_SITES = {"superuser": ["gpu", "nvidia", "windows-11", "ai", "chatgpt"],
+            "askubuntu": ["nvidia", "cuda", "python"],
+            "ai": [None]}
+
+
+def src_stackexchange(log):
+    """New, well-voted, unanswered questions: people asking things nobody has answered yet."""
+    out, since = [], int(NOW - 4 * 86400)
+    for site, tags in SE_SITES.items():
+        for tag in tags:
+            q = f"https://api.stackexchange.com/2.3/questions/unanswered?order=desc&sort=votes&site={site}&fromdate={since}&pagesize=30"
+            if tag:
+                q += f"&tagged={urllib.parse.quote(tag)}"
+            try:
+                import gzip
+                raw = fetch(q)
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                for x in json.loads(raw).get("items", []):
+                    title = html.unescape(x.get("title", ""))
+                    if site != "ai" and not AI_RE.search(title + " " + " ".join(x.get("tags", []))):
+                        continue
+                    out.append(item(f"stackexchange/{site}", title, x.get("link"), x.get("creation_date", NOW),
+                                    x.get("view_count", 0) // 5 + x.get("score", 0) * 10,
+                                    kind="question" if not ERROR_RE.search(title) else "error"))
+            except Exception as e:
+                log.append(f"stackexchange {site}/{tag}: {e}")
+            time.sleep(1)
+    return out
+
+
+def src_feature_requests(log):
+    """Feature requests on popular AI tools: gaps a small tool or guide could fill."""
+    out, token = [], os.environ.get("GITHUB_TOKEN")
+    since = datetime.fromtimestamp(NOW - 7 * 86400, timezone.utc).strftime("%Y-%m-%d")
+    q = urllib.parse.quote(f'is:issue is:open label:"feature request","enhancement" created:>{since} '
+                           f'repo:ollama/ollama repo:open-webui/open-webui repo:Comfy-Org/ComfyUI '
+                           f'repo:lmstudio-ai/lmstudio-bug-tracker repo:ggml-org/llama.cpp')
+    res = json.loads(fetch(f"https://api.github.com/search/issues?q={q}&sort=reactions&per_page=30", token=token))
+    for i in res.get("items", []):
+        eng = (i.get("reactions", {}).get("total_count") or 0) * 3 + (i.get("comments") or 0) * 2
+        if eng < 6:
+            continue
+        repo = i.get("repository_url", "").rsplit("/", 1)[-1]
+        out.append(item("github-feature", f"[{repo}] wants: {i.get('title', '')}", i.get("html_url"),
+                        iso_to_ts(i.get("created_at", "")), eng, kind="request"))
+    return out
+
+
 def src_reddit(log):
     out, ns = [], {"a": "http://www.w3.org/2005/Atom"}
     for sub in SUBREDDITS:
@@ -310,7 +359,8 @@ def main():
     status = {p["id"]: p.get("status", "new") for p in prev}
 
     items = []
-    for name, fn in [("hn", src_hn), ("hn-requests", src_hn_requests), ("reddit", src_reddit), ("github", src_github),
+    for name, fn in [("hn", src_hn), ("hn-requests", src_hn_requests), ("stackexchange", src_stackexchange),
+                     ("feature-requests", src_feature_requests), ("reddit", src_reddit), ("github", src_github),
                      ("huggingface", src_huggingface)]:
         try:
             got = fn(log)
