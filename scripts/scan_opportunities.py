@@ -10,6 +10,7 @@ twice-weekly shortlist that Sawyer approves.
 Standard library only. Every source is optional: a failing source is logged in
 the output and skipped.
 """
+import html
 import json
 import math
 import os
@@ -128,7 +129,7 @@ def src_hn_requests(log):
         url = ("https://hn.algolia.com/api/v1/search_by_date?tags=comment&hitsPerPage=40"
                f"&numericFilters=created_at_i>{since}&query={urllib.parse.quote(chr(34) + phrase + chr(34))}")
         for h in json.loads(fetch(url)).get("hits", []):
-            text = re.sub(r"<[^>]+>", " ", h.get("comment_text") or "")
+            text = html.unescape(re.sub(r"<[^>]+>", " ", h.get("comment_text") or ""))
             if not AI_RE.search(text):
                 continue
             m = REQUEST_RE.search(text)
