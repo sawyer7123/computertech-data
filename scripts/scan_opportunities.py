@@ -38,6 +38,10 @@ GITHUB_REPOS = [
 ]
 SUBREDDITS = ["LocalLLaMA", "ollama", "StableDiffusion", "OpenAI", "ClaudeAI",
               "ChatGPT", "comfyui", "singularity"]
+# "Doesn't exist yet" phrasing: people asking for a tool or answer nobody has made.
+REQUEST_PHRASES = ["is there a tool", "is there an app", "i wish there was", "does anything exist",
+                   "looking for a tool", "is there any way to", "someone should build", "why is there no"]
+REQUEST_RE = re.compile("(" + "|".join(re.escape(p) for p in REQUEST_PHRASES) + ")", re.I)
 HN_QUERIES = ["AI", "LLM", "GPT", "Claude", "Gemini", "Ollama", "local model", "open source model"]
 
 ERROR_RE = re.compile(
@@ -71,6 +75,8 @@ def iso_to_ts(s):
 
 
 def kind_of(title, default="discussion"):
+    if REQUEST_RE.search(title):
+        return "request"
     if ERROR_RE.search(title):
         return "error"
     if PRICE_RE.search(title):
@@ -112,6 +118,24 @@ def src_hn(log):
             out.append(item("hn", title, link, h.get("created_at_i", NOW),
                             (h.get("points") or 0) + 2 * (h.get("num_comments") or 0),
                             extra={"ext_url": h.get("url")}))
+    return out
+
+
+def src_hn_requests(log):
+    """HN comments where someone asks for a tool or answer that doesn't exist."""
+    out, since = [], int(NOW - 3 * 86400)
+    for phrase in REQUEST_PHRASES:
+        url = ("https://hn.algolia.com/api/v1/search_by_date?tags=comment&hitsPerPage=40"
+               f"&numericFilters=created_at_i>{since}&query={urllib.parse.quote(chr(34) + phrase + chr(34))}")
+        for h in json.loads(fetch(url)).get("hits", []):
+            text = re.sub(r"<[^>]+>", " ", h.get("comment_text") or "")
+            if not AI_RE.search(text):
+                continue
+            m = REQUEST_RE.search(text)
+            snippet = text[max(0, m.start() - 40): m.start() + 160] if m else text[:200]
+            out.append(item("hn-request", snippet, f"https://news.ycombinator.com/item?id={h['objectID']}",
+                            h.get("created_at_i", NOW), 20, kind="request",
+                            extra={"thread": h.get("story_title")}))
     return out
 
 
@@ -238,7 +262,7 @@ def score(it, errors_cov, models_cov):
     age_h = max(0.5, (NOW - it["ts"]) / 3600)
     freshness = math.exp(-age_h / 36)                     # half-ish life ~1 day
     velocity = math.log1p(it["engagement"]) / math.log1p(500)
-    fit = {"error": 1.0, "launch": 0.9, "pricing": 0.85, "question": 0.7, "discussion": 0.4}[it["kind"]]
+    fit = {"request": 1.0, "error": 1.0, "launch": 0.9, "pricing": 0.85, "question": 0.7, "discussion": 0.4}[it["kind"]]
     t = it["title"].lower()
     covered = None
     if it["kind"] == "error" and any(c in t for c in errors_cov):
@@ -256,6 +280,7 @@ def score(it, errors_cov, models_cov):
         "pricing": "Update leaderboard + cost calculator note",
         "question": "Answer-first section on an existing guide",
         "discussion": "Watch only, unless it turns into a how-to question",
+        "request": "Build a small tool or answer page if 2+ people want it",
     }[it["kind"]]
     return it
 
@@ -284,7 +309,7 @@ def main():
     status = {p["id"]: p.get("status", "new") for p in prev}
 
     items = []
-    for name, fn in [("hn", src_hn), ("reddit", src_reddit), ("github", src_github),
+    for name, fn in [("hn", src_hn), ("hn-requests", src_hn_requests), ("reddit", src_reddit), ("github", src_github),
                      ("huggingface", src_huggingface)]:
         try:
             got = fn(log)
