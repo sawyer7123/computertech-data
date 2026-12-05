@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -973,8 +973,8 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.03,
-      "priceOut": 0.187,
+      "priceIn": 0.09,
+      "priceOut": 0.36,
       "modalities": [
         "text"
       ],
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-05",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price increase",
+      "summary": "Input $0.03 -> $0.09/1M (+200.0%); Output $0.187 -> $0.36/1M (+92.5%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
     {
       "date": "2026-12-04",
       "lab": "MiniMax",
