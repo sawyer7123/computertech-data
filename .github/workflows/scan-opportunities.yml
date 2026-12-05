@@ -6,9 +6,6 @@ on:
   schedule:
     - cron: "30 11 * * *"   # 4:30 AM Mountain
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-99eneo]
-    paths: [scripts/scan_opportunities.py, .github/workflows/scan-opportunities.yml]
 
 permissions:
   contents: write
