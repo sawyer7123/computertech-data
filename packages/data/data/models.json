@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -532,7 +532,7 @@
       "context": 1048576,
       "maxOutput": null,
       "priceIn": 0.253,
-      "priceOut": 8.8,
+      "priceOut": 8.1,
       "modalities": [
         "text",
         "image"
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-06",
+      "lab": "Moonshot AI",
+      "type": "price",
+      "title": "Kimi K3.1 Pro price cut",
+      "summary": "Output $8.8 -> $8.1/1M (-8.0%)",
+      "model": "kimi-k3-1-pro",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "auto": true
+    },
     {
       "date": "2026-12-05",
       "lab": "OpenAI",
