@@ -10,6 +10,16 @@
     }
   },
   {
+    "slug": "qwen/qwen4-35b-a3b:tee",
+    "name": "Qwen: Qwen4 35B A3B (TEE)",
+    "created": "2026-12-04",
+    "context": 1048576,
+    "prices": {
+      "in": 0.039,
+      "out": 0.29
+    }
+  },
+  {
     "slug": "minimax/minimax-m4",
     "name": "MiniMax: MiniMax M4",
     "created": "2026-12-03",

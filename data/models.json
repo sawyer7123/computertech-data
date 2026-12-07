@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -908,8 +908,8 @@
       "released": "2026-06-04",
       "context": 262144,
       "maxOutput": null,
-      "priceIn": 0.5,
-      "priceOut": 2.15,
+      "priceIn": 0.25,
+      "priceOut": 2.0,
       "modalities": [
         "text"
       ],
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-07",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price cut",
+      "summary": "Input $0.5 -> $0.25/1M (-50.0%); Output $2.15 -> $2/1M (-7.0%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
     {
       "date": "2026-12-06",
       "lab": "Moonshot AI",
