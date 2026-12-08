@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-07T23:18:54.529Z",
+ "updated": "2026-12-08T21:35:24.856Z",
  "candidates": [
+  {
+   "openrouterId": "inclusionai/ling-3.0-flash-vl",
+   "name": "inclusionAI: Ling 3.0 Flash VL",
+   "expirationDate": "2026-12-15"
+  },
+  {
+   "openrouterId": "tencent/hy4-preview",
+   "name": "Tencent: Hy4 preview",
+   "expirationDate": "2026-12-09"
+  },
   {
    "openrouterId": "openai/gpt-5-image",
    "name": "OpenAI: GPT-5 Image",
@@ -85,6 +95,11 @@
    "openrouterId": "microsoft/phi-4",
    "name": "Microsoft: Phi 4",
    "expirationDate": "2026-12-31"
+  },
+  {
+   "openrouterId": "openai/gpt-4o-2024-05-13",
+   "name": "OpenAI: GPT-4o (2024-05-13)",
+   "expirationDate": "2027-01-13"
   }
  ]
 }
