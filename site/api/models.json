@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -633,7 +633,7 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.05,
+      "priceIn": 0.12,
       "priceOut": 0.48,
       "modalities": [
         "text",
@@ -908,8 +908,8 @@
       "released": "2026-06-04",
       "context": 262144,
       "maxOutput": null,
-      "priceIn": 0.25,
-      "priceOut": 2.0,
+      "priceIn": 0.3,
+      "priceOut": 1.2,
       "modalities": [
         "text"
       ],
@@ -939,8 +939,8 @@
       "released": "2026-04-02",
       "context": 262144,
       "maxOutput": 32768,
-      "priceIn": 0.2,
-      "priceOut": 0.4,
+      "priceIn": 0.1,
+      "priceOut": 0.34,
       "modalities": [
         "text",
         "image"
@@ -1097,6 +1097,36 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-09",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash price increase",
+      "summary": "Input $0.05 -> $0.12/1M (+140.0%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra pricing updated",
+      "summary": "Input $0.25 -> $0.3/1M (+20.0%); Output $2 -> $1.2/1M (-40.0%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-09",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Input $0.2 -> $0.1/1M (-50.0%); Output $0.4 -> $0.34/1M (-15.0%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
     {
       "date": "2026-12-07",
       "lab": "NVIDIA",
