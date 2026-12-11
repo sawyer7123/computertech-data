@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -633,8 +633,8 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.12,
-      "priceOut": 0.48,
+      "priceIn": 0.0498,
+      "priceOut": 0.1992,
       "modalities": [
         "text",
         "image"
@@ -873,8 +873,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.075,
-      "priceOut": 0.3,
+      "priceIn": 0.15,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image",
@@ -939,8 +939,8 @@
       "released": "2026-04-02",
       "context": 262144,
       "maxOutput": 32768,
-      "priceIn": 0.1,
-      "priceOut": 0.34,
+      "priceIn": 0.2,
+      "priceOut": 0.4,
       "modalities": [
         "text",
         "image"
@@ -1097,6 +1097,36 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-11",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash price cut",
+      "summary": "Input $0.12 -> $0.0498/1M (-58.5%); Output $0.48 -> $0.1992/1M (-58.5%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price increase",
+      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-11",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price increase",
+      "summary": "Input $0.1 -> $0.2/1M (+100.0%); Output $0.34 -> $0.4/1M (+17.6%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
     {
       "date": "2026-12-09",
       "lab": "DeepSeek",
