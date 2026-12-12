@@ -1,5 +1,25 @@
 [
   {
+    "slug": "openai/gpt-6.3-astra",
+    "name": "OpenAI: GPT-6.3 Astra",
+    "created": "2026-12-11",
+    "context": 1050000,
+    "prices": {
+      "in": 8.0,
+      "out": 40.0
+    }
+  },
+  {
+    "slug": "openai/gpt-6.3-astra:batch",
+    "name": "OpenAI: GPT-6.3 Astra (batch)",
+    "created": "2026-12-11",
+    "context": 1050000,
+    "prices": {
+      "in": 4.0,
+      "out": 20.0
+    }
+  },
+  {
     "slug": "google/gemini-nano-banana-3",
     "name": "Google: Nano Banana 3",
     "created": "2026-12-08",
