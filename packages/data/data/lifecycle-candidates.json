@@ -1,60 +1,20 @@
 {
- "updated": "2026-12-11T02:54:55.210Z",
+ "updated": "2026-12-12T02:52:20.635Z",
  "candidates": [
+  {
+   "openrouterId": "inclusionai/lingsante-3.1-air-vl",
+   "name": "inclusionAI: LingSante 3.1 Air VL",
+   "expirationDate": "2027-01-10"
+  },
   {
    "openrouterId": "inclusionai/ling-3.0-flash-vl",
    "name": "inclusionAI: Ling 3.0 Flash VL",
    "expirationDate": "2026-12-15"
   },
   {
-   "openrouterId": "openai/gpt-5-image",
-   "name": "OpenAI: GPT-5 Image",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5-pro",
-   "name": "OpenAI: GPT-5 Pro",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5-pro:batch",
-   "name": "OpenAI: GPT-5 Pro (batch)",
-   "expirationDate": "2026-12-11"
-  },
-  {
    "openrouterId": "z-ai/glm-4.5v",
    "name": "Z.ai: GLM 4.5V",
    "expirationDate": "2026-12-31"
-  },
-  {
-   "openrouterId": "openai/gpt-5",
-   "name": "OpenAI: GPT-5",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5:batch",
-   "name": "OpenAI: GPT-5 (batch)",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5-mini",
-   "name": "OpenAI: GPT-5 Mini",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5-mini:batch",
-   "name": "OpenAI: GPT-5 Mini (batch)",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5-nano",
-   "name": "OpenAI: GPT-5 Nano",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/gpt-5-nano:batch",
-   "name": "OpenAI: GPT-5 Nano (batch)",
-   "expirationDate": "2026-12-11"
   },
   {
    "openrouterId": "mistralai/codestral-2508",
@@ -70,21 +30,6 @@
    "openrouterId": "z-ai/glm-4.5",
    "name": "Z.ai: GLM 4.5",
    "expirationDate": "2026-12-31"
-  },
-  {
-   "openrouterId": "openai/o3-pro",
-   "name": "OpenAI: o3 Pro",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/o3",
-   "name": "OpenAI: o3",
-   "expirationDate": "2026-12-11"
-  },
-  {
-   "openrouterId": "openai/o3:batch",
-   "name": "OpenAI: o3 (batch)",
-   "expirationDate": "2026-12-11"
   },
   {
    "openrouterId": "microsoft/phi-4",
