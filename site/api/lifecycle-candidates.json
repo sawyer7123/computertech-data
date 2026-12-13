@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-12T02:52:20.635Z",
+ "updated": "2026-12-13T01:35:36.344Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -10,6 +10,11 @@
    "openrouterId": "inclusionai/ling-3.0-flash-vl",
    "name": "inclusionAI: Ling 3.0 Flash VL",
    "expirationDate": "2026-12-15"
+  },
+  {
+   "openrouterId": "z-ai/glm-4.7",
+   "name": "Z.ai: GLM 4.7",
+   "expirationDate": "2026-12-31"
   },
   {
    "openrouterId": "z-ai/glm-4.5v",
