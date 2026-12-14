@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -633,8 +633,8 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.05,
-      "priceOut": 0.48,
+      "priceIn": 0.0498,
+      "priceOut": 0.1992,
       "modalities": [
         "text",
         "image"
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-14",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash price cut",
+      "summary": "Output $0.48 -> $0.1992/1M (-58.5%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
+      "auto": true
+    },
     {
       "date": "2026-12-13",
       "lab": "MiniMax",
