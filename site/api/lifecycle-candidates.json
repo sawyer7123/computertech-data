@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T01:21:59.564Z",
+ "updated": "2026-12-15T07:05:02.516Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -12,14 +12,84 @@
    "expirationDate": "2026-12-15"
   },
   {
+   "openrouterId": "google/gemini-3.7-flash",
+   "name": "Google: Gemini 3.7 Flash",
+   "expirationDate": "2027-01-28"
+  },
+  {
+   "openrouterId": "google/gemini-3.7-flash:batch",
+   "name": "Google: Gemini 3.7 Flash (batch)",
+   "expirationDate": "2027-01-28"
+  },
+  {
+   "openrouterId": "google/gemini-3.6-flash",
+   "name": "Google: Gemini 3.6 Flash",
+   "expirationDate": "2027-01-28"
+  },
+  {
+   "openrouterId": "google/gemini-3.6-flash:batch",
+   "name": "Google: Gemini 3.6 Flash (batch)",
+   "expirationDate": "2027-01-28"
+  },
+  {
+   "openrouterId": "google/gemini-3.1-flash-lite-preview",
+   "name": "Google: Gemini 3.1 Flash Lite Preview",
+   "expirationDate": "2026-12-28"
+  },
+  {
+   "openrouterId": "google/gemini-3.1-flash-image-preview",
+   "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
+   "expirationDate": "2026-12-28"
+  },
+  {
+   "openrouterId": "openai/gpt-audio",
+   "name": "OpenAI: GPT Audio",
+   "expirationDate": "2027-01-20"
+  },
+  {
+   "openrouterId": "openai/gpt-audio-mini",
+   "name": "OpenAI: GPT Audio Mini",
+   "expirationDate": "2027-01-20"
+  },
+  {
    "openrouterId": "z-ai/glm-4.7",
    "name": "Z.ai: GLM 4.7",
    "expirationDate": "2026-12-31"
   },
   {
+   "openrouterId": "google/gemini-3-pro-image-preview",
+   "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
+   "expirationDate": "2026-12-28"
+  },
+  {
+   "openrouterId": "google/gemini-2.5-flash-image",
+   "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
+   "expirationDate": "2027-03-15"
+  },
+  {
    "openrouterId": "z-ai/glm-4.5v",
    "name": "Z.ai: GLM 4.5V",
    "expirationDate": "2026-12-31"
+  },
+  {
+   "openrouterId": "openai/gpt-5",
+   "name": "OpenAI: GPT-5",
+   "expirationDate": "2027-02-09"
+  },
+  {
+   "openrouterId": "openai/gpt-5-nano",
+   "name": "OpenAI: GPT-5 Nano",
+   "expirationDate": "2027-02-09"
+  },
+  {
+   "openrouterId": "anthropic/claude-opus-4.1",
+   "name": "Anthropic: Claude Opus 4.1",
+   "expirationDate": "2027-01-08"
+  },
+  {
+   "openrouterId": "anthropic/claude-opus-4.1:batch",
+   "name": "Anthropic: Claude Opus 4.1 (batch)",
+   "expirationDate": "2026-12-28"
   },
   {
    "openrouterId": "mistralai/codestral-2508",
@@ -35,6 +105,21 @@
    "openrouterId": "z-ai/glm-4.5",
    "name": "Z.ai: GLM 4.5",
    "expirationDate": "2026-12-31"
+  },
+  {
+   "openrouterId": "google/gemini-2.5-pro-preview",
+   "name": "Google: Gemini 2.5 Pro Preview 06-05",
+   "expirationDate": "2026-12-28"
+  },
+  {
+   "openrouterId": "openai/gpt-4.1-mini",
+   "name": "OpenAI: GPT-4.1 Mini",
+   "expirationDate": "2027-01-14"
+  },
+  {
+   "openrouterId": "openai/gpt-4.1-mini:batch",
+   "name": "OpenAI: GPT-4.1 Mini (batch)",
+   "expirationDate": "2027-01-14"
   },
   {
    "openrouterId": "microsoft/phi-4",
