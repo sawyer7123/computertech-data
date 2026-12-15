@@ -1,5 +1,15 @@
 [
   {
+    "slug": "deepseek/deepseek-v4.1-flash-1214",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
+    "created": "2026-12-14",
+    "context": 1048576,
+    "prices": {
+      "in": 0.08,
+      "out": 0.1
+    }
+  },
+  {
     "slug": "openai/gpt-6.3-astra",
     "name": "OpenAI: GPT-6.3 Astra",
     "created": "2026-12-11",
