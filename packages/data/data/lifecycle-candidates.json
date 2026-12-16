@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15T07:05:02.516Z",
+ "updated": "2026-12-16T04:33:02.706Z",
  "candidates": [
+  {
+   "openrouterId": "meta/muse-ember-1.1:free",
+   "name": "Meta: Muse Ember 1.1 (free)",
+   "expirationDate": "2026-12-16"
+  },
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
    "name": "inclusionAI: LingSante 3.1 Air VL",
    "expirationDate": "2027-01-10"
-  },
-  {
-   "openrouterId": "inclusionai/ling-3.0-flash-vl",
-   "name": "inclusionAI: Ling 3.0 Flash VL",
-   "expirationDate": "2026-12-15"
   },
   {
    "openrouterId": "google/gemini-3.7-flash",
@@ -50,11 +50,6 @@
    "openrouterId": "openai/gpt-audio-mini",
    "name": "OpenAI: GPT Audio Mini",
    "expirationDate": "2027-01-20"
-  },
-  {
-   "openrouterId": "z-ai/glm-4.7",
-   "name": "Z.ai: GLM 4.7",
-   "expirationDate": "2026-12-31"
   },
   {
    "openrouterId": "google/gemini-3-pro-image-preview",
