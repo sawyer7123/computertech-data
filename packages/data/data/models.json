@@ -873,8 +873,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.075,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image",
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-16",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
     {
       "date": "2026-12-16",
       "lab": "NVIDIA",
@@ -1471,15 +1481,6 @@
       "summary": "Anthropic launched Claude Opus 5.5 with a 1M-token context window at $4/$20 per million tokens.",
       "model": "Claude Opus 5.5",
       "url": "https://www.anthropic.com/news"
-    },
-    {
-      "date": "2026-09-21",
-      "lab": "xAI",
-      "type": "release",
-      "title": "xAI launches multimodal flagship model Grok 4.7",
-      "summary": "xAI released Grok 4.7, a major upgrade adding native text, image, and video processing within a 500K-token context window for coding and complex knowledge work.",
-      "model": "Grok 4.7",
-      "url": "https://x.ai/news"
     }
   ],
   "media": {
