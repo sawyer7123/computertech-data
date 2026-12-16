@@ -1,12 +1,42 @@
 [
   {
+    "slug": "google/lyria-4",
+    "name": "Google: Lyria 4",
+    "created": "2026-12-15",
+    "context": 1048576,
+    "prices": {
+      "in": 0.0,
+      "out": 0.0
+    }
+  },
+  {
+    "slug": "qwen/qwen3.8-flash-next",
+    "name": "Qwen: Qwen3.8 Flash Next",
+    "created": "2026-12-15",
+    "context": 262144,
+    "prices": {
+      "in": 0.15,
+      "out": 0.5
+    }
+  },
+  {
     "slug": "deepseek/deepseek-v4.1-flash-1214",
     "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.08,
-      "out": 0.1
+      "in": 0.3,
+      "out": 1.2
+    }
+  },
+  {
+    "slug": "deepseek/deepseek-v4.1-flash-1214:batch",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
+    "created": "2026-12-14",
+    "context": 1048576,
+    "prices": {
+      "in": 0.05,
+      "out": 0.2
     }
   },
   {
