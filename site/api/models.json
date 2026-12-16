@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -908,8 +908,8 @@
       "released": "2026-06-04",
       "context": 262144,
       "maxOutput": null,
-      "priceIn": 0.3,
-      "priceOut": 1.2,
+      "priceIn": 0.5,
+      "priceOut": 2.2,
       "modalities": [
         "text"
       ],
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-16",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price increase",
+      "summary": "Input $0.3 -> $0.5/1M (+66.7%); Output $1.2 -> $2.2/1M (+83.3%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
     {
       "date": "2026-12-15",
       "lab": "Moonshot AI",
@@ -1470,15 +1480,6 @@
       "summary": "xAI released Grok 4.7, a major upgrade adding native text, image, and video processing within a 500K-token context window for coding and complex knowledge work.",
       "model": "Grok 4.7",
       "url": "https://x.ai/news"
-    },
-    {
-      "date": "2026-09-03",
-      "lab": "OpenAI",
-      "type": "release",
-      "title": "OpenAI launches GPT-6 Astra flagship",
-      "summary": "OpenAI launched its 1.05M-context GPT-6 Astra flagship at $10/$50 per million tokens.",
-      "model": "GPT-6 Astra",
-      "url": "https://openai.com/news/"
     }
   ],
   "media": {
