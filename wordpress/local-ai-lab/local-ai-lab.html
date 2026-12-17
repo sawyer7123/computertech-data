@@ -271,6 +271,16 @@
   .ctlab .scan{opacity:0}
   .ctlab .cell,.ctlab .bar i,.ctlab .gauge .nd,.ctlab button{transition:none}
 }
+
+/* WordPress theme guard: Astra + ct-restyle style every .entry-content h2/h3 (top rule, left bar, padding) and box the page; undo that here only */
+body:has(.ctlab){overflow-x:clip}
+body:has(.ctlab) .ast-container{max-width:none!important;padding:0!important;display:block!important}
+body:has(.ctlab) #primary,body:has(.ctlab) .content-area,body:has(.ctlab) .site-main,body:has(.ctlab) .entry-content,body:has(.ctlab) article.page,body:has(.ctlab) .ast-article-single{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;float:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body .entry-content .ctlab.ctlab h2,html body .entry-content .ctlab.ctlab h3{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+html body .entry-content .ctlab.ctlab .sec h2{font:800 clamp(26px,3vw,36px)/1.1 var(--sans)!important;margin:8px 0 10px!important;letter-spacing:-.015em}
+html body .entry-content .ctlab.ctlab .rung h3{font:800 21px/1.15 var(--sans)!important;margin:0!important}
+html body .entry-content .ctlab.ctlab .rung h3 span{-webkit-text-fill-color:var(--cyan)!important;color:var(--cyan)!important}
+html body .entry-content .ctlab.ctlab .qa h3{font:700 19px/1.35 var(--sans)!important;margin:0!important}
 </style>
 
 <section class="hero">

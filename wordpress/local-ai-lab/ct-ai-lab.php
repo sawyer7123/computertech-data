@@ -414,6 +414,15 @@ function ctlab_exit() {
 }
 
 add_action( 'template_redirect', 'ctlab_route', 1 );
+
+// Rank Math's own "*-sitemap.xml" rewrite wins over ours and 404s this URL, so serve it before WP routes the request.
+add_action( 'init', function () {
+	$path = wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ); // phpcs:ignore
+	if ( '/local-ai-lab-sitemap.xml' === $path ) {
+		ctlab_serve_sitemap();
+	}
+}, 99 );
+
 function ctlab_route() {
 	$type = (string) get_query_var( 'ctlab' );
 	if ( $type === '' ) {
