@@ -75,6 +75,10 @@ OUR_ENTRIES = {
     "AI tools": [("ComputerTech", "/", "hands-on AI tool reviews plus free in-browser AI tools")],
 }
 
+RELEVANT_RE = re.compile(r"(llm|local|ollama|webgpu|gpu|mcp|ai tool|ai-tool|aitools|generative|"
+                         r"self-hosted|selfhosted|inference|transformers|chatgpt|gpt|open source ai)", re.I)
+IRRELEVANT_RE = re.compile(r"(finance|blender|trading|medical|healthcare|chinese|-zh|course|paper|research)", re.I)
+
 STOP = set("the a an and or for of to in on with your you best top free tools tool ai app apps "
            "software review reviews vs alternatives guide how what is are 2024 2025 2026 2027 "
            "using use new list".split())
@@ -157,6 +161,9 @@ def scan_awesome():
             continue
         for r in res.get("items", []):
             fn = r["full_name"]
+            blob = (fn + " " + (r.get("description") or "")).lower()
+            if not RELEVANT_RE.search(blob) or IRRELEVANT_RE.search(blob):
+                continue
             if fn in seen or r.get("archived") or fn.startswith("sawyer7123/"):
                 continue
             seen.add(fn)
@@ -206,7 +213,7 @@ def scan_hn():
 A_TAG_RE = re.compile(r"<a\b([^>]*)>", re.I)
 LINK_RE = re.compile(r"<a\b[^>]*?href\s*=\s*[\"']([^\"'#]+)[\"'][^>]*>(.*?)</a>", re.I | re.S)
 TAG_RE = re.compile(r"<[^>]+>")
-CONTACT_RE = re.compile(r"(contact|about|write-for-us|contribute|submit|advertis|tips)", re.I)
+CONTACT_RE = re.compile(r"(/contact|/about|write-for-us|/contribute|contact us|about us)", re.I)
 
 
 def probe(url):
@@ -221,13 +228,12 @@ def probe(url):
             st, final, _ = fetch(url, method=method, limit=2048)
             if host_of(final) != host and host_of(final).endswith(("godaddy.com", "sedo.com", "dan.com", "afternic.com", "hugedomains.com")):
                 return "domain parked / for sale"
-            return None if st < 400 else f"HTTP {st}"
+            return f"HTTP {st}" if st in (404, 410) else None
         except urllib.error.HTTPError as e:
             if method == "HEAD" and e.code in (403, 405, 429, 501):
                 continue
-            if e.code in (401, 403, 429):
-                return None  # blocked bots, not dead
-            return f"HTTP {e.code}"
+            # only "gone" codes count as dead; 4xx/5xx like 403/406/429/503 are bot blocks or blips
+            return f"HTTP {e.code}" if e.code in (404, 410) else None
         except Exception as e:  # noqa: BLE001
             if method == "GET":
                 return f"unreachable ({type(e).__name__})"
