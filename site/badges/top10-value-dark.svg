@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="AI LEADERBOARD Top 10 for value">
+<title>AI LEADERBOARD Top 10 for value COMPUTERTECH.CO · RANKED</title>
+<rect x="0.5" y="0.5" width="239" height="63" rx="6" fill="#04070B" stroke="#16323F"/>
+<rect x="0.5" y="0.5" width="5" height="63" rx="2" fill="#FFB547"/>
+<g fill="none" stroke="#FFB547" stroke-width="1.6"><rect x="18" y="16" width="32" height="32" rx="4"/><path d="M26 16v-5M34 16v-5M42 16v-5M26 53v-5M34 53v-5M42 53v-5M13 24h5M13 32h5M13 40h5M50 24h5M50 32h5M50 40h5"/></g>
+<text x="34" y="37" text-anchor="middle" font-family="Arial Black,Arial,Helvetica,sans-serif" font-weight="900" font-size="13" fill="#FFB547">CT</text>
+<text x="66" y="21" font-family="Menlo,Consolas,monospace" font-size="9.5" letter-spacing="1.2" fill="#93AEB9">AI LEADERBOARD</text>
+<text x="66" y="40" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="16" fill="#E8F7FC">Top 10 for value</text>
+<text x="66" y="54" font-family="Menlo,Consolas,monospace" font-size="9" letter-spacing=".6" fill="#FFB547">COMPUTERTECH.CO · RANKED</text>
+</svg>
