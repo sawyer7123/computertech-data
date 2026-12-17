@@ -159,13 +159,97 @@
   .ctlab .shr .bp{flex-basis:auto}
 }
 @media (prefers-reduced-motion:reduce){.ctlab .flow{animation:none}.ctlab .cell,.ctlab .bar i{transition:none}}
+
+@media (min-width:880px){.ctlab .hero .wrap{grid-template-columns:minmax(0,11fr) minmax(0,12fr);gap:48px}}
+/* ===== Opus polish v2: atmosphere, glow, depth ===== */
+.ctlab{background:
+  radial-gradient(900px 500px at 85% -10%,rgba(63,224,255,.10),transparent 60%),
+  radial-gradient(700px 600px at -10% 30%,rgba(27,143,174,.10),transparent 60%),
+  linear-gradient(rgba(22,50,63,.22) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(22,50,63,.22) 1px,transparent 1px) 0 0/48px 48px,
+  var(--void)}
+.ctlab .sec{border-top:0;position:relative}
+.ctlab .sec::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(63,224,255,.45) 30%,rgba(63,224,255,.45) 70%,transparent)}
+.ctlab .eyebrow{display:inline-flex;align-items:center;gap:10px}
+.ctlab .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(63,224,255,.15),0 0 12px var(--cyan);animation:ctpulse 2.4s ease-in-out infinite}
+@keyframes ctpulse{50%{box-shadow:0 0 0 6px rgba(63,224,255,0),0 0 18px var(--cyan)}}
+.ctlab .sec h2{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;line-height:1.08}
+/* hero */
+.ctlab .hero{background:radial-gradient(70% 80% at 75% 45%,rgba(63,224,255,.13) 0%,transparent 60%)}
+.ctlab .hero .wrap{padding-block:clamp(36px,6vw,88px)}
+.ctlab .hero h1{font-size:clamp(38px,4.9vw,62px);line-height:1;letter-spacing:-.035em;text-wrap:balance}
+.ctlab .hero h1 em{font-style:normal;color:transparent;background:linear-gradient(92deg,#E8F7FC 10%,#3FE0FF 90%);-webkit-background-clip:text;background-clip:text}
+.ctlab .hero .sub{font-size:18px;line-height:1.6}
+.ctlab .bp{background:linear-gradient(180deg,#7DEBFF,#3FE0FF 55%,#22C7EA);box-shadow:0 0 0 1px rgba(63,224,255,.6),0 10px 30px -8px rgba(63,224,255,.55),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .15s,box-shadow .2s}
+.ctlab .bp:hover:not(:disabled){background:linear-gradient(180deg,#A5F2FF,#5FE6FF 55%,#3FE0FF);transform:translateY(-1px);box-shadow:0 0 0 1px #3FE0FF,0 16px 40px -8px rgba(63,224,255,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.ctlab .bp:active:not(:disabled){transform:translateY(0)}
+.ctlab .big{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px}
+.ctlab .big::before{content:"";width:0;height:0;border-left:11px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.ctlab .big::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:ctsheen 3.8s ease-in-out 1s infinite}
+@keyframes ctsheen{30%,100%{transform:translateX(120%)}}
+.ctlab .bg{background:rgba(10,19,27,.6);transition:border-color .2s,box-shadow .2s,background .2s}
+.ctlab .bg:hover:not(:disabled){background:rgba(63,224,255,.06);box-shadow:0 0 0 1px rgba(63,224,255,.25),0 8px 24px -12px rgba(63,224,255,.5)}
+.ctlab .tele{background:rgba(22,50,63,.7);backdrop-filter:blur(8px);box-shadow:0 20px 50px -30px #000}
+.ctlab .tele>div{background:rgba(10,19,27,.86)}
+.ctlab .yes::before,.ctlab .no::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:7px;vertical-align:1px;background:currentColor;box-shadow:0 0 8px currentColor}
+/* stage */
+.ctlab .stage{background:linear-gradient(180deg,rgba(13,27,37,.85),rgba(6,12,18,.92));box-shadow:0 0 0 1px rgba(63,224,255,.06),0 40px 80px -40px rgba(63,224,255,.35),inset 0 1px 0 rgba(255,255,255,.04);padding:18px 18px 14px}
+.ctlab .stage .live b{text-shadow:0 0 24px rgba(63,224,255,.55)}
+.ctlab .stage.run{box-shadow:0 0 0 1px rgba(63,224,255,.3),0 40px 90px -30px rgba(63,224,255,.55)}
+.ctlab .cell{fill:#0C1D29;transition:fill .5s}
+.ctlab .cell.on{fill:#1B8FAE}
+.ctlab .cell.warm{fill:#3FE0FF;transition:fill .08s}
+.ctlab .cell.hot{fill:#FFFFFF}
+.ctlab .scan{animation:ctscan 3.2s linear infinite}
+.ctlab .stage.run .scan{animation-duration:1.1s}
+@keyframes ctscan{from{transform:translateY(0)}to{transform:translateY(170px)}}
+.ctlab .pulse{stroke-dasharray:10 90;animation:ctpl 2.6s linear infinite}
+.ctlab .stage.run .pulse{animation-duration:.9s}
+@keyframes ctpl{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.ctlab .bar{height:6px;background:#0C1D29}
+.ctlab .bar i{box-shadow:0 0 12px var(--cyan)}
+.ctlab .steps span{padding:3px 8px;border:1px solid transparent;border-radius:3px}
+.ctlab .steps span.on{border-color:rgba(63,224,255,.5);background:rgba(63,224,255,.08)}
+/* result */
+.ctlab #res{background:radial-gradient(60% 90% at 15% 30%,rgba(255,181,71,.10),transparent 60%)}
+.ctlab .tps b{text-shadow:0 0 40px rgba(255,181,71,.45),0 0 2px rgba(255,181,71,.6);background:linear-gradient(180deg,#FFD58F,#FFB547 60%,#E8902A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ctlab .cmp{background:rgba(10,19,27,.7);border:1px solid var(--line);border-radius:8px;padding:16px}
+.ctlab .cmp .r .t i{box-shadow:0 0 10px rgba(63,224,255,.5)}
+.ctlab .cmp .r.me .t i{background:linear-gradient(90deg,#E8902A,#FFB547);box-shadow:0 0 12px rgba(255,181,71,.6)}
+.ctlab .cmp .r.me{color:var(--amber);font-weight:600}
+/* ladder */
+.ctlab .lc{transition:transform .2s,border-color .2s,box-shadow .2s;padding:20px}
+.ctlab .lc:hover{transform:translateY(-3px);border-color:rgba(63,224,255,.45);box-shadow:0 24px 50px -28px rgba(63,224,255,.6)}
+.ctlab .brain{display:flex;gap:4px;margin:2px 0 4px}
+.ctlab .brain i{flex:1;height:8px;border-radius:2px;background:#0F2431}
+.ctlab .brain i.f{background:linear-gradient(90deg,#1B8FAE,#3FE0FF);box-shadow:0 0 8px rgba(63,224,255,.45)}
+.ctlab .lc .spec div b{text-shadow:0 0 18px rgba(63,224,255,.35)}
+/* board */
+.ctlab #lbWrap{background:rgba(10,19,27,.72);border:1px solid var(--line);border-radius:8px;padding:6px 14px;overflow-x:auto}
+.ctlab table.lb tbody tr{transition:background .15s}
+.ctlab table.lb tbody tr:hover td{background:rgba(63,224,255,.04)}
+.ctlab table.lb tbody tr:last-child td{border-bottom:0}
+.ctlab table.lb .rk{font:400 22px/1 var(--num);color:#2B5466;width:2.2em}
+.ctlab table.lb tr:first-child .rk{color:var(--cyan);text-shadow:0 0 14px rgba(63,224,255,.6)}
+.ctlab .rng b{text-shadow:0 0 14px rgba(63,224,255,.35)}
+.ctlab .rng .t i{background:linear-gradient(90deg,rgba(27,143,174,.5),rgba(63,224,255,.55))}
+.ctlab .rng .t em{box-shadow:0 0 8px var(--cyan)}
+.ctlab .tabs button{border-radius:3px;background:rgba(10,19,27,.6)}
+.ctlab .tabs button[aria-selected=true]{box-shadow:0 0 18px -4px rgba(63,224,255,.7)}
+.ctlab .empty{background:rgba(10,19,27,.6)}
+/* faq */
+.ctlab #faqList{border:1px solid var(--line);border-radius:8px;background:rgba(10,19,27,.72);padding:4px 20px}
+.ctlab details:last-child{border-bottom:0}
+.ctlab details summary:hover{color:var(--cyan)}
+.ctlab .foot{border-top:0;background:linear-gradient(90deg,transparent,rgba(63,224,255,.05),transparent)}
+@media (prefers-reduced-motion:reduce){.ctlab .scan,.ctlab .pulse,.ctlab .big::after,.ctlab .eyebrow::before{animation:none}.ctlab .lc:hover,.ctlab .bp:hover{transform:none}}
 </style>
 
 <section class="hero">
  <div class="wrap">
   <div>
    <p class="mono eyebrow">Local AI Lab &middot; real speed, measured on your PC</p>
-   <h1>How fast does AI run on your PC? Test it in your browser.</h1>
+   <h1>How fast does AI run on <em>your&nbsp;PC?</em> Test it in your browser.</h1>
    <p class="sub">One click runs a small AI model on your own graphics card and measures how many words per second it can write. Nothing to install, and nothing you type leaves your computer.</p>
    <button type="button" class="bp big" id="goQuick">Run the speed test</button>
    <p class="fine" id="goNote">Quick test: about 270 MB download the first time, under a minute.</p>
@@ -352,26 +436,40 @@ async function probe(){
 /* ---------- die drawing (machine interior) ---------- */
 const CELLS=[];
 (function drawDie(){
-  const svg=$("die"),NS="http://www.w3.org/2000/svg";let h="";
-  // board traces / data buses
-  h+='<g stroke="#16323F" stroke-width="1" fill="none">';
-  for(let i=0;i<8;i++){const y=60+i*25;h+=`<path d="M10 ${y}H70"/><path d="M330 ${y}H390"/>`}
-  h+='</g><g stroke="#1B8FAE" stroke-width="1.5" fill="none" class="flow"><path d="M10 110H70"/><path d="M330 185H390"/><path d="M200 10V40"/><path d="M200 260V290"/></g>';
-  // package + pins
-  h+='<rect x="70" y="40" width="260" height="220" rx="6" fill="#0A131B" stroke="#16323F"/>';
-  for(let i=0;i<12;i++){const x=88+i*20;h+=`<rect x="${x}" y="32" width="6" height="8" fill="#16323F"/><rect x="${x}" y="260" width="6" height="8" fill="#16323F"/>`}
+  const svg=$("die");let h="";
+  h+='<defs><linearGradient id="ctPkg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132836"/><stop offset="1" stop-color="#08121A"/></linearGradient>'+
+     '<radialGradient id="ctHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3FE0FF" stop-opacity=".28"/><stop offset="1" stop-color="#3FE0FF" stop-opacity="0"/></radialGradient>'+
+     '<linearGradient id="ctScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0FF" stop-opacity="0"/><stop offset="1" stop-color="#3FE0FF" stop-opacity=".35"/></linearGradient>'+
+     '<filter id="ctGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+     '<clipPath id="ctDieClip"><rect x="112" y="62" width="176" height="176" rx="3"/></clipPath></defs>';
+  h+='<ellipse cx="200" cy="150" rx="190" ry="140" fill="url(#ctHalo)"/>';
+  // traces on four sides with travelling light pulses
+  h+='<g fill="none" stroke-linecap="round">';
+  for(let i=0;i<9;i++){const y=58+i*23;const l=`M4 ${y+(i%3)*2}H40L52 ${y}H70`,r=`M330 ${y}H348L360 ${y+(i%2?6:-6)}H396`;
+    h+=`<path d="${l}" stroke="#16323F"/><path d="${r}" stroke="#16323F"/>`;
+    if(i%2===0)h+=`<path class="pulse" pathLength="100" d="${l}" stroke="#3FE0FF" stroke-width="1.6" style="animation-delay:${-i*.37}s" filter="url(#ctGlow)"/>`;
+    else h+=`<path class="pulse" pathLength="100" d="${r}" stroke="#3FE0FF" stroke-width="1.6" style="animation-delay:${-i*.29}s;animation-direction:reverse" filter="url(#ctGlow)"/>`;}
+  for(let i=0;i<7;i++){const x=110+i*30;h+=`<path d="M${x} 2V32" stroke="#16323F"/><path d="M${x} 268V298" stroke="#16323F"/>`;
+    if(i%3===1)h+=`<path class="pulse" pathLength="100" d="M${x} 2V32" stroke="#3FE0FF" stroke-width="1.6" style="animation-delay:${-i*.5}s" filter="url(#ctGlow)"/><path class="pulse" pathLength="100" d="M${x} 298V268" stroke="#3FE0FF" stroke-width="1.6" style="animation-delay:${-i*.41}s" filter="url(#ctGlow)"/>`}
+  h+='</g>';
+  // package with pins on all sides
+  h+='<rect x="70" y="40" width="260" height="220" rx="8" fill="url(#ctPkg)" stroke="#1E4252"/><rect x="74" y="44" width="252" height="212" rx="6" fill="none" stroke="rgba(255,255,255,.04)"/>';
+  for(let i=0;i<12;i++){const x=88+i*20;h+=`<rect x="${x}" y="33" width="6" height="7" rx="1" fill="#2A5566"/><rect x="${x}" y="260" width="6" height="7" rx="1" fill="#2A5566"/>`}
+  for(let i=0;i<10;i++){const y=56+i*20;h+=`<rect x="63" y="${y}" width="7" height="6" rx="1" fill="#2A5566"/><rect x="330" y="${y}" width="7" height="6" rx="1" fill="#2A5566"/>`}
   // die
-  h+='<rect x="112" y="62" width="176" height="176" rx="3" fill="#061017" stroke="#1B8FAE"/>';
-  h+='<g id="cells">';
-  for(let r=0;r<16;r++)for(let c=0;c<16;c++)h+=`<rect class="cell" x="${116+c*10.75}" y="${66+r*10.75}" width="8.75" height="8.75" rx="1"/>`;
-  h+='</g><text x="112" y="56" fill="#93AEB9" font-family="IBM Plex Mono,monospace" font-size="11" letter-spacing=".5">DIE 16x16 · 256 TOKENS</text>';
-  h+='<path d="M70 50V40H80M330 250V260H320" stroke="#3FE0FF" fill="none"/>';
+  h+='<rect x="108" y="58" width="184" height="184" rx="5" fill="none" stroke="#3FE0FF" stroke-opacity=".35" filter="url(#ctGlow)"/>';
+  h+='<rect x="112" y="62" width="176" height="176" rx="3" fill="#050D13" stroke="#1B8FAE"/>';
+  h+='<g id="cells" filter="url(#ctGlow)">';
+  for(let r=0;r<16;r++)for(let c=0;c<16;c++)h+=`<rect class="cell" x="${116+c*10.75}" y="${66+r*10.75}" width="8.75" height="8.75" rx="1.5"/>`;
+  h+='</g><g clip-path="url(#ctDieClip)"><rect class="scan" x="112" y="40" width="176" height="22" fill="url(#ctScan)"/></g>';
+  h+='<text x="84" y="252" fill="#5D8696" font-family="IBM Plex Mono,monospace" font-size="8" letter-spacing="1">CT-LAB · 256 TOKEN DIE</text>';
+  h+='<circle cx="86" cy="56" r="3" fill="none" stroke="#3FE0FF" stroke-opacity=".6"/>';
   svg.innerHTML=h;
   svg.querySelectorAll(".cell").forEach(c=>CELLS.push(c));
 })();
 let lastHot=-1;
 function lightCells(n){
-  for(let i=0;i<CELLS.length;i++){CELLS[i].classList.toggle("on",i<n);}
+  for(let i=0;i<CELLS.length;i++){CELLS[i].classList.toggle("on",i<n);CELLS[i].classList.toggle("warm",i<n&&i>=n-10);}
   if(lastHot>=0&&CELLS[lastHot])CELLS[lastHot].classList.remove("hot");
   lastHot=Math.min(n,CELLS.length)-1;if(lastHot>=0)CELLS[lastHot].classList.add("hot");
 }
@@ -392,7 +490,7 @@ function renderLadder(){
       else if(g.v>0&&g.v<t.vram+1&&k!=="quick")warn=`Tight fit: your ${esc(g.n)} has ${g.v} GB and this test needs about ${t.vram} GB. Close games and other heavy tabs first.`;
     }
     const lbl=k==="quick"?"Run Quick test":`Run ${t.label} test (${t.dl.replace("~","")} download)`;
-    return `<div class="card br lc"><p class="mono mut">${t.label} &middot; ${t.name}</p><h3>${t.label} (${t.size})</h3>
+    return `<div class="card br lc"><p class="mono mut">${t.label} &middot; ${t.name}</p><h3>${t.label} (${t.size})</h3><div class="brain" aria-hidden="true">${[1,2,3,4,5,6,7,8].map(i=>`<i class="${i<=({quick:1,small:2,medium:4,heavy:8})[k]?"f":""}"></i>`).join("")}</div>
       <div class="spec"><div><b>${t.dl.replace("~","")}</b><span>one-time download</span></div><div><b>${t.vram} GB</b><span>graphics memory needed</span></div></div>
       <p>${t.blurb}</p>${warn?`<p class="warn">${warn}</p>`:""}
       <button type="button" class="${k==="quick"?"bp":"bg"}" data-run="${k}" ${S.webgpu===false||S.busy?"disabled":""}>${lbl}</button></div>`}).join("");
@@ -470,7 +568,7 @@ function readMeaning(tps){
 function renderResult(){
   const R=S.result;if(!R)return;const t=TESTS[R.test],g=$("gpuSel").value;
   $("rHead").textContent=`Your result · ${t.label} test · ${t.name}`;
-  $("rTps").textContent=fmt(R.tps);
+  {const el=$("rTps"),to=R.tps;if(el.dataset.v!==String(to)){el.dataset.v=String(to);if(matchMedia("(prefers-reduced-motion: reduce)").matches)el.textContent=fmt(to);else{const t0=performance.now(),d=900;const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=k<1?String(Math.round(to*e)):fmt(to);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}}
   $("rVerdict").textContent=readMeaning(R.tps);
   $("rDetail").textContent=`${g||"Your graphics card"} on ${ENV.os}, ${ENV.browser}. 4-bit model (${/q4f16/.test(R.model)?"f16":"f32"} mode), ${R.tokens} tokens written${R.prefill?`, reads your question at ${R.prefill} tokens/sec`:""}.`;
   const rows=rowsForTest(R.test),same=(S.exp&&S.exp.benchmarks||[]).filter(b=>b.gpu===g&&b.model===R.model)[0]||rows.find(b=>b.gpu===g);
@@ -545,11 +643,11 @@ function renderBoard(){
   const rows=rowsForTest(S.tab),me=$("gpuSel").value,t=TESTS[S.tab];
   if(!rows.length){$("lbWrap").innerHTML=`<div class="empty"><p style="color:var(--ink);font-weight:600">No one has shared a ${t.label} test result yet.</p><p>Run the ${t.label} test above and add your result to be the first on the board.</p></div>`;return}
   const mx=Math.max(...rows.map(b=>b.tokensPerSec.p75||b.tokensPerSec.median))*1.05||1;
-  $("lbWrap").innerHTML=`<table class="lb"><thead><tr><th>Graphics card</th><th class="spd">Middle speed (tok/s)</th><th>Runs</th><th class="cfc">Confidence</th></tr></thead><tbody>`+rows.map(b=>{
+  $("lbWrap").innerHTML=`<table class="lb"><thead><tr><th class="rk" aria-label="Rank">#</th><th>Graphics card</th><th class="spd">Middle speed (tok/s)</th><th>Runs</th><th class="cfc">Confidence</th></tr></thead><tbody>`+rows.map((b,ix)=>{
     const s=b.tokensPerSec,p25=s.p25!=null?s.p25:s.median,p75=s.p75!=null?s.p75:s.median,tot=gpuTotal(b.gpu);
     const name=tot>=PAGE_MIN?`<a href="/local-ai-lab/gpu/${slug(b.gpu)}/">${esc(b.gpu)}</a>`:esc(b.gpu);
     const q=/q4f16/.test(b.model)?"4-bit, f16":"4-bit, f32";
-    return `<tr${b.gpu===me?' class="me"':""}><td class="g">${name}<span class="q">${q}<span class="cm conf ${esc(b.confidence)}">· ${esc(b.confidence)}</span></span></td>
+    return `<tr${b.gpu===me?' class="me"':""}><td class="rk">${ix+1}</td><td class="g">${name}<span class="q">${q}<span class="cm conf ${esc(b.confidence)}">· ${esc(b.confidence)}</span></span></td>
       <td class="spd"><div class="rng"><b>${fmt(s.median)}</b><span class="t" title="Middle half: ${fmt(p25)} to ${fmt(p75)}"><i style="left:${p25/mx*100}%;width:${Math.max(1,(p75-p25)/mx*100)}%"></i><em style="left:${s.median/mx*100}%"></em></span></div></td>
       <td>${b.samples}</td><td class="cfc"><span class="conf ${esc(b.confidence)}">${esc(b.confidence)}</span></td></tr>`}).join("")+"</tbody></table>"+
     `<p class="fine">Model page: <a href="/local-ai-lab/model/${t.mslug}/">${t.name} speeds</a> (appears once 5 runs are shared).</p>`;
