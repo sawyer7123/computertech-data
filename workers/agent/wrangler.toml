@@ -11,7 +11,7 @@ LN_ADDRESS = ""            # Sawyer's Lightning address, e.g. name@wallet.com
 [[d1_databases]]
 binding = "DB"
 database_name = "ct-agent"
-database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+database_id = "1bf37ac6-6f48-436f-abda-750c51e7d638"
 
 # Weekly cleanup of old token counters
 [triggers]
