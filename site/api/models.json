@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -531,7 +531,7 @@
       "released": "2026-10-23",
       "context": 1048576,
       "maxOutput": null,
-      "priceIn": 0.21,
+      "priceIn": 0.207,
       "priceOut": 8.1,
       "modalities": [
         "text",
@@ -908,8 +908,8 @@
       "released": "2026-06-04",
       "context": 262144,
       "maxOutput": null,
-      "priceIn": 0.5,
-      "priceOut": 2.2,
+      "priceIn": 0.3,
+      "priceOut": 1.2,
       "modalities": [
         "text"
       ],
@@ -1097,6 +1097,16 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-17",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price cut",
+      "summary": "Input $0.5 -> $0.3/1M (-40.0%); Output $2.2 -> $1.2/1M (-45.5%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
     {
       "date": "2026-12-16",
       "lab": "MiniMax",
@@ -1472,15 +1482,6 @@
       "summary": "Unveiled at DevDay, GPT-6.1 Sol matches GPT-6 Astra coding benchmarks at $2/$10 per million tokens, one-fifth Astra's price, with 1.05M context and $0.10 cached input.",
       "model": "GPT-6.1 Sol",
       "url": "https://openai.com/news/"
-    },
-    {
-      "date": "2026-09-22",
-      "lab": "Anthropic",
-      "type": "release",
-      "title": "Anthropic releases Claude Opus 5.5",
-      "summary": "Anthropic launched Claude Opus 5.5 with a 1M-token context window at $4/$20 per million tokens.",
-      "model": "Claude Opus 5.5",
-      "url": "https://www.anthropic.com/news"
     }
   ],
   "media": {
