@@ -1,0 +1,29 @@
+<section id="best-local-ai-models-by-vram">
+<h2>Best local AI models for your VRAM (December 2026)</h2>
+<p>At 8 GB run Gemma 4 E4B for chat and Qwen2.5-Coder 7B for coding; at 12 GB run Gemma 4 12B for chat and Mellum2.1 12B for coding. At 16 GB the same two fit in VRAM, and at 24 GB run Gemma 4 31B for chat and Devstral Small 2 for coding.</p>
+<p>These picks use the checker's model list and one rule: a model fits when its Q4 size plus about 1.5 GB of overhead is no more than your VRAM. Mixture-of-experts models with 4B or fewer active parameters can run one tier lower by offloading to system RAM, and are labelled as such. "Best" is our judgement from size and category, not a benchmark result.</p>
+<table>
+<caption>Best local models by VRAM</caption>
+<thead>
+<tr><th scope="col">VRAM</th><th scope="col">Best all-round chat</th><th scope="col">Best for coding</th><th scope="col">Notes</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">8 GB</th><td>Gemma 4 E4B (4.5 GB)</td><td>Qwen2.5-Coder 7B (5 GB)</td><td>Mellum2.1 12B (8.1 GB, 2.5B active) fits with RAM offload. Gemma 4 12B is 6.7 GB, which is 0.2 GB over by this rule.</td></tr>
+<tr><th scope="row">12 GB</th><td>Gemma 4 12B (6.7 GB)</td><td>Mellum2.1 12B (8.1 GB)</td><td>Both fit in VRAM.</td></tr>
+<tr><th scope="row">16 GB</th><td>Gemma 4 12B (6.7 GB); Gemma 4 26B-A4B (17 GB) fits with RAM offload</td><td>Mellum2.1 12B (8.1 GB); Nemotron 3.5 Lightning (20 GB) fits with RAM offload</td><td>Devstral Small 2 (15 GB) is 0.5 GB short by this rule.</td></tr>
+<tr><th scope="row">24 GB</th><td>Gemma 4 31B (19.5 GB)</td><td>Devstral Small 2 (15 GB)</td><td>Qwen3.8-27B, Gemma 4 26B-A4B, Nemotron 3.5 Lightning and Qwen3.6-35B-A3B also fit. Qwen4-35B-A3B fits with RAM offload.</td></tr>
+</tbody>
+</table>
+<h3>Can I run Qwen4-35B-A3B?</h3>
+<p>Qwen4-35B-A3B has 35B total and about 3B active parameters, a 1,048,576-token context and an Apache 2.0 licence (model card). Unsloth lists its UD-Q4_K_M file at 35.2 GB; other sources give 36.0 to 36.08 GB for a standard Q4_K_M, so the file is larger than any single consumer GPU. At 24 GB it needs RAM offload; Unsloth suggests UD-IQ4_XS (32 GB file) there, and one source lists about 64K context. At 16 GB Unsloth suggests 2-bit or 3-bit quants, and at 12 GB UD-IQ2_XXS, with RAM covering the rest. One source measured lower agreement with full-precision output for smaller quants (79.83% for IQ2_XS against 92.59% for Q4_K_M), so expect a quality cost. At 8 GB we found no source guidance. Sources disagree on total size: the model card says 35B plus 20B n-gram embeddings and 2B MTP, while other pages say about 56B or 57B.</p>
+<p>Updated December 18, 2026 &middot; By Sawyer, computertech.co</p>
+<h3>Sources</h3>
+<ul>
+<li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B model card, Hugging Face</a></li>
+<li><a href="https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF">Unsloth Qwen4-35B-A3B GGUF file list</a></li>
+<li><a href="https://unsloth.ai/docs/models/qwen4">Unsloth Qwen4 guide</a></li>
+<li><a href="https://alphasignal.ai/model/alibaba-s-qwen4-35b-a3b-runs-locally-on-24-gb-with-1m-token-context">AlphaSignal: Qwen4-35B-A3B runs locally on 24 GB</a></li>
+<li><a href="https://atomic.chat/blog/guides/how-to-run-qwen-4-35b-locally">Atomic Chat: how to run Qwen 4 35B locally</a></li>
+<li><a href="https://smartscope.blog/en/blog/qwen4-35b-a3b-runs-locally-32gb-mac-benchmarks-2026/">SmartScope: Qwen4-35B-A3B on a 32 GB Mac</a></li>
+</ul>
+</section>
