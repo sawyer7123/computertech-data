@@ -1,5 +1,25 @@
 [
   {
+    "slug": "mistralai/mistral-5-flash",
+    "name": "Mistral: Mistral 5 Flash",
+    "created": "2026-12-17",
+    "context": 1048576,
+    "prices": {
+      "in": 0.084,
+      "out": 0.24
+    }
+  },
+  {
+    "slug": "mistralai/mistral-5-nano",
+    "name": "Mistral: Mistral 5 Nano",
+    "created": "2026-12-17",
+    "context": 1048576,
+    "prices": {
+      "in": 0.042,
+      "out": 0.12
+    }
+  },
+  {
     "slug": "google/lyria-4",
     "name": "Google: Lyria 4",
     "created": "2026-12-15",
@@ -15,8 +35,8 @@
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.034,
-      "out": 0.46
+      "in": 0.15,
+      "out": 0.6
     }
   },
   {
@@ -27,6 +47,16 @@
     "prices": {
       "in": 0.05,
       "out": 0.15
+    }
+  },
+  {
+    "slug": "deepseek/deepseek-v4.1-flash-1214:tee",
+    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
+    "created": "2026-12-14",
+    "context": 1048576,
+    "prices": {
+      "in": 0.6,
+      "out": 1.45
     }
   },
   {
@@ -57,26 +87,6 @@
     "prices": {
       "in": 1.5,
       "out": 7.5
-    }
-  },
-  {
-    "slug": "qwen/qwen4-35b-a3b",
-    "name": "Qwen: Qwen4 35B A3B",
-    "created": "2026-12-04",
-    "context": 1048576,
-    "prices": {
-      "in": 0.02,
-      "out": 0.15
-    }
-  },
-  {
-    "slug": "qwen/qwen4-35b-a3b:tee",
-    "name": "Qwen: Qwen4 35B A3B (TEE)",
-    "created": "2026-12-04",
-    "context": 1048576,
-    "prices": {
-      "in": 0.029,
-      "out": 0.175
     }
   }
 ]
