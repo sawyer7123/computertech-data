@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T16:04:25.921Z",
+ "updated": "2026-12-18T15:57:06.293Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -50,6 +50,11 @@
    "openrouterId": "openai/gpt-audio-mini",
    "name": "OpenAI: GPT Audio Mini",
    "expirationDate": "2027-01-20"
+  },
+  {
+   "openrouterId": "z-ai/glm-4.7",
+   "name": "Z.ai: GLM 4.7",
+   "expirationDate": "2026-12-31"
   },
   {
    "openrouterId": "google/gemini-3-pro-image-preview",
