@@ -284,7 +284,15 @@ def src_openrouter(log, state):
                             f"${old_prices[m['id']][0]}/${old_prices[m['id']][1]} -> ${price[0]}/${price[1]} per 1M",
                             f"https://openrouter.ai/{m['id']}", NOW, 70, kind="pricing"))
     state["openrouter_prices"] = new_prices
-    return out
+    # Provider prices wobble daily; keep only the 3 biggest relative moves, and only 30%+ swings.
+    def move(i):
+        nums = [float(x) for x in re.findall(r"\$([0-9.]+)", i["title"])]
+        if len(nums) < 4:
+            return 0
+        return max(abs(nums[2] - nums[0]) / max(nums[0], 1e-9), abs(nums[3] - nums[1]) / max(nums[1], 1e-9))
+    launches = [i for i in out if i["kind"] != "pricing"]
+    prices = sorted([i for i in out if i["kind"] == "pricing" and move(i) >= 0.30], key=move, reverse=True)[:3]
+    return launches + prices
 
 
 # ---------------------------------------------------------------- scoring
