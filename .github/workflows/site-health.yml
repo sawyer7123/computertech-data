@@ -1,0 +1,71 @@
+name: Site Health Watch
+
+# Checks computertech.co every 6 hours: key pages, tool and error pages, a rotating sitemap
+# sample, /go/ affiliate links (once a day), robots.txt, sitemap and TLS certificate.
+# Writes data/site-health.json. When something breaks it opens one "Site health alert"
+# issue (and comments on it while it stays broken); it closes the issue once all is clear.
+# The daily morning-brief routine reads that issue and the JSON. Nothing on the site changes.
+on:
+  schedule:
+    - cron: "17 5,11,17,23 * * *"   # 11:17 UTC = 4:17 AM Mountain run also checks /go/ links
+  workflow_dispatch:
+    inputs:
+      check_go:
+        description: "Also check every /go/ affiliate link this run"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check site
+        env:
+          CHECK_GO: ${{ github.event.inputs.check_go == 'true' && '1' || '' }}
+        run: python scripts/check_site.py
+      - name: Commit results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/site-health.json
+          if ! git diff --cached --quiet; then
+            git commit -q -m "data: site health check"
+            git pull --rebase -q
+            git push -q
+          fi
+      - name: Open, update or close the alert issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          status=$(jq -r .status data/site-health.json)
+          num=$(gh issue list --label site-health --state open --json number --jq '.[0].number // empty')
+          body=$(jq -r '"Checked " + .updated + "\n\n**Problems**\n" + ((.problems | map("- " + .) | join("\n")) // "") + "\n\n**Warnings**\n" + (if (.warnings|length)>0 then (.warnings | map("- " + .) | join("\n")) else "- none" end)' data/site-health.json)
+          sig="<!-- sig:$(jq -c .problems data/site-health.json | sha1sum | cut -c1-12) -->"
+          body=$(printf '%s\n\n%s' "$body" "$sig")
+          if [ "$status" = "alert" ]; then
+            gh label create site-health --color B60205 --description "Automated site health alert" 2>/dev/null || true
+            if [ -z "$num" ]; then
+              gh issue create --title "Site health alert" --label site-health --body "$body"
+            else
+              # comment only when the list of problems changed, so the owner isn't emailed every 6 hours
+              last=$(gh issue view "$num" --json body,comments --jq '(.comments | last | .body) // .body')
+              if ! printf '%s' "$last" | grep -qF -- "$sig"; then
+                gh issue comment "$num" --body "$body"
+              fi
+            fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "All clear at $(jq -r .updated data/site-health.json)."
+          fi
