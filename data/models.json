@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -566,8 +566,8 @@
       "released": "2026-12-01",
       "context": 1048576,
       "maxOutput": 131072,
-      "priceIn": 1.0,
-      "priceOut": 3.0,
+      "priceIn": 0.78,
+      "priceOut": 2.34,
       "modalities": [
         "text"
       ],
@@ -873,8 +873,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.075,
-      "priceOut": 0.3,
+      "priceIn": 0.15,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image",
@@ -973,8 +973,8 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.09,
-      "priceOut": 0.36,
+      "priceIn": 0.037,
+      "priceOut": 0.17,
       "modalities": [
         "text"
       ],
@@ -1097,6 +1097,56 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-19",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price increase",
+      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-19",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price increase",
+      "summary": "Input $0.1 -> $0.2/1M (+100.0%); Output $0.34 -> $0.4/1M (+17.6%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
+      "date": "2026-12-19",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price cut",
+      "summary": "Input $0.09 -> $0.037/1M (-58.9%); Output $0.36 -> $0.17/1M (-52.8%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "lab": "Amazon",
+      "type": "price",
+      "title": "Amazon Ergo price cut",
+      "summary": "Input $1 -> $0.78/1M (-22.0%); Output $3 -> $2.34/1M (-22.0%)",
+      "model": "amazon-ergo",
+      "url": "https://openrouter.ai/amazon/ergo-1.0",
+      "auto": true
+    },
+    {
+      "date": "2026-12-18",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Input $0.2 -> $0.1/1M (-50.0%); Output $0.4 -> $0.34/1M (-15.0%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
     {
       "date": "2026-12-17",
       "lab": "NVIDIA",
@@ -1437,51 +1487,6 @@
       "summary": "Anthropic launched Claude Fable 5.2, a 1M-context frontier model at $8/$40 per million tokens. It now tops the Artificial Analysis index.",
       "model": "Claude Fable 5.2 and Mythos 5.2",
       "url": "https://www.anthropic.com/news"
-    },
-    {
-      "date": "2026-10-29",
-      "lab": "Mistral AI",
-      "type": "release",
-      "title": "Mistral AI releases Mistral Large 4 open weights",
-      "summary": "Mistral AI released open weights for Mistral Large 4, its roughly 1-trillion-parameter (52B active) Mixture-of-Experts flagship model following its October 6 public preview.",
-      "model": "Mistral Large 4",
-      "url": "https://mistral.ai/news"
-    },
-    {
-      "date": "2026-10-23",
-      "lab": "OpenAI",
-      "type": "retirement",
-      "title": "OpenAI retires o1, o4-mini, and legacy GPT-4 snapshots",
-      "summary": "OpenAI retired legacy API models including o1, o4-mini, o3-mini, and older GPT-4 snapshots as part of its Q4 2026 model lifecycle cleanup.",
-      "model": "o1, o4-mini, GPT-4",
-      "url": "https://platform.openai.com/docs/deprecations"
-    },
-    {
-      "date": "2026-10-17",
-      "lab": "DeepSeek",
-      "type": "release",
-      "title": "DeepSeek releases 1M-context multimodal model DeepSeek-V4.1-Flash",
-      "summary": "DeepSeek launched DeepSeek-V4.1-Flash as its default everyday model, introducing native vision capabilities, a 1-million-token context window, and toggleable thinking modes.",
-      "model": "DeepSeek-V4.1-Flash",
-      "url": "https://api-docs.deepseek.com/updates/"
-    },
-    {
-      "date": "2026-10-15",
-      "lab": "Meta",
-      "type": "release",
-      "title": "Meta releases 816B open-weight model Muse Spark Open",
-      "summary": "Expanding beyond Llama under its new Muse brand, Meta released Muse Spark Open, an 816B-parameter (42B active) open-weight Mixture-of-Experts model with a 1-million-token context window.",
-      "model": "Muse Spark Open",
-      "url": "https://ai.meta.com/blog/"
-    },
-    {
-      "date": "2026-09-29",
-      "lab": "OpenAI",
-      "type": "price",
-      "title": "OpenAI cuts frontier coding cost 80% with GPT-6.1 Sol",
-      "summary": "Unveiled at DevDay, GPT-6.1 Sol matches GPT-6 Astra coding benchmarks at $2/$10 per million tokens, one-fifth Astra's price, with 1.05M context and $0.10 cached input.",
-      "model": "GPT-6.1 Sol",
-      "url": "https://openai.com/news/"
     }
   ],
   "media": {

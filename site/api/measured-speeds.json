@@ -1,7 +1,29 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-18",
  "about": "Real tokens/sec measured in visitors' browsers (WebGPU, WebLLM) on the computertech.co 'Can my PC run it?' checker. Benchmark model is a small fixed model so cards are comparable; use ratios between cards to extrapolate to larger models. Outliers are rejected. No personal data.",
  "benchmarks": [
+  {
+   "gpu": "CPU only / integrated",
+   "model": "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+   "samples": 1,
+   "rejectedOutliers": 0,
+   "tokensPerSec": {
+    "median": 8.7,
+    "p25": 8.7,
+    "p75": 8.7,
+    "min": 8.7,
+    "max": 8.7
+   },
+   "prefillTokensPerSec": 53,
+   "byOs": {
+    "Windows": {
+     "samples": 1,
+     "median": 8.7
+    }
+   },
+   "confidence": "low",
+   "lastSeen": "2026-12-17"
+  },
   {
    "gpu": "GTX 1080 Ti",
    "model": "SmolLM2-360M-Instruct-q4f32_1-MLC",

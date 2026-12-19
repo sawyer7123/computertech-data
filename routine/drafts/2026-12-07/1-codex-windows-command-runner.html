@@ -1,0 +1,60 @@
+<article>
+<h1>Codex on Windows: "command runner cannot start" / "helper_unknown_error: setup refresh had errors" (fix)</h1>
+<p>This error means Codex's Windows sandbox could not finish its setup, so no command (not even <code>Get-Location</code>) gets to run. The fastest documented fix is to set the legacy sandbox to <code>unelevated</code> in <code>%USERPROFILE%\.codex\config.toml</code> and restart Codex fully; it worked for two users in an OpenAI community thread, but it is not a guaranteed fix (see step 2).</p>
+<p><em>Updated December 18, 2026 &middot; By Sawyer, computertech.co</em></p>
+
+<p>You may see it as "Failed to create unified exec process: helper_unknown_error: setup refresh had errors", "exec-server rejected request (-32603)", "setup refresh failed to launch helper ... Access denied (os error 5)", or "CreateProcessWithLogonW failed: 32" or "1920". These are different failures inside the same sandbox layer, so the fix depends on which text you see in the log.</p>
+
+<h2>Fixes, quickest first</h2>
+<ol>
+<li><strong>Quit Codex completely and reopen it.</strong> OpenAI's Windows sandbox troubleshooting lists "Sandbox stopped working" with this advice: restart Codex, re-run the sandbox setup, or use <code>unelevated</code> temporarily. Check the system tray and Task Manager so no Codex process is left running. Note that users in the forum threads report that a plain restart, a Windows reboot, an app update and Windows "Repair" did not help in their cases, so move on if it fails.</li>
+
+<li><strong>Switch the legacy sandbox to unelevated.</strong> Open <code>%USERPROFILE%\.codex\config.toml</code> and set:
+<pre><code>[windows]
+sandbox = "unelevated"</code></pre>
+Restart Codex. The docs describe <code>unelevated</code> as the fallback for when elevated setup is blocked: it still applies file-permission boundaries but has weaker network isolation and no denied read paths. In the community thread on "setup refresh had errors", two users reported that changing <code>sandbox = "elevated"</code> to <code>"unelevated"</code> got Codex working again; neither knew why. Caveat: a GitHub report (#65658) on the Microsoft Store (MSIX) desktop build says the setting was logged once and then reverted to elevated after about 45 seconds, and error 1920 continued. If that happens to you, go to step 3 or 4.</li>
+
+<li><strong>Use the MXC sandbox if your PC supports it.</strong> The docs recommend <code>mxc</code> on compatible devices: it needs no admin-approved setup, extra Windows accounts or firewall rules. It requires Windows 11 24H2 (build 26100.9278) or 25H2 (build 26200.9278) or later. The desktop app prefers it for consumer accounts when supported; for the standalone CLI add:
+<pre><code>[features]
+prefer_mxc = true</code></pre>
+This is the documented route, but no report yet confirms it clears this specific error.</li>
+
+<li><strong>Workaround for "Access denied (os error 5)" on the WindowsApps helper.</strong> One community report found that Codex Desktop could not launch <code>codex-windows-sandbox-setup.exe</code> from the WindowsApps package folder. The author set two user environment variables to per-user copies of the binaries, then fully restarted Codex Desktop, and the helper launched:
+<pre><code>CODEX_CLI_PATH=%USERPROFILE%\.codex\plugins\.plugin-appserver\codex.exe
+CODEX_CODE_MODE_HOST_PATH=%USERPROFILE%\.codex\plugins\.plugin-appserver\codex-code-mode-host.exe</code></pre>
+The author said <code>CODEX_CLI_PATH</code> was the decisive one. This is an unofficial workaround from a single report, not a repair of the package; remove the variables once a later version works. It only applies if those files exist on your machine.</li>
+
+<li><strong>Workaround if only one project fails.</strong> A user whose single workspace failed while other folders and a fresh clone worked created a Windows directory junction to the same repository and opened the junction path as a new workspace. That worked for them. Verify Git still resolves to the real repo:
+<pre><code>mklink /J C:\work\project-alias C:\path\to\real\project
+git rev-parse --show-toplevel</code></pre>
+Single-user report; unofficial.</li>
+
+<li><strong>Check the sandbox log and the usual policy blockers.</strong> Open <code>%USERPROFILE%\.codex\.sandbox\sandbox.log</code> (that is <code>CODEX_HOME\.sandbox\sandbox.log</code>). The docs say elevated setup fails when the UAC prompt was declined or policy blocks local user/group creation, firewall changes or sandbox-user logon rights. Error 1385 means Windows denies the logon type the sandbox user needs. Fix: retry and accept UAC, ask IT to grant the rights, or use <code>unelevated</code> if policy allows. For a "Writable by Everyone" warning, remove Everyone write access from the listed folders and restart. Never share the <code>.sandbox-secrets</code> folder when asking for help.</li>
+
+<li><strong>Use WSL2 instead.</strong> The app can run the agent in WSL, which uses Linux sandboxing instead of the Windows one. In Settings switch the agent from Windows native to WSL and restart. Keep the project on the Windows drive and reach it via <code>/mnt/c/...</code> if Git is not detected. This sidesteps the problem rather than fixing it.</li>
+</ol>
+
+<h2>Why it happens</h2>
+<p>Before running a command, Codex refreshes the Windows sandbox: it launches a helper that sets file permissions and, in elevated mode, runs commands as a separate sandbox user. If the helper cannot start, you get the generic "setup refresh had errors". Reports point to several inner causes: the helper cannot be launched from the WindowsApps package folder (os error 5); a file is locked by another process (error 32, in one case involving <code>VCRUNTIME140_1.dll</code>); or Windows refuses to run a WindowsApps binary as the sandbox user (error 1920, "cannot access file"). OpenAI has not published a root cause for these threads, and the generic message hides the inner error, which is why the log matters.</p>
+
+<h2>Still broken?</h2>
+<p>These GitHub issues track the problem; as of December 7, 2026 they were open, with no confirmed fix posted:</p>
+<ul>
+<li><a href="https://github.com/openai/codex/issues/50527">#50527 Local command runner fails during sandbox setup refresh</a></li>
+<li><a href="https://github.com/openai/codex/issues/51967">#51967 Windows workspace command runner fails to initialize</a></li>
+<li><a href="https://github.com/openai/codex/issues/58470">#58470 Elevated sandbox command runner fails with CreateProcessWithLogonW error 32</a></li>
+<li><a href="https://github.com/openai/codex/issues/65658">#65658 MSIX: elevated sandbox fails with CreateProcessWithLogonW 1920; unelevated not honored</a></li>
+<li><a href="https://github.com/openai/codex/issues/65761">#65761</a> On Windows, Codex’s command runner cannot start</li>
+</ul>
+<p>When reporting, include the app version, Windows build, the selected sandbox mode, the exact error text and the relevant part of <code>sandbox.log</code>.</p>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://learn.chatgpt.com/docs/windows/windows-sandbox">OpenAI: Windows sandbox (redirected from developers.openai.com/codex/windows)</a></li>
+<li><a href="https://learn.chatgpt.com/docs/windows/windows-app.md">OpenAI: Codex app on Windows (redirected from developers.openai.com/codex/app/windows.md)</a></li>
+<li><a href="https://community.openai.com/t/codex-desktop-command-runner-completely-broken-helper-unknown-error-setup-refresh-had-errors/1391898/6">Community: Codex Desktop command runner completely broken</a></li>
+<li><a href="https://community.openai.com/t/codex-desktop-for-windows-sandbox-setup-refresh-fails-when-the-windowsapps-helper-cannot-launch-os-error-5/1389334">Community: sandbox setup refresh fails when the WindowsApps helper cannot launch (os error 5)</a></li>
+<li><a href="https://community.openai.com/t/windows-11-setup-refresh-had-errors-blocks-commands-and-browser-tasks/1404213">Community: Windows 11 setup refresh had errors blocks commands and browser tasks</a></li>
+<li>GitHub: <a href="https://github.com/openai/codex/issues/50527">#50527</a>, <a href="https://github.com/openai/codex/issues/51967">#51967</a>, <a href="https://github.com/openai/codex/issues/58470">#58470</a>, <a href="https://github.com/openai/codex/issues/65658">#65658</a></li>
+</ul>
+</article>

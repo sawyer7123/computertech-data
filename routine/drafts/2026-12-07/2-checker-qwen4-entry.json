@@ -1,0 +1,8 @@
+{
+ "name": "Qwen4-35B-A3B",
+ "category": "chat",
+ "q4SizeGB": 35.2,
+ "totalParamsB": 35,
+ "activeParamsB": 3,
+ "note": "MoE, 1M context, needs RAM offload"
+}

@@ -1,0 +1,795 @@
+{
+ "generated_at": "2026-12-17T21:39:51+00:00",
+ "summary": {
+  "pages": 4,
+  "pages_with_dead_links": 1,
+  "unlinked_mentions": 0,
+  "already_link_us": 0,
+  "awesome_lists": 36,
+  "awesome_lists_missing_us": 36
+ },
+ "pages": [
+  {
+   "url": "https://venngage.com/blog/best-ai-presentation-tools",
+   "note": "test",
+   "domain": "venngage.com",
+   "final_url": "https://venngage.com/blog/best-ai-presentation-tools/",
+   "title": "12 Best AI Presentation Tools to Create Slides Faster - Venngage",
+   "words": 6901,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [
+    {
+     "url": "https://prezi.com",
+     "anchor": "Prezi",
+     "reason": "HTTP 406",
+     "replacement": "https://computertech.co/best-ai-presentation-tools/"
+    }
+   ],
+   "contact": {
+    "emails": [],
+    "page": "https://venngage.com/blog/how-to-create-visuals-with-ai/"
+   },
+   "suggested_target": "https://computertech.co/best-ai-presentation-tools/",
+   "fit": 1.15,
+   "score": 89,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "url": "https://www.asianefficiency.com/technology/best-ai-presentation-makers/",
+   "note": "test: presentation roundup",
+   "domain": "asianefficiency.com",
+   "final_url": "https://www.asianefficiency.com/technology/best-ai-presentation-makers/",
+   "title": "Best AI Presentation Makers (2026): Gamma & More",
+   "words": 1750,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": "https://www.asianefficiency.com/about/"
+   },
+   "suggested_target": "https://computertech.co/best-ai-presentation-tools/",
+   "fit": 1.15,
+   "score": 49,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "url": "https://learnprompting.org/blog/ai-tools-for-presentations",
+   "note": "test",
+   "domain": "learnprompting.org",
+   "final_url": "https://learnprompting.org/blog/ai-tools-for-presentations",
+   "title": "Best AI Tools for Presentations in 2025",
+   "words": 1932,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": "https://learnprompting.org/about"
+   },
+   "suggested_target": "https://computertech.co/best-ai-presentation-tools/",
+   "fit": 1.15,
+   "score": 49,
+   "first_seen": "2026-12-17"
+  },
+  {
+   "url": "https://affine.pro/blog/best-ai-presentation-maker",
+   "note": "test",
+   "domain": "affine.pro",
+   "final_url": "https://affine.pro/blog/best-ai-presentation-maker",
+   "title": "Best AI Presentation Maker Matched to Your Use Case: Real Tradeoffs | AFFiNE",
+   "words": 11980,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": "https://affine.pro/about-us"
+   },
+   "suggested_target": "https://computertech.co/best-ai-presentation-tools/",
+   "fit": 1.15,
+   "score": 49,
+   "first_seen": "2026-12-17"
+  }
+ ],
+ "awesome_lists": [
+  {
+   "repo": "punkpeye/awesome-mcp-servers",
+   "url": "https://github.com/punkpeye/awesome-mcp-servers",
+   "stars": 99308,
+   "pushed_at": "2026-12-16T21:59:06Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 7756,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "ComposioHQ/awesome-claude-skills",
+   "url": "https://github.com/ComposioHQ/awesome-claude-skills",
+   "stars": 81811,
+   "pushed_at": "2026-09-18T07:16:11Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 1978,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "aishwaryanr/awesome-generative-ai-guide",
+   "url": "https://github.com/aishwaryanr/awesome-generative-ai-guide",
+   "stars": 30664,
+   "pushed_at": "2026-11-02T21:23:41Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 13,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "dipakkr/awesome-ai-engineering",
+   "url": "https://github.com/dipakkr/awesome-ai-engineering",
+   "stars": 22731,
+   "pushed_at": "2026-10-21T16:19:25Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 96,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "travisvn/awesome-claude-skills",
+   "url": "https://github.com/travisvn/awesome-claude-skills",
+   "stars": 16128,
+   "pushed_at": "2026-04-28T19:30:24Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 1061,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "steven2358/awesome-generative-ai",
+   "url": "https://github.com/steven2358/awesome-generative-ai",
+   "stars": 12907,
+   "pushed_at": "2026-12-16T00:56:42Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 1422,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "ai-collection/ai-collection",
+   "url": "https://github.com/ai-collection/ai-collection",
+   "stars": 9319,
+   "pushed_at": "2026-12-16T19:52:00Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 33,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "agmmnn/awesome-blender",
+   "url": "https://github.com/agmmnn/awesome-blender",
+   "stars": 8056,
+   "pushed_at": "2026-12-17T14:36:26Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 22,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "yzfly/Awesome-MCP-ZH",
+   "url": "https://github.com/yzfly/Awesome-MCP-ZH",
+   "stars": 7925,
+   "pushed_at": "2026-12-11T12:27:58Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 218,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "georgezouq/awesome-ai-in-finance",
+   "url": "https://github.com/georgezouq/awesome-ai-in-finance",
+   "stars": 6828,
+   "pushed_at": "2026-11-12T05:25:29Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 199,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "mahseema/awesome-ai-tools",
+   "url": "https://github.com/mahseema/awesome-ai-tools",
+   "stars": 6723,
+   "pushed_at": "2025-12-31T14:46:19Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 2122,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "ikaijua/Awesome-AITools",
+   "url": "https://github.com/ikaijua/Awesome-AITools",
+   "stars": 6448,
+   "pushed_at": "2026-12-17T12:51:48Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 140,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "dontriskit/awesome-ai-system-prompts",
+   "url": "https://github.com/dontriskit/awesome-ai-system-prompts",
+   "stars": 6338,
+   "pushed_at": "2026-09-29T20:38:31Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 30,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "punkpeye/awesome-remote-mcp-servers",
+   "url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+   "stars": 6021,
+   "pushed_at": "2026-12-16T21:59:02Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 6119,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "tensorchord/Awesome-LLMOps",
+   "url": "https://github.com/tensorchord/Awesome-LLMOps",
+   "stars": 5989,
+   "pushed_at": "2026-11-16T01:49:23Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 706,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "wong2/awesome-mcp-servers",
+   "url": "https://github.com/wong2/awesome-mcp-servers",
+   "stars": 4431,
+   "pushed_at": "2026-07-13T12:44:30Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 34,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "filipecalegario/awesome-generative-ai",
+   "url": "https://github.com/filipecalegario/awesome-generative-ai",
+   "stars": 3586,
+   "pushed_at": "2025-12-18T07:31:25Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 496,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "rafska/awesome-local-llm",
+   "url": "https://github.com/rafska/awesome-local-llm",
+   "stars": 3152,
+   "pushed_at": "2026-12-17T13:02:04Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 412,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "AI-Efficiency/Awesome-Model-Quantization",
+   "url": "https://github.com/AI-Efficiency/Awesome-Model-Quantization",
+   "stars": 2482,
+   "pushed_at": "2026-11-16T03:15:05Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 6,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "chatmcp/mcpso",
+   "url": "https://github.com/chatmcp/mcpso",
+   "stars": 2127,
+   "pushed_at": "2026-10-25T03:19:27Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 6812,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "vonzosten/awesome-LangGraph",
+   "url": "https://github.com/vonzosten/awesome-LangGraph",
+   "stars": 2050,
+   "pushed_at": "2026-10-15T14:52:47Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 67,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "mikbry/awesome-webgpu",
+   "url": "https://github.com/mikbry/awesome-webgpu",
+   "stars": 2032,
+   "pushed_at": "2026-09-10T09:00:23Z",
+   "kind": "WebGPU",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 86,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "WebGPU LLM speed test that runs fully in the browser"
+    }
+   ]
+  },
+  {
+   "repo": "composio-community/awesome-claude-plugins",
+   "url": "https://github.com/composio-community/awesome-claude-plugins",
+   "stars": 2028,
+   "pushed_at": "2026-11-05T04:02:31Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 859,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "Prat011/awesome-llm-skills",
+   "url": "https://github.com/Prat011/awesome-llm-skills",
+   "stars": 1929,
+   "pushed_at": "2026-07-14T09:53:56Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 305,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "HuangOwen/Awesome-LLM-Compression",
+   "url": "https://github.com/HuangOwen/Awesome-LLM-Compression",
+   "stars": 1906,
+   "pushed_at": "2026-12-14T07:56:17Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 1,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "alexgaoth/awesome-reverse-engineered",
+   "url": "https://github.com/alexgaoth/awesome-reverse-engineered",
+   "stars": 1902,
+   "pushed_at": "2026-12-17T13:22:52Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 1,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
+   "repo": "Danielskry/Awesome-RAG",
+   "url": "https://github.com/Danielskry/Awesome-RAG",
+   "stars": 1446,
+   "pushed_at": "2026-12-16T18:35:41Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 209,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "0xSojalSec/LLMs-local",
+   "url": "https://github.com/0xSojalSec/LLMs-local",
+   "stars": 1211,
+   "pushed_at": "2026-06-10T20:19:16Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 18,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "Anil-matcha/awesome-generative-ai-apps",
+   "url": "https://github.com/Anil-matcha/awesome-generative-ai-apps",
+   "stars": 904,
+   "pushed_at": "2026-10-22T18:33:42Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 10,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "spring-ai-community/awesome-spring-ai",
+   "url": "https://github.com/spring-ai-community/awesome-spring-ai",
+   "stars": 878,
+   "pushed_at": "2026-09-17T11:19:03Z",
+   "kind": "AI tools",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 30,
+   "suggest": [
+    {
+     "name": "ComputerTech",
+     "url": "https://computertech.co/",
+     "blurb": "hands-on AI tool reviews plus free in-browser AI tools"
+    }
+   ]
+  },
+  {
+   "repo": "rohitg00/awesome-ai-apps",
+   "url": "https://github.com/rohitg00/awesome-ai-apps",
+   "stars": 855,
+   "pushed_at": "2026-02-10T23:20:36Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 31,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "vince-lam/awesome-local-llms",
+   "url": "https://github.com/vince-lam/awesome-local-llms",
+   "stars": 827,
+   "pushed_at": "2026-12-14T16:02:33Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 1,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "EndoTheDev/Awesome-Ollama",
+   "url": "https://github.com/EndoTheDev/Awesome-Ollama",
+   "stars": 505,
+   "pushed_at": "2026-11-30T19:36:00Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 92,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "forrany/Awesome-Ollama-Server",
+   "url": "https://github.com/forrany/Awesome-Ollama-Server",
+   "stars": 393,
+   "pushed_at": "2026-12-17T16:08:14Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 5,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "glincker/awesome-selfhosted-ai",
+   "url": "https://github.com/glincker/awesome-selfhosted-ai",
+   "stars": 324,
+   "pushed_at": "2026-12-16T18:49:46Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 8,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  },
+  {
+   "repo": "Sami-Uysal/awesome-open-ai-developer-tools",
+   "url": "https://github.com/Sami-Uysal/awesome-open-ai-developer-tools",
+   "stars": 94,
+   "pushed_at": "2026-12-17T16:24:35Z",
+   "kind": "local AI",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 19,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "in-browser WebGPU benchmark: tokens/sec for your GPU, crowd results per GPU and model"
+    },
+    {
+     "name": "Can my PC run it?",
+     "url": "https://computertech.co/tools/can-my-pc-run-it/",
+     "blurb": "checks which local LLMs fit your GPU's VRAM"
+    }
+   ]
+  }
+ ],
+ "watch": [],
+ "hn_mentions": []
+}

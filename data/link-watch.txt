@@ -1,0 +1,8 @@
+# Pages that promised (or gave) computertech.co a link. Re-checked by every link
+# prospect scan; results land in data/link-prospects.json under "watch".
+# One URL per line, optional "# note". Add the exact linking page once a partner sends it.
+#
+# Pending linking URLs (ask the partner if not sent yet):
+#   MentionAgent swap (Dec 17): we added their guide link on /best-ai-seo-tools/
+#   Design.com swap (Dec 17): homepage link, anchor "ComputerTech AI tool reviews"
+#   Done (Hina) swap: due first week of January 2027

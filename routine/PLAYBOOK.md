@@ -2,7 +2,9 @@
 
 Runs Monday and Thursday around 5:45 AM Mountain, in the project thread "Automate first-to-publish content pipeline".
 Plan (approved by Sawyer Dec 5 2026): https://claude.ai/artifact/TToyaShVhHkJ9BTaxVs8zv
-Goal: find things people are asking for that don't exist yet (tools, answers, fixes), make the best 2-3, and let Sawyer approve. Nothing publishes without his OK.
+Goal: find things people are asking for that don't exist yet (tools, answers, fixes), make the best 2-3, and publish them.
+
+**Standing approval (Sawyer's green list, Dec 18 2026):** publish the picks without waiting for his reply. New URLs share a cap of 4 a week with ship day and comparison pages (check the week's count first; see the 10x plan). Update first; no news; only claims we can back, never invented test results. Back up before every change, keep bulk edits small and throttled (the Dec 18 outage came from unthrottled bulk edits), IndexNow every changed URL, and log each piece in /mnt/project-files/first-to-publish/history.json for the Monday scoreboard.
 
 ## 1. Gather (scripts do the heavy lifting; read only the top of each list)
 1. `data/opportunities.json` on main (daily scan, 4:30 AM MT): take items with status "new", top 25 by score, skip kind "discussion".
@@ -18,7 +20,7 @@ Keep an item only if all are true:
 - The same need shows up in 2+ independent places (two posts, an issue plus a thread, etc.).
 - Low competition: one WebSearch of the exact wording finds no good, specific answer page in the top results (forums and issue threads don't count as competition).
 - We can add something unique: tested steps, our tool's output, or our own data.
-Prefer, in order: an addition to an existing page (error fixer entry, /errors/ guide section, leaderboard/checker entry) > data refresh > new page (max 1 new URL a week, 4 a month).
+Prefer, in order: an addition to an existing page (error fixer entry, /errors/ guide section, leaderboard/checker entry) > data refresh > new page (only if the shared 4-a-week new-URL cap has room). Check /mnt/project-files/first-to-publish/history.json so nothing is picked twice.
 
 ## 3. Build with Sonnet
 For each pick, spawn an Agent with model "sonnet" and give it: the signal links, the target page URL (or "new page"), and these rules:
@@ -29,14 +31,14 @@ For each pick, spawn an Agent with model "sonnet" and give it: the signal links,
 Then Claude checks each draft against its sources and the 6-question quality gate in the plan, and fixes or drops it.
 Save drafts to `/mnt/project-files/first-to-publish/<YYYY-MM-DD>/` (one file per pick + `shortlist.md`).
 
-## 4. Shortlist to Sawyer
-Post in the thread: for each pick, one line on the need (with 2 signal links), where it goes (existing page or new URL), and the draft attached. Ask: "Reply like 'publish 1 and 3'." Mark the used items' status in data/opportunities.json to "shortlisted" (commit to main), and "skipped" for reviewed rejects so they don't come back.
+## 4. Publish
+Through the laptop (C:\Users\sawye\clawd, scripts/ct_api.py, WP App Password) via Remote Control. Back up each page first, update existing pages in place where possible, then ping IndexNow for every changed URL. Error-fixer and checker data: update wherever the live tool reads its data (check the page before editing).
 
-## 5. Publish (only after Sawyer's reply in the thread)
-Through the laptop (C:\Users\sawye\clawd, scripts/ct_api.py, WP App Password). Remote Control needs Sawyer's typed OK in the RC thread. Update existing pages in place where possible, then ping IndexNow. Back up any page before changing it.
+## 5. Report
+Post one short note in the thread: what went live (links), what was skipped and why. Record each piece (date, URL, type, signals) in history.json under "published" for the Monday scoreboard. Don't ask for approval.
 
 ## 6. Check-ins
 Each run also lists pieces published 7 and 30 days ago with their Bing/GSC impressions if available; at 30 days with zero impressions, suggest merging or updating. Review the whole routine Jan 4 2027.
 
 ## Budget
-Cloud searches ~6 per run; Sonnet drafts 2-3 per run; max 3 pieces a week. If any run would need more, ask Sawyer first.
+Cloud searches ~6 per run; Sonnet drafts 2-3 per run; max 3 pieces a week from this routine.
