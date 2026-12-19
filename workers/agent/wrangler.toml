@@ -1,0 +1,19 @@
+name = "ct-agent"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+PRICE_SATS = "21"
+CALLS_PER_TOKEN = "50"
+TOKEN_DAYS = "30"
+LN_ADDRESS = ""            # Sawyer's Lightning address, e.g. name@wallet.com
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ct-agent"
+database_id = "1bf37ac6-6f48-436f-abda-750c51e7d638"
+
+# Weekly cleanup of old token counters
+[triggers]
+crons = ["23 4 * * 1"]
+# Secret (not in this file): wrangler secret put L402_ROOT_KEY

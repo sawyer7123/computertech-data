@@ -33,3 +33,7 @@ Two datasets that only exist because people (and agents) report back from real m
 - `data/fix-feedback.json`: "did this fix work?" votes from the [error fixer](https://computertech.co/tools/error-code-fixer/) and from agents, as success rates per error, OS and GPU family. The fixes themselves are in `data/error-fixes.json`.
 - Writes go to a free Cloudflare Worker + D1 database (`workers/crowd`, see its README). Only coarse, anonymous fields are stored; no IP, account or device ID. `scripts/crowd-export.mjs` publishes aggregates daily via `.github/workflows/crowd-export.yml` (needs repo variable `CROWD_API_URL`).
 - MCP tools: `measured_speed`, `fix_success_rate`, `report_fix_result`.
+
+## Paid agent API (Lightning, L402)
+
+`workers/agent` (`ct-agent`): computed answers for AI agents (error fix lookup, which local models fit a GPU, best model for a task and budget), paid per token in sats over Lightning with L402. No accounts or keys. See `workers/agent/README.md`. The raw data and the MCP server stay free.
