@@ -1,5 +1,25 @@
 [
   {
+    "slug": "google/gemini-helium",
+    "name": "Google: Gemini Helium",
+    "created": "2026-12-18",
+    "context": 1048576,
+    "prices": {
+      "in": 1.5,
+      "out": 7.5
+    }
+  },
+  {
+    "slug": "google/gemini-helium:batch",
+    "name": "Google: Gemini Helium (batch)",
+    "created": "2026-12-18",
+    "context": 1048576,
+    "prices": {
+      "in": 0.75,
+      "out": 3.75
+    }
+  },
+  {
     "slug": "mistralai/mistral-5-flash",
     "name": "Mistral: Mistral 5 Flash",
     "created": "2026-12-17",
@@ -35,7 +55,7 @@
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.15,
+      "in": 0.034,
       "out": 0.6
     }
   },
@@ -55,8 +75,8 @@
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.6,
-      "out": 1.45
+      "in": 0.55,
+      "out": 1.4
     }
   },
   {
