@@ -44,3 +44,15 @@ npx wrangler deploy
 With neither rail set, the free calls still work and the paid step answers 429 with a "coming soon" note.
 
 Tests: `npm test` (BOLT11 spec vector, macaroons, free tier, L402, MPP, x402 with a mocked facilitator, replay protection, CAD logging) against a real SQLite database standing in for D1.
+
+## Remote MCP server
+
+`POST /mcp` speaks MCP over streamable HTTP (stateless, JSON responses; protocol 2025-03-26 to 2025-11-25).
+Nine read-only tools: `compare_token_costs`, `pick_model`, `list_models`, `model_price_history`,
+`model_retirement`, `api_status`, `mcp_trust_check`, `local_gpu_fit`, `fix_error`.
+`initialize` and `tools/list` are free. Each `tools/call` uses the same allowance as a REST call:
+free calls first, then a prepaid key sent as `Authorization: Bearer ctk_...` on the MCP connection.
+When the allowance runs out the tool returns `isError` with buy instructions and the full payment offer
+in `structuredContent`. Listed as a remote in `packages/mcp-server/server.json` (version 0.2.0).
+
+Connect from Claude Code: `claude mcp add --transport http computertech https://ct-agent.sawyer7123.workers.dev/mcp`

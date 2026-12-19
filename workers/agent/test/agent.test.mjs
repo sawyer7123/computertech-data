@@ -193,3 +193,34 @@ test("answers: ledger, compare, pick, fit, discovery files", async () => {
   assert.ok(oa.paths["/v1/compare"]);
   assert.match(await (await getE(env, "/llms.txt")).text(), /computertech.co agent API/);
 });
+
+const mcpCall = (env, body, headers = {}) => handle(new Request("https://ct-agent.test/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream", "cf-connecting-ip": "5.6.7.8", ...headers }, body: JSON.stringify(body) }), env, { now, fetchImpl: fetchWithPrices });
+
+test("remote MCP: initialize, list tools, call within free tier, then pay prompt", async () => {
+  const env = mkEnv();
+  const init = await (await mcpCall(env, { jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "t", version: "1" } } })).json();
+  assert.equal(init.result.protocolVersion, "2025-06-18");
+  assert.ok(init.result.capabilities.tools);
+  assert.equal((await mcpCall(env, { jsonrpc: "2.0", method: "notifications/initialized" })).status, 202);
+  const list = await (await mcpCall(env, { jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
+  assert.ok(list.result.tools.length >= 8 && list.result.tools.length < 10);
+  for (const t of list.result.tools) { assert.ok(t.annotations.readOnlyHint); assert.equal(t.inputSchema.type, "object"); }
+  const call = (id, name, args) => mcpCall(env, { jsonrpc: "2.0", id, method: "tools/call", params: { name, arguments: args } });
+  const r1 = await call(3, "compare_token_costs", { input_tokens: 10000, output_tokens: 500, calls: 100 });
+  const b1 = await r1.json();
+  assert.equal(b1.result.isError, undefined);
+  assert.ok(b1.result.structuredContent);
+  assert.equal(r1.headers.get("x-free-calls-left"), "1");
+  const b2 = await (await call(4, "pick_model", { task: "coding" })).json();
+  assert.ok(!b2.result.isError);
+  const b3 = await (await call(5, "pick_model", { task: "coding" })).json();
+  assert.equal(b3.result.isError, true);
+  assert.match(b3.result.content[0].text, /\/v1\/buy/);
+  assert.ok(b3.result.structuredContent.pay.lightning);
+  const miss = await (await call(6, "fix_error", {})).json();
+  assert.equal(miss.result.isError, true);
+  const unknown = await (await call(7, "nope", {})).json();
+  assert.equal(unknown.error.code, -32602);
+  const bad = await (await mcpCall(env, { jsonrpc: "2.0", id: 8, method: "resources/list" })).json();
+  assert.equal(bad.error.code, -32601);
+});

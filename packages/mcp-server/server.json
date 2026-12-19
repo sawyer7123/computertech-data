@@ -1,9 +1,15 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.sawyer7123/computertech-mcp",
-  "description": "AI model pricing, leaderboard and GPU 'can it run' data from computertech.co. Free, no API key.",
+  "title": "computertech.co: check before you spend",
+  "description": "Check token costs, best model, deprecations, API outages and MCP trust before your agent spends.",
   "repository": { "url": "https://github.com/sawyer7123/computertech-data", "source": "github", "subfolder": "packages/mcp-server" },
-  "version": "0.1.0",
+  "version": "0.2.0",
   "websiteUrl": "https://computertech.co",
+  "remotes": [{
+    "type": "streamable-http",
+    "url": "https://ct-agent.sawyer7123.workers.dev/mcp",
+    "headers": [{ "name": "Authorization", "description": "Optional. Bearer ctk_... key for calls past the free daily allowance (buy at /v1/buy).", "isRequired": false, "isSecret": true }]
+  }],
   "packages": [{ "registryType": "npm", "identifier": "computertech-mcp", "version": "0.1.0", "transport": { "type": "stdio" } }]
 }

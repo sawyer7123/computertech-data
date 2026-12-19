@@ -5,13 +5,14 @@ import { decodeBolt11 } from "./bolt11.js";
 import { mintMacaroon, verifyAuthorization } from "./l402.js";
 import { mppChallenge, mppVerify, mppReceipt, x402Offer, x402Header, x402Settle, x402Response } from "./rails.js";
 import { useFree, newKey, createKey, spendKey, recordPayment, paymentKey } from "./ledger.js";
+import { mcp } from "./mcp.js";
 import { load, fixAnswer, fitAnswer, pickAnswer, modelsAnswer, compareAnswer, lifecycleAnswer, statusAnswer, trustAnswer, historyAnswer } from "./data.js";
 
 const SERVICE = "ctapi";
 const REALM = "computertech.co";
 const CORS = {
   "access-control-allow-origin": "*",
-  "access-control-allow-headers": "authorization, content-type, payment-signature, x-payment",
+  "access-control-allow-headers": "authorization, content-type, payment-signature, x-payment, mcp-protocol-version, mcp-session-id",
   "access-control-expose-headers": "www-authenticate, payment-required, payment-response, payment-receipt, x-ct-key, x-calls-left, x-free-calls-left",
 };
 const json = (o, status = 200, h = {}) => {
@@ -63,7 +64,8 @@ function docs(env) {
       "Then send Authorization: Bearer <X-CT-Key> on later calls. Buy a key directly at /v1/buy.",
     ],
     endpoints: ENDPOINTS,
-    free: { data: "https://sawyer7123.github.io/computertech-data/ (raw JSON feeds)", mcp: "npx computertech-mcp" },
+    mcp: { url: c.origin + "/mcp", transport: "streamable-http", note: "Same tools and allowance as the REST endpoints. Add Authorization: Bearer <key> for paid calls." },
+    free: { data: "https://sawyer7123.github.io/computertech-data/ (raw JSON feeds)", localMcp: "npx computertech-mcp" },
     openapi: c.origin + "/openapi.json",
     site: "https://computertech.co",
   };
@@ -124,7 +126,7 @@ async function useL402Token(env, tokenId, now) {
   return row ? row.calls : 1;
 }
 
-async function answer(path, url, fetchImpl) {
+export async function answer(path, url, fetchImpl) {
   const p = Object.fromEntries(url.searchParams);
   switch (path) {
     case "/v1/fix": return fixAnswer(p.q, await load("error-fixes", fetchImpl), await load("fix-feedback", fetchImpl).catch(() => null));
@@ -158,54 +160,66 @@ function openapi(env) {
 function llms(env) {
   const c = cfg(env);
   return `# computertech.co agent API\n\n> ${docs(env).about}\n\nFree: ${c.free} calls/day, no key. Then ${c.calls} calls for ${c.sats} sats (Lightning L402 or MPP) or $${(c.cents / 100).toFixed(2)} USDC on Base (x402).\n\n## Endpoints\n` +
-    Object.entries(ENDPOINTS).map(([p, e]) => `- [${p}](${c.origin}${e.example}): ${e.about}`).join("\n") + `\n\n## More\n- [OpenAPI](${c.origin}/openapi.json)\n- [MCP server](https://www.npmjs.com/package/computertech-mcp)\n- [Site](https://computertech.co)\n`;
+    Object.entries(ENDPOINTS).map(([p, e]) => `- [${p}](${c.origin}${e.example}): ${e.about}`).join("\n") + `\n\n## MCP\nRemote MCP server (streamable HTTP): ${c.origin}/mcp (same free allowance; add Authorization: Bearer <key> for paid calls).\n\n## More\n- [OpenAPI](${c.origin}/openapi.json)\n- [Local MCP server](https://www.npmjs.com/package/computertech-mcp)\n- [Site](https://computertech.co)\n`;
 }
 
 export async function handle(req, env, { now = Date.now(), fetchImpl = fetch } = {}) {
   const url = new URL(req.url);
   const c = cfg(env);
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...CORS, "access-control-allow-methods": "GET, OPTIONS" } });
-  if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   const path = url.pathname.replace(/\/+$/, "") || "/";
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...CORS, "access-control-allow-methods": "GET, POST, OPTIONS" } });
+  if (path === "/mcp") return mcp(req, env, { now, fetchImpl, meter, answer, json, origin: c.origin, cfg: c });
+  if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
   if (path === "/") return json(docs(env), 200, { "cache-control": "public, max-age=300" });
   if (path === "/openapi.json") return json(openapi(env), 200, { "cache-control": "public, max-age=3600" });
   if (path === "/llms.txt") return new Response(llms(env), { headers: { "content-type": "text/plain; charset=utf-8", ...CORS } });
   if (path === "/.well-known/x402") return json({ x402Version: 2, resources: Object.keys(ENDPOINTS).map((p) => c.origin + p), payTo: c.payTo || null });
   if (!ENDPOINTS[path] && path !== "/v1/buy") return json({ error: "not_found", docs: "/" }, 404);
 
+  const m = await meter(req, env, path, now, fetchImpl);
+  if (m.response) return m.response;
+  return serve(path, url, fetchImpl, m.headers);
+}
+
+// Decide who pays for one call: prepaid key, L402, MPP, x402, or the free allowance.
+// Returns { headers } to serve the call, or { response } (a 402/401/429) to send instead.
+export async function meter(req, env, path, now, fetchImpl) {
+  const c = cfg(env);
   const auth = req.headers.get("authorization") || "";
   const country = (req.cf && req.cf.country) || null;
+  const ok = (headers) => ({ headers });
+  const stop = async (r) => ({ response: await r });
 
   // 1. Prepaid key
   const bearer = /^Bearer\s+(ctk_[0-9a-f]{48})\s*$/i.exec(auth);
   if (bearer) {
-    if (path === "/v1/buy") return challenge(env, path, now, fetchImpl, "buy_more");
+    if (path === "/v1/buy") return stop(challenge(env, path, now, fetchImpl, "buy_more"));
     const left = await spendKey(env, bearer[1]);
-    if (left < 0) return challenge(env, path, now, fetchImpl, "key_empty_or_unknown");
-    return serve(path, url, fetchImpl, { "x-calls-left": String(left) });
+    if (left < 0) return stop(challenge(env, path, now, fetchImpl, "key_empty_or_unknown"));
+    return ok({ "x-calls-left": String(left) });
   }
 
   // 2. L402 macaroon + preimage
   if (/^\s*(L402|LSAT)\s/i.test(auth)) {
     const v = await verifyAuthorization(auth, c.secret, SERVICE, Math.floor(now / 1000));
-    if (!v.ok) return v.reason === "malformed" ? challenge(env, path, now, fetchImpl, "malformed_token") : json({ error: "invalid_token", reason: v.reason }, 401);
+    if (!v.ok) return stop(v.reason === "malformed" ? challenge(env, path, now, fetchImpl, "malformed_token") : json({ error: "invalid_token", reason: v.reason }, 401));
     const owner = await paymentKey(env, v.paymentHash);
-    if (owner && owner !== "l402:" + v.tokenId) return json({ error: "payment_already_redeemed" }, 401);
+    if (owner && owner !== "l402:" + v.tokenId) return stop(json({ error: "payment_already_redeemed" }, 401));
     if (!owner) await recordPayment(env, { id: v.paymentHash, rail: "l402", amount: c.sats, unit: "sat", keyId: "l402:" + v.tokenId, country }, fetchImpl, now);
     const left = c.calls - (await useL402Token(env, v.tokenId, now));
-    if (left < 0) return challenge(env, path, now, fetchImpl, "token_used_up");
-    return serve(path, url, fetchImpl, { "x-calls-left": String(left) });
+    if (left < 0) return stop(challenge(env, path, now, fetchImpl, "token_used_up"));
+    return ok({ "x-calls-left": String(left) });
   }
 
   // 3. MPP Lightning charge
   if (/^Payment\s/i.test(auth)) {
     const v = await mppVerify(c.secret, auth, { realm: REALM, nowMs: now });
-    if (!v.ok) return json({ error: "invalid_payment", reason: v.reason }, 401);
-    if (v.sats < c.sats) return json({ error: "underpaid" }, 402);
+    if (!v.ok) return stop(json({ error: "invalid_payment", reason: v.reason }, 401));
+    if (v.sats < c.sats) return stop(json({ error: "underpaid" }, 402));
     const key = newKey();
-    if (!(await recordPayment(env, { id: v.paymentHash, rail: "mpp-lightning", amount: v.sats, unit: "sat", keyId: key, country }, fetchImpl, now))) return json({ error: "payment_already_redeemed" }, 401);
+    if (!(await recordPayment(env, { id: v.paymentHash, rail: "mpp-lightning", amount: v.sats, unit: "sat", keyId: key, country }, fetchImpl, now))) return stop(json({ error: "payment_already_redeemed" }, 401));
     await createKey(env, key, c.calls - 1, "mpp-lightning", now);
-    return serve(path, url, fetchImpl, { "payment-receipt": mppReceipt(v.paymentHash, v.challengeId), "x-ct-key": key, "x-calls-left": String(c.calls - 1) });
+    return ok({ "payment-receipt": mppReceipt(v.paymentHash, v.challengeId), "x-ct-key": key, "x-calls-left": String(c.calls - 1) });
   }
 
   // 4. x402 USDC on Base
@@ -213,18 +227,18 @@ export async function handle(req, env, { now = Date.now(), fetchImpl = fetch } =
   if (sig && c.payTo) {
     const offer = x402Offer({ payTo: c.payTo, cents: c.cents, url: c.origin + path, description: `${c.calls} calls to the computertech.co agent API` });
     const r = await x402Settle(sig, offer, c.facilitator, fetchImpl);
-    if (!r.ok) return json({ error: "invalid_payment", reason: r.reason }, 402, { "payment-required": x402Header(offer) });
+    if (!r.ok) return stop(json({ error: "invalid_payment", reason: r.reason }, 402, { "payment-required": x402Header(offer) }));
     const key = newKey();
-    if (!(await recordPayment(env, { id: r.tx, rail: "x402-base", amount: c.cents, unit: "usd_cents", keyId: key, country }, fetchImpl, now))) return json({ error: "payment_already_redeemed" }, 401);
+    if (!(await recordPayment(env, { id: r.tx, rail: "x402-base", amount: c.cents, unit: "usd_cents", keyId: key, country }, fetchImpl, now))) return stop(json({ error: "payment_already_redeemed" }, 401));
     await createKey(env, key, c.calls - 1, "x402-base", now);
-    return serve(path, url, fetchImpl, { "payment-response": x402Response(r, offer.accepts[0].amount), "x-ct-key": key, "x-calls-left": String(c.calls - 1) });
+    return ok({ "payment-response": x402Response(r, offer.accepts[0].amount), "x-ct-key": key, "x-calls-left": String(c.calls - 1) });
   }
 
   // 5. Free daily allowance
-  if (path === "/v1/buy") return challenge(env, path, now, fetchImpl, "buy");
+  if (path === "/v1/buy") return stop(challenge(env, path, now, fetchImpl, "buy"));
   const f = await useFree(env, c.secret || "free", req.headers.get("cf-connecting-ip"), now, c.free);
-  if (f.ok) return serve(path, url, fetchImpl, { "x-free-calls-left": String(f.left) });
-  return challenge(env, path, now, fetchImpl, "free_calls_used_up");
+  if (f.ok) return ok({ "x-free-calls-left": String(f.left) });
+  return stop(challenge(env, path, now, fetchImpl, "free_calls_used_up"));
 }
 
 export default {
