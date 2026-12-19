@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Local AI Lab: How Fast Does AI Run on Your PC? Free Browser Speed Test</title>
+<meta name="description" content="Test how fast a real AI model runs on your graphics card, right in your browser. One click, no install. See your tokens per second and compare with real results from other visitors.">
+<link rel="canonical" href="https://computertech.co/local-ai-lab/">
+<meta property="og:title" content="Local AI Lab: how fast does AI run on your PC?">
+<meta property="og:description" content="One click, no install. Measure real AI speed on your own graphics card and compare with other visitors.">
+<meta property="og:url" content="https://computertech.co/local-ai-lab/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body style="margin:0;background:#04070B">
+<!-- ===== WordPress: paste everything from <div class="ctlab"> to its closing </div> into the page body (Custom HTML block). Set the title, meta description and canonical above in the SEO plugin. ===== -->
+<div class="ctlab" id="ctlab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE friendly speed test for non-technical readers, computertech.co Machine Interior look
+   IDEA "Instrument": the page is a precision bench instrument. Big live readout, a labelled speed scale,
+   the chip die under test, a size ladder, a measured leaderboard and a spec sheet.
+   COLOUR void ground, cyan machine/data, amber only for "your result", crimson only for memory warnings
+   TYPE Schibsted Grotesk body, IBM Plex Mono telemetry, Anton numbers, EB Garamond italic verdict */
+.ctlab{--void:#04070B;--panel:#0A131B;--panel2:#0D1B25;--line:#16323F;--cyan:#3FE0FF;--deep:#1B8FAE;--amber:#FFB547;--crimson:#FF4258;--ink:#E8F7FC;--mut:#93AEB9;--on:#021219;--trk:#0B1C25;
+  --num:Anton,Impact,sans-serif;--sans:'Schibsted Grotesk',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--serif:'EB Garamond',Georgia,serif;
+  color-scheme:dark;background:var(--void);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;text-align:left;-webkit-font-smoothing:antialiased}
+.ctlab *,.ctlab *::before,.ctlab *::after{box-sizing:border-box;min-width:0}
+.ctlab p,.ctlab h1,.ctlab h2,.ctlab h3,.ctlab ul,.ctlab ol,.ctlab figure{margin:0;padding:0}
+.ctlab h1,.ctlab h2,.ctlab h3{color:var(--ink);font-family:var(--sans);text-transform:none}
+.ctlab a{color:var(--cyan);text-decoration:none}
+.ctlab a:hover{text-decoration:underline}
+.ctlab [hidden]{display:none!important}
+.ctlab .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.ctlab .mono{font:500 12.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.ctlab .mut{color:var(--mut)}
+.ctlab .sec{padding-block:clamp(40px,5vw,80px);border-top:1px solid var(--line)}
+.ctlab .sec h2{font:800 clamp(26px,3vw,36px)/1.1 var(--sans);margin:8px 0 10px;letter-spacing:-.015em}
+.ctlab .lede{color:var(--mut);max-width:62ch;margin-bottom:22px}
+.ctlab .eyebrow{color:var(--cyan);display:flex;align-items:flex-start;gap:10px}
+.ctlab .eyebrow::before{content:"";width:18px;height:1px;background:var(--cyan);flex:none;margin-top:.7em}
+/* buttons */
+.ctlab button{font:800 16px/1.2 var(--sans);border-radius:4px;padding:12px 18px;min-height:44px;cursor:pointer;letter-spacing:0;text-transform:none;box-shadow:none;transition:background .15s,border-color .15s,color .15s}
+.ctlab button:disabled{opacity:.5;cursor:not-allowed}
+.ctlab .bp{background:var(--cyan);color:var(--on);border:0}
+.ctlab .bp:hover:not(:disabled){background:#7deaff}
+.ctlab .bg{background:transparent;color:var(--ink);border:1px solid #24505F;font-weight:600}
+.ctlab .bg:hover:not(:disabled){border-color:var(--cyan);color:var(--ink);background:rgba(63,224,255,.06)}
+.ctlab .big{font-size:19px;padding:16px 26px;min-height:58px;width:100%;max-width:380px;display:flex;align-items:center;justify-content:center;gap:12px}
+.ctlab .big::after{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ctlab button:focus-visible,.ctlab a:focus-visible,.ctlab select:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.ctlab select{width:100%;font:600 15px var(--sans);color:var(--ink);background:var(--void);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:44px;margin:0}
+.ctlab select:hover{border-color:var(--deep)}
+/* corner brackets */
+.ctlab .br{position:relative}
+.ctlab .br::before,.ctlab .br::after{content:"";position:absolute;width:12px;height:12px;border:1px solid var(--cyan);pointer-events:none}
+.ctlab .br::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.ctlab .br::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+/* hero */
+.ctlab .hero{position:relative;background:linear-gradient(180deg,#071119 0%,var(--void) 100%);overflow:hidden}
+.ctlab .hero .wrap{position:relative;display:grid;grid-template-columns:1fr;gap:28px;padding-block:clamp(32px,5vw,72px)}
+.ctlab .hero h1{font:800 clamp(34px,4.4vw,58px)/1.02 var(--sans);letter-spacing:-.025em;margin:14px 0 16px}
+.ctlab .hero .sub{color:var(--mut);font-size:17px;max-width:44ch;margin-bottom:24px}
+.ctlab .fine{color:var(--mut);font-size:14px;margin-top:10px}
+.ctlab .tele{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:26px}
+.ctlab .tele>div{background:var(--panel);padding:11px 14px}
+.ctlab .tele .k{color:var(--mut);display:block;margin-bottom:4px;font-size:11.5px}
+.ctlab .tele .v{font:600 15px/1.3 var(--sans)}
+.ctlab .tele .gpu{grid-column:1/-1}
+.ctlab .tele .gpu .det{color:var(--mut);font-size:14px;margin-top:6px}
+.ctlab .yes{color:var(--cyan)}
+.ctlab .no{color:var(--crimson)}
+.ctlab .nogpu{border:1px solid var(--crimson);border-radius:6px;padding:14px 16px;margin-top:16px;background:rgba(255,66,88,.06)}
+.ctlab .nogpu b{color:var(--ink)}
+/* instrument (stage) */
+.ctlab .stage{position:relative;border:1px solid #1D4252;border-radius:10px;background:linear-gradient(180deg,#0C1B25 0%,#070F15 100%);box-shadow:inset 0 1px 0 rgba(63,224,255,.08),0 40px 80px -40px rgba(0,0,0,.9);display:flex;flex-direction:column}
+.ctlab .stage .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line);color:var(--mut);font-size:11.5px}
+.ctlab .stage .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#1E4A59;margin-right:9px;vertical-align:0}
+.ctlab .stage.run .led{background:var(--cyan);animation:ctblink 1s steps(2,jump-none) infinite}
+@keyframes ctblink{50%{opacity:.35}}
+.ctlab .stage .body{display:grid;grid-template-columns:1fr;grid-template-areas:"ro" "g" "die";gap:20px;padding:20px 18px 18px}
+.ctlab .readout{grid-area:ro}
+.ctlab .readout .k{color:var(--mut);font-size:11.5px}
+.ctlab .readout .tst{font-weight:600;color:var(--ink);margin:2px 0 6px;font-size:16px}
+.ctlab .readout .num{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.ctlab #sLive{font:400 clamp(104px,30vw,148px)/.86 var(--num);color:var(--cyan);letter-spacing:.005em;font-variant-numeric:tabular-nums;transition:color .3s,opacity .3s}
+.ctlab #sLive.idle{color:var(--ink);opacity:.45}
+.ctlab .gnote{color:var(--mut);font-size:13px;margin-top:10px}
+.ctlab .readout .u{font:500 13px/1.35 var(--mono);color:var(--mut);text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px}
+.ctlab .readout .u b{display:block;color:var(--ink);font-weight:500}
+.ctlab .gwrap{grid-area:g}
+.ctlab .diebox{grid-area:die;justify-self:center;width:100%;max-width:300px;position:relative}
+.ctlab .diebox svg{width:100%;height:auto;display:block}
+.ctlab .cell{fill:#0E2330;transition:fill .15s}
+.ctlab .cell.on{fill:var(--cyan)}
+.ctlab .cell.hot{fill:#E8F7FC}
+.ctlab .flow{stroke-dasharray:5 11;animation:ctflow 2.4s linear infinite}
+.ctlab .stage.run .flow{animation-duration:.7s}
+@keyframes ctflow{to{stroke-dashoffset:-32}}
+.ctlab .scan{animation:ctscan 4.5s ease-in-out infinite;transform-box:view-box}
+.ctlab .stage.run .scan{animation-duration:1.4s}
+@keyframes ctscan{0%{transform:translateY(0);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateY(176px);opacity:0}}
+.ctlab .stage .ft{border-top:1px solid var(--line);padding:16px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.ctlab .bar{height:6px;background:var(--trk);border-radius:3px;overflow:hidden}
+.ctlab .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--deep),var(--cyan));transition:width .3s}
+.ctlab .status{min-height:1.5em;color:var(--ink);font-size:15px}
+.ctlab .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;color:var(--mut)}
+.ctlab .steps span{position:relative;padding-top:11px;font-size:11.5px;letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctlab .steps span::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:2px;background:#132E3A}
+.ctlab .steps span.on{color:var(--cyan)}
+.ctlab .steps span.on::before{background:var(--cyan);animation:ctpulse 1.2s ease-in-out infinite}
+.ctlab .steps span.done{color:var(--ink)}
+.ctlab .steps span.done::before{background:var(--deep)}
+@keyframes ctpulse{50%{opacity:.45}}
+.ctlab .stage .bot{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:11.5px}
+.ctlab .stage .bot #sTok{color:var(--ink)}
+/* gauge (speed scale) */
+.ctlab .gauge{position:relative;padding-top:46px;font:500 11px/1.25 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ctlab .gauge .gl{position:absolute;left:0;right:0;top:0;height:42px}
+.ctlab .gauge .gl span{position:absolute;bottom:14px}
+.ctlab .gauge .gl .z1{left:0;width:30%}
+.ctlab .gauge .gl .z3{right:0;text-align:right;color:#BFEFFA}
+.ctlab .gauge .gb{position:relative;height:16px;border-radius:2px;background:var(--trk)}
+.ctlab .gauge .gb .zs,.ctlab .gauge .gb .zr,.ctlab .gauge .gb .zf{position:absolute;top:0;bottom:0}
+.ctlab .gauge .gb .zs{left:0;background:repeating-linear-gradient(135deg,#0F222C 0 4px,#0B1A22 4px 8px);border-radius:2px 0 0 2px}
+.ctlab .gauge .gb .zr{background:#123744}
+.ctlab .gauge .gb .zf{background:linear-gradient(90deg,#0F3B49,#0F4A5B);border-radius:0 2px 2px 0}
+.ctlab .gauge .gb b{position:absolute;bottom:0;width:1px;background:#3D6B7A}
+.ctlab .gauge .gb b.mi{height:5px}
+.ctlab .gauge .gb b.ma{height:100%;background:#5E8E9C}
+.ctlab .gauge .gb .rd{position:absolute;top:-5px;bottom:-5px;width:0;border-left:1px dashed var(--ink)}
+.ctlab .gauge .nd{position:absolute;top:-9px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--cyan);border-radius:2px;box-shadow:0 0 10px rgba(63,224,255,.7);transition:left .25s ease-out}
+.ctlab .gauge .nd::before{content:"";position:absolute;left:50%;top:-6px;margin-left:-6px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:7px solid var(--cyan)}
+.ctlab .gauge.me .nd{background:var(--amber);box-shadow:0 0 12px rgba(255,181,71,.6)}
+.ctlab .gauge.me .nd::before{border-top-color:var(--amber)}
+.ctlab .gauge.idle .nd{opacity:.3;box-shadow:none}
+.ctlab .gauge .gt{position:relative;height:20px;margin-top:6px;color:var(--ink)}
+.ctlab .gauge .gt span{position:absolute;top:0;transform:translateX(-50%)}
+.ctlab .gauge .gt span.a0{transform:none}
+.ctlab .gauge .gt span.a1{transform:translateX(-100%)}
+.ctlab .gauge .gf{position:relative;height:16px;margin-top:2px}
+.ctlab .gauge .gf .rl{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap;color:var(--ink)}
+.ctlab .gauge .gf .ul{position:absolute;right:0;top:0}
+/* result */
+.ctlab .result{display:grid;grid-template-columns:1fr;gap:28px}
+.ctlab .resbox{border:1px solid rgba(255,181,71,.35);border-radius:10px;background:var(--panel);padding:clamp(18px,3vw,28px)}
+.ctlab .resbox .eyebrow{color:var(--amber)}
+.ctlab .resbox .eyebrow::before{background:var(--amber)}
+.ctlab .tps{display:flex;align-items:flex-end;flex-wrap:wrap;gap:4px 16px;margin:10px 0 18px}
+.ctlab .tps b{font:400 clamp(96px,14vw,168px)/.86 var(--num);color:var(--amber);letter-spacing:.005em;text-shadow:0 0 40px rgba(255,181,71,.18)}
+.ctlab .tps span{font:500 14px var(--mono);text-transform:uppercase;color:var(--mut);letter-spacing:.06em;padding-bottom:8px}
+.ctlab .verdict{font:italic 500 clamp(21px,2.2vw,26px)/1.35 var(--serif);border-left:2px solid var(--amber);padding-left:16px;color:var(--ink);margin:22px 0 14px}
+.ctlab .cmp{display:grid;gap:12px;margin-top:12px}
+.ctlab .cmp .r{display:grid;grid-template-columns:minmax(0,10em) 1fr auto;gap:12px;align-items:center;font-size:15px}
+.ctlab .cmp .r .t{height:12px;background:var(--trk);border-radius:2px;overflow:hidden}
+.ctlab .cmp .r .t i{display:block;height:100%;background:linear-gradient(90deg,var(--deep),var(--cyan));border-radius:2px}
+.ctlab .cmp .r.me{color:var(--amber);font-weight:600}
+.ctlab .cmp .r.me .t i{background:var(--amber)}
+.ctlab .cmp .r .n{font:400 22px/1 var(--num);color:var(--ink);white-space:nowrap;min-width:2.2em;text-align:right}
+.ctlab .cmp .r.me .n{color:var(--amber)}
+.ctlab .shr{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.ctlab .shr button{flex:1 1 auto}
+.ctlab .shr .bp{flex-basis:100%}
+.ctlab .smsg{min-height:1.4em;margin-top:10px;font-size:15px}
+.ctlab .smsg.ok{color:var(--cyan)}
+.ctlab .smsg.err{color:var(--crimson)}
+/* ladder */
+.ctlab .lscale{color:var(--mut);margin:-6px 0 18px;font-size:11.5px}
+.ctlab .lscale i{display:inline-block;width:22px;height:8px;border-radius:1px;vertical-align:0;margin:0 6px 0 2px}
+.ctlab .lscale .kd{background:linear-gradient(90deg,var(--deep),var(--cyan))}
+.ctlab .lscale .km{background:repeating-linear-gradient(135deg,#2A7A92 0 3px,#185A6C 3px 6px)}
+.ctlab .ladder{display:flex;flex-direction:column;gap:10px;position:relative}
+.ctlab .rung{display:grid;grid-template-columns:1fr;gap:14px;padding:18px 16px;background:linear-gradient(90deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:6px;position:relative}
+.ctlab .rung .nm{display:flex;gap:14px;align-items:flex-start}
+.ctlab .rung .ix{font:400 15px/1 var(--mono);color:var(--cyan);border:1px solid #24505F;border-radius:3px;padding:6px 7px;flex:none}
+.ctlab .rung h3{font:800 21px/1.15 var(--sans);margin:0;display:flex;align-items:baseline;gap:10px}
+.ctlab .rung h3 span{font:400 24px/1 var(--num);color:var(--cyan);letter-spacing:.01em}
+.ctlab .rung .md{color:var(--mut);font-size:11.5px;margin-top:4px}
+.ctlab .rung .mt{display:flex;flex-direction:column;gap:9px}
+.ctlab .meter{display:grid;grid-template-columns:6.6rem minmax(0,1fr) 4.4rem;align-items:center;gap:10px}
+.ctlab .meter .k{color:var(--mut);font-size:11px}
+.ctlab .meter .trk{position:relative;height:14px;border-radius:2px;background-color:var(--trk);background-image:linear-gradient(90deg,rgba(94,142,156,.45) 1px,transparent 1px);background-size:20% 100%;overflow:hidden}
+.ctlab .meter .trk i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,var(--deep),var(--cyan));border-radius:0 2px 2px 0}
+.ctlab .meter.vm .trk i{background:repeating-linear-gradient(135deg,#2A7A92 0 3px,#185A6C 3px 6px)}
+.ctlab .meter b{font:400 21px/1 var(--num);color:var(--ink);text-align:right;white-space:nowrap}
+.ctlab .rung .bl{color:var(--mut);font-size:15px}
+.ctlab .rung .warn{color:#FF8796;font-size:14px;border-left:2px solid var(--crimson);padding-left:10px}
+.ctlab .rung button{width:100%}
+/* board */
+.ctlab .tabs{display:flex;flex-wrap:wrap;gap:0;margin-bottom:16px;border:1px solid var(--line);border-radius:4px;width:max-content;max-width:100%;overflow:hidden}
+.ctlab .tabs button{font:500 12.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;padding:8px 14px;min-height:44px;background:transparent;color:var(--mut);border:0;border-right:1px solid var(--line);border-radius:0}
+.ctlab .tabs button:last-child{border-right:0}
+.ctlab .tabs button:hover{color:var(--ink)}
+.ctlab .tabs button[aria-selected=true]{color:var(--on);background:var(--cyan)}
+.ctlab table.lb{width:100%;border-collapse:collapse;font-size:15px;margin:0;border:0}
+.ctlab table.lb th{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);text-align:left;padding:8px 10px;border:0;border-bottom:1px solid var(--line);background:transparent}
+.ctlab table.lb td{padding:14px 10px;border:0;border-bottom:1px solid var(--line);vertical-align:middle;background:transparent}
+.ctlab table.lb tr.me td{background:rgba(255,181,71,.07)}
+.ctlab table.lb tr.me td:first-child{box-shadow:inset 2px 0 0 var(--amber)}
+.ctlab table.lb .g{font-weight:600}
+.ctlab table.lb .q{display:block;color:var(--mut);font:400 12.5px var(--mono);margin-top:2px}
+.ctlab table.lb .spd{width:50%}
+.ctlab table.lb td.rn{font:400 20px var(--num);color:var(--ink)}
+.ctlab .rng{display:grid;grid-template-columns:2.6em minmax(0,1fr);column-gap:12px;row-gap:5px;align-items:center}
+.ctlab .rng b{font:400 26px/1 var(--num);color:var(--cyan);text-align:right;grid-row:span 2}
+.ctlab .rng .t{position:relative;height:16px;border-radius:2px;background-color:var(--trk);background-image:linear-gradient(90deg,rgba(94,142,156,.3) 1px,transparent 1px);background-size:10% 100%}
+.ctlab .rng .t i{position:absolute;top:3px;bottom:3px;background:rgba(63,224,255,.35);border:1px solid var(--cyan);border-radius:2px;min-width:3px}
+.ctlab .rng .t em{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:var(--ink);border-radius:1px}
+.ctlab .rng small{font:400 11.5px var(--mono);color:var(--mut);letter-spacing:.03em;display:flex;justify-content:space-between;gap:8px}
+.ctlab .rng small .m{text-align:center}
+.ctlab .conf{font:500 11.5px var(--mono);text-transform:uppercase;letter-spacing:.06em;display:inline-flex;align-items:center;gap:8px;color:var(--mut)}
+.ctlab .conf.high{color:var(--cyan)}.ctlab .conf.medium{color:var(--ink)}
+.ctlab .dots{display:inline-flex;gap:3px}
+.ctlab .dots i{width:7px;height:7px;border-radius:50%;border:1px solid #3D6B7A}
+.ctlab .dots i.f{background:currentColor;border-color:currentColor}
+.ctlab .cm{display:none}
+.ctlab .empty{border:1px dashed var(--line);border-radius:6px;padding:24px;color:var(--mut);text-align:center}
+.ctlab .src{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 16px;color:var(--mut);margin-top:16px;font-size:11.5px}
+/* faq: spec sheet */
+.ctlab #faqList{border-top:1px solid var(--line)}
+.ctlab .qa{padding:20px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr;gap:6px}
+.ctlab .qa .qn{color:var(--cyan);font-size:11.5px}
+.ctlab .qa h3{font:700 18px/1.35 var(--sans)}
+.ctlab .qa p.an{color:var(--mut);max-width:68ch}
+.ctlab .foot{border-top:1px solid var(--deep);padding-block:20px;color:var(--mut)}
+.ctlab .foot .mono{font-size:11.5px}
+@media (max-width:599px){
+  .ctlab .cfc{display:none}
+  .ctlab .stage .hx{display:none}
+  .ctlab .tele .dk{display:none}
+  .ctlab .rng small{flex-wrap:wrap;row-gap:2px;font-size:10.5px}
+  .ctlab .rng small .m{order:3;flex-basis:100%;text-align:left}
+  .ctlab table.lb td.rn{padding-left:10px}
+  .ctlab .meter{grid-template-columns:7.2rem minmax(0,1fr) 4.2rem}
+  .ctlab .meter .k{font-size:12.5px;letter-spacing:.03em}
+  .ctlab .diebox{max-width:250px}
+  .ctlab .steps span{font-size:10.5px;letter-spacing:.02em;white-space:normal}
+  .ctlab .cm{display:inline-flex;margin-left:6px}
+  .ctlab table.lb td,.ctlab table.lb th{padding-left:4px;padding-right:4px}
+  .ctlab .rng{grid-template-columns:2.2em minmax(0,1fr);column-gap:8px}
+  .ctlab .rng b{font-size:21px}
+  .ctlab .cmp .r{grid-template-columns:minmax(0,7em) 1fr auto}
+  .ctlab .tabs{width:100%;display:grid;grid-template-columns:1fr 1fr}
+  .ctlab .tabs button:nth-child(2){border-right:0}
+  .ctlab .tabs button:nth-child(-n+2){border-bottom:1px solid var(--line)}
+}
+@media (min-width:600px){
+  .ctlab .gauge{padding-top:34px}
+  .ctlab .gauge .gl{height:34px}
+}
+@media (min-width:880px){
+  .ctlab .hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+  .ctlab .stage .body{grid-template-columns:minmax(0,1fr) 250px;grid-template-areas:"ro die" "g g";gap:22px 24px;padding:24px 24px 20px}
+  .ctlab .readout{align-self:center}
+  .ctlab .stage .hd,.ctlab .stage .ft{padding-left:24px;padding-right:24px}
+  .ctlab .result{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start}
+  .ctlab .shr .bp{flex-basis:auto}
+  .ctlab .ladder{padding-left:30px}
+  .ctlab .ladder::before{content:"";position:absolute;left:8px;top:22px;bottom:22px;width:1px;background:linear-gradient(var(--deep),var(--line))}
+  .ctlab .rung::before{content:"";position:absolute;left:-27px;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--void);border:1px solid var(--cyan)}
+  .ctlab .rung{grid-template-columns:15rem minmax(0,1fr) 15.5rem;align-items:center;gap:28px;padding:20px 24px}
+  .ctlab .meter{grid-template-columns:7.6rem minmax(0,1fr) 4.6rem}
+  .ctlab .qa{grid-template-columns:4.5rem minmax(0,22rem) minmax(0,1fr);gap:28px;padding:24px 0}
+  .ctlab .qa h3{font-size:19px}
+  .ctlab .qa .qn{padding-top:4px}
+}
+@media (prefers-reduced-motion:reduce){
+  .ctlab .flow,.ctlab .scan,.ctlab .stage.run .led,.ctlab .steps span.on::before{animation:none}
+  .ctlab .scan{opacity:0}
+  .ctlab .cell,.ctlab .bar i,.ctlab .gauge .nd,.ctlab button{transition:none}
+}
+
+/* WordPress theme guard: Astra + ct-restyle style every .entry-content h2/h3 (top rule, left bar, padding) and box the page; undo that here only */
+body:has(.ctlab){overflow-x:clip}
+body:has(.ctlab) .ast-container{max-width:none!important;padding:0!important;display:block!important}
+body:has(.ctlab) #primary,body:has(.ctlab) .content-area,body:has(.ctlab) .site-main,body:has(.ctlab) .entry-content,body:has(.ctlab) article.page,body:has(.ctlab) .ast-article-single{width:100%!important;max-width:none!important;margin:0!important;padding:0!important;float:none!important;background:transparent!important;border:0!important;box-shadow:none!important}
+html body .entry-content .ctlab.ctlab h2,html body .entry-content .ctlab.ctlab h3{border:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;-webkit-text-fill-color:currentColor!important;color:var(--ink)!important}
+html body .entry-content .ctlab.ctlab .sec h2{font:800 clamp(26px,3vw,36px)/1.1 var(--sans)!important;margin:8px 0 10px!important;letter-spacing:-.015em}
+html body .entry-content .ctlab.ctlab .rung h3{font:800 21px/1.15 var(--sans)!important;margin:0!important}
+html body .entry-content .ctlab.ctlab .rung h3 span{-webkit-text-fill-color:var(--cyan)!important;color:var(--cyan)!important}
+html body .entry-content .ctlab.ctlab .qa h3{font:700 19px/1.35 var(--sans)!important;margin:0!important}
+</style>
+
+<section class="hero">
+ <div class="wrap">
+  <div>
+   <p class="mono eyebrow">Local AI Lab &middot; real speed, measured on your PC</p>
+   <h1>How fast does AI run on your PC? Test it in your browser.</h1>
+   <p class="sub">One click runs a small AI model on your own graphics card and measures how many words per second it can write. Nothing to install, and nothing you type leaves your computer.</p>
+   <button type="button" class="bp big" id="goQuick">Run the speed test</button>
+   <p class="fine" id="goNote">Quick test: about 270 MB download the first time, under a minute.</p>
+   <div class="nogpu" id="noGpu" hidden>
+    <p><b>Your browser can't run the test.</b> It needs WebGPU, which this browser doesn't offer. Try Chrome or Edge on a desktop or laptop. Safari 26 or newer, and Firefox 141 or newer on Windows, may also work. You can still see what other visitors measured below.</p>
+   </div>
+   <div class="tele" aria-label="What we detected">
+    <div class="gpu">
+     <label class="mono k" for="gpuSel">Graphics card</label>
+     <select id="gpuSel"><option value="">Pick your graphics card</option></select>
+     <p class="det" id="gpuDet" aria-live="polite">Looking for your graphics card...</p>
+    </div>
+    <div><span class="mono k">Browser</span><span class="v" id="tBrowser">-</span></div>
+    <div><span class="mono k">WebGPU</span><span class="v" id="tWebgpu">checking</span></div>
+    <div><span class="mono k">Fast mode (<span class="dk">shader-</span>f16)</span><span class="v" id="tF16">-</span></div>
+    <div><span class="mono k">System</span><span class="v" id="tOs">-</span></div>
+   </div>
+  </div>
+
+  <div class="stage br" id="stage" aria-label="Live test monitor">
+   <div class="hd mono"><span><span class="led"></span>Live monitor</span><span class="hx">Same fixed question for everyone</span></div>
+   <div class="body">
+    <div class="readout">
+     <p class="mono k">Test</p>
+     <p class="tst" id="sTest">Waiting to start</p>
+     <div class="num"><b id="sLive">0.0</b><span class="u"><b>tokens / sec</b>live reading</span></div>
+    </div>
+    <figure class="diebox"><svg id="die" viewBox="0 0 320 320" role="img" aria-label="A chip with 256 cells. Each word piece the AI writes lights one cell."></svg></figure>
+    <div class="gwrap"><div class="gauge" id="gLive" aria-hidden="true"></div><p class="gnote">Reading speed: most adults read about 200 to 300 words a minute, which is roughly 4 to 5 tokens a second.</p></div>
+   </div>
+   <div class="ft">
+    <div class="bar" id="bar"><i></i></div>
+    <p class="status" id="status" aria-live="polite">Press the button and watch your chip write. Each lit cell is one piece of a word (a token).</p>
+    <div class="steps mono" id="steps"><span data-s="0">1 Prepare</span><span data-s="1">2 Download</span><span data-s="2">3 Warm up</span><span data-s="3">4 Measure</span></div>
+    <div class="bot"><span class="mono">Tokens <span id="sTok">0</span> / 256</span><span class="mono">1 lit cell = 1 token</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="res" hidden>
+ <div class="wrap result">
+  <div class="resbox">
+   <p class="mono eyebrow" id="rHead">Your result</p>
+   <div class="tps"><b id="rTps">0</b><span>tokens / sec</span></div>
+   <div class="gauge me" id="gRes" aria-hidden="true"></div>
+   <p class="gnote">Most adults read about 200 to 300 words a minute, roughly 4 to 5 tokens a second.</p>
+   <p class="verdict" id="rVerdict"></p>
+   <p class="mut" id="rDetail"></p>
+   <p id="rCrowd" style="margin-top:10px"></p>
+  </div>
+  <div>
+   <p class="mono mut">How you compare on this test</p>
+   <div class="cmp" id="rCmp"></div>
+   <div class="shr">
+    <button type="button" class="bp" id="bShare">Add my result to the public database (anonymous)</button>
+    <button type="button" class="bg" id="bX">Share on X</button>
+    <button type="button" class="bg" id="bCard">Download result card</button>
+    <button type="button" class="bg" id="bCopy">Copy link</button>
+   </div>
+   <p class="smsg" id="sMsg" aria-live="polite"></p>
+   <p class="fine">Sharing sends only: the graphics card picked above, the test model, the speed numbers, your system and browser family (like "Windows", "Chrome") and the chip maker name your browser reports. No IP address, account or device ID is stored.</p>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="ladder">
+ <div class="wrap">
+  <p class="mono eyebrow">Test ladder</p>
+  <h2>Try a bigger brain</h2>
+  <p class="lede">Bigger models write better answers but need more graphics memory and a bigger one-time download. Downloaded models stay saved in your browser, so running a test again starts much faster.</p>
+  <p class="mono lscale"><i class="kd"></i>One-time download <i class="km" style="margin-left:14px"></i>Graphics memory needed &middot; both on one scale, 0 to 5 GB, a tick every 1 GB</p>
+  <div class="ladder" id="ladderCards"></div>
+ </div>
+</section>
+
+<section class="sec" id="board">
+ <div class="wrap">
+  <p class="mono eyebrow">Real speeds from real PCs</p>
+  <h2>Measured by visitors</h2>
+  <p class="lede">Every row is the middle result from visitors who ran the same test on the same graphics card. The bar shows where the middle half of their runs landed. Cards with 5 or more runs get their own page.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div id="lbWrap"></div>
+  <div class="src mono"><span id="lbSrc">Loading results...</span><span>Higher is faster</span></div>
+ </div>
+</section>
+
+<section class="sec" id="faq">
+ <div class="wrap">
+  <p class="mono eyebrow">Questions</p>
+  <h2>Good to know</h2>
+  <div id="faqList"></div>
+ </div>
+</section>
+<div class="foot"><div class="wrap mono">Local AI Lab by ComputerTech &middot; runs on WebLLM and WebGPU &middot; results are shared only when you choose to</div></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Local AI Lab: browser AI speed test","url":"https://computertech.co/local-ai-lab/","applicationCategory":"UtilitiesApplication","operatingSystem":"Windows, macOS, Linux, ChromeOS","browserRequirements":"Requires a browser with WebGPU, such as Chrome or Edge","description":"Runs a small AI language model in your browser with WebGPU and measures real tokens per second on your graphics card. Compare with results shared by other visitors.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ComputerTech","url":"https://computertech.co/"}}
+</script>
+<script type="application/ld+json" id="faqLd">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The AI model runs entirely inside your browser on your own graphics card. The test always uses the same fixed question about refrigerators, and nothing you type is sent anywhere. Your speed is only shared if you press the button to add it to the public database."}},{"@type":"Question","name":"Why is it slower than llama.cpp or Ollama?","acceptedAnswer":{"@type":"Answer","text":"Browsers talk to your graphics card through WebGPU, which adds a safety layer that native apps don't have. Expect roughly 60 to 85 percent of the speed you would get from llama.cpp or Ollama on the same card. It's still a fair way to compare cards, because everyone runs the exact same test the same way."}},{"@type":"Question","name":"Does it download anything?","acceptedAnswer":{"@type":"Answer","text":"Yes, the model file, once. The Quick test is about 270 MB and the Heavy test about 4.5 GB. Your browser keeps it in its storage so the next run starts much faster. Nothing is installed, and you can remove it by clearing this site's data in your browser settings."}},{"@type":"Question","name":"What data is shared?","acceptedAnswer":{"@type":"Answer","text":"Only if you choose to share: the graphics card picked in the list, which test model ran, the speed numbers, your system and browser family (like Windows and Chrome), the chip maker name your browser reports, and whether you picked the card yourself. No IP address, account, name or device ID is stored."}},{"@type":"Question","name":"Why is my number different from other people with the same card?","acceptedAnswer":{"@type":"Answer","text":"Speed depends on more than the card: browser version, graphics drivers, laptop power settings, how hot the card is, and other apps using the graphics card. Close games and video tabs, plug in your laptop, and run the test again. The table shows the middle range so one odd run doesn't skew it."}}]}
+</script>
+<script>
+(function(){
+"use strict";
+const CT_API="https://ct-crowd.sawyer7123.workers.dev";
+const DATA_URL="https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/measured-speeds.json";
+const GPUS_URL="https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/gpus.json";
+const WLLM="https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.79/+esm";
+const HUB="https://computertech.co/local-ai-lab/";
+const PROMPT="Explain how a refrigerator works, step by step, in plain words.";
+const MAX_TOKENS=256, READ_TPS=5, PAGE_MIN=5;
+// slug rule from CONTRACT.md: lowercase, "+" -> "plus", non-alnum -> "-", trimmed
+const slug=s=>String(s).toLowerCase().replace(/\+/g," plus ").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const TESTS={
+ quick:{label:"Quick",size:"360M",name:"SmolLM2 360M",f16:"SmolLM2-360M-Instruct-q4f16_1-MLC",f32:"SmolLM2-360M-Instruct-q4f32_1-MLC",dl:"~270 MB",vram:0.4,mslug:"smollm2-360m",blurb:"A tiny model. Good for a fast check of any PC."},
+ small:{label:"Small",size:"1B",name:"Llama 3.2 1B",f16:"Llama-3.2-1B-Instruct-q4f16_1-MLC",f32:"Llama-3.2-1B-Instruct-q4f32_1-MLC",dl:"~0.7 GB",vram:0.9,mslug:"llama-3-2-1b",blurb:"Small but useful. Handles simple questions and summaries."},
+ medium:{label:"Medium",size:"3B",name:"Llama 3.2 3B",f16:"Llama-3.2-3B-Instruct-q4f16_1-MLC",f32:"Llama-3.2-3B-Instruct-q4f32_1-MLC",dl:"~1.8 GB",vram:2.3,mslug:"llama-3-2-3b",blurb:"A solid everyday helper. Needs a real graphics card to feel quick."},
+ heavy:{label:"Heavy",size:"8B",name:"Llama 3.1 8B",f16:"Llama-3.1-8B-Instruct-q4f16_1-MLC",f32:"Llama-3.1-8B-Instruct-q4f32_1-MLC",dl:"~4.5 GB",vram:5,mslug:"llama-3-1-8b",blurb:"The size most people run at home. A good test of a gaming card."}
+};
+const TEST_KEYS=Object.keys(TESTS);
+const MODEL2TEST={};TEST_KEYS.forEach(k=>{MODEL2TEST[TESTS[k].f16]=k;MODEL2TEST[TESTS[k].f32]=k});
+const FAMOUS=["RTX 3060","RTX 4090","Apple M2","RTX 4070","RX 7900 XTX","GTX 1080 Ti"];
+const GPU_GROUPS=["NVIDIA older (GTX 10/16, RTX 20)", "NVIDIA desktop", "NVIDIA laptop", "AMD", "Intel", "Apple / unified memory", "No graphics card"];
+const GPU_FB=[["GTX 1060 6GB",0,6,"d"],["GTX 1070",0,8,"d"],["GTX 1070 Ti",0,8,"d"],["GTX 1080",0,8,"d"],["GTX 1080 Ti",0,11,"d"],["GTX 1650",0,4,"d"],["GTX 1660",0,6,"d"],["GTX 1660 Super",0,6,"d"],["GTX 1660 Ti",0,6,"d"],["RTX 2060",0,6,"d"],["RTX 2060 12GB",0,12,"d"],["RTX 2060 Super",0,8,"d"],["RTX 2070",0,8,"d"],["RTX 2070 Super",0,8,"d"],["RTX 2080",0,8,"d"],["RTX 2080 Super",0,8,"d"],["RTX 2080 Ti",0,11,"d"],["RTX 3050",1,8,"d"],["RTX 3060",1,12,"d"],["RTX 3060 Ti",1,8,"d"],["RTX 3070",1,8,"d"],["RTX 3070 Ti",1,8,"d"],["RTX 3080",1,10,"d"],["RTX 3080 12GB",1,12,"d"],["RTX 3080 Ti",1,12,"d"],["RTX 3090",1,24,"d"],["RTX 3090 Ti",1,24,"d"],["RTX 4060",1,8,"d"],["RTX 4060 Ti 8GB",1,8,"d"],["RTX 4060 Ti 16GB",1,16,"d"],["RTX 4070",1,12,"d"],["RTX 4070 Super",1,12,"d"],["RTX 4070 Ti",1,12,"d"],["RTX 4070 Ti Super",1,16,"d"],["RTX 4080",1,16,"d"],["RTX 4090",1,24,"d"],["RTX 5060",1,8,"d"],["RTX 5060 Ti 16GB",1,16,"d"],["RTX 5070",1,12,"d"],["RTX 5070 Ti",1,16,"d"],["RTX 5080",1,16,"d"],["RTX 5090",1,32,"d"],["RTX 2060 Laptop",2,6,"l"],["RTX 2070 Laptop",2,8,"l"],["RTX 2080 Laptop",2,8,"l"],["RTX 3050 Laptop",2,4,"l"],["RTX 3060 Laptop",2,6,"l"],["RTX 3070 Laptop",2,8,"l"],["RTX 3070 Ti Laptop",2,8,"l"],["RTX 3080 Laptop",2,16,"l"],["RTX 3080 Ti Laptop",2,16,"l"],["RTX 4050 Laptop",2,6,"l"],["RTX 4060 Laptop",2,8,"l"],["RTX 4070 Laptop",2,8,"l"],["RTX 4080 Laptop",2,12,"l"],["RTX 4090 Laptop",2,16,"l"],["RTX 5070 Ti Laptop",2,12,"l"],["RTX 5080 Laptop",2,16,"l"],["RTX 5090 Laptop",2,24,"l"],["RX 580",3,8,"d"],["RX 5600 XT",3,6,"d"],["RX 5700 XT",3,8,"d"],["RX 6600",3,8,"d"],["RX 6600 XT",3,8,"d"],["RX 6650 XT",3,8,"d"],["RX 6700 XT",3,12,"d"],["RX 6750 XT",3,12,"d"],["RX 6800",3,16,"d"],["RX 6800 XT",3,16,"d"],["RX 6900 XT",3,16,"d"],["RX 6950 XT",3,16,"d"],["RX 7600",3,8,"d"],["RX 7600 XT",3,16,"d"],["RX 7700 XT",3,12,"d"],["RX 7800 XT",3,16,"d"],["RX 7900 GRE",3,16,"d"],["RX 7900 XT",3,20,"d"],["RX 7900 XTX",3,24,"d"],["RX 9060 XT 16GB",3,16,"d"],["RX 9070 XT",3,16,"d"],["Arc B580",4,12,"d"],["Arc A770",4,16,"d"],["Apple M1",5,0,"u"],["Apple M1 Pro",5,0,"u"],["Apple M1 Max",5,0,"u"],["Apple M1 Ultra",5,0,"u"],["Apple M2",5,0,"u"],["Apple M2 Pro",5,0,"u"],["Apple M2 Max",5,0,"u"],["Apple M2 Ultra",5,0,"u"],["Apple M3",5,0,"u"],["Apple M3 Pro",5,0,"u"],["Apple M3 Max",5,0,"u"],["Apple M4",5,0,"u"],["Apple M5",5,0,"u"],["Apple M4 Pro",5,0,"u"],["Apple M4 Max",5,0,"u"],["Apple M3 Ultra",5,0,"u"],["Ryzen AI Max+ 395",5,0,"u"],["CPU only / integrated",6,0,"c"]];
+const FAQ=[
+ ["Is it private?","Yes. The AI model runs entirely inside your browser on your own graphics card. The test always uses the same fixed question about refrigerators, and nothing you type is sent anywhere. Your speed is only shared if you press the button to add it to the public database."],
+ ["Why is it slower than llama.cpp or Ollama?","Browsers talk to your graphics card through WebGPU, which adds a safety layer that native apps don't have. Expect roughly 60 to 85 percent of the speed you would get from llama.cpp or Ollama on the same card. It's still a fair way to compare cards, because everyone runs the exact same test the same way."],
+ ["Does it download anything?","Yes, the model file, once. The Quick test is about 270 MB and the Heavy test about 4.5 GB. Your browser keeps it in its storage so the next run starts much faster. Nothing is installed, and you can remove it by clearing this site's data in your browser settings."],
+ ["What data is shared?","Only if you choose to share: the graphics card picked in the list, which test model ran, the speed numbers, your system and browser family (like Windows and Chrome), the chip maker name your browser reports, and whether you picked the card yourself. No IP address, account, name or device ID is stored."],
+ ["Why is my number different from other people with the same card?","Speed depends on more than the card: browser version, graphics drivers, laptop power settings, how hot the card is, and other apps using the graphics card. Close games and video tabs, plug in your laptop, and run the test again. The table shows the middle range so one odd run doesn't skew it."]
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const r1=x=>Math.round(x*10)/10;
+const fmt=x=>x>=100?String(Math.round(x)):String(r1(x));
+
+let GPUS=GPU_FB.map(a=>({n:a[0],g:GPU_GROUPS[a[1]],v:a[2],k:a[3]}));
+const S={gpuSource:"auto",adapter:null,webgpu:null,f16:false,info:{},busy:false,result:null,nonce:null,shared:false,exp:null,tab:"quick",detected:""};
+
+/* ---------- environment ---------- */
+function coarse(){const u=navigator.userAgent,p=navigator.userAgentData&&navigator.userAgentData.platform||navigator.platform||"";
+  const os=/android/i.test(u)?"Android":/iphone|ipad/i.test(u)?"iOS":/cros/i.test(u)?"ChromeOS":/win/i.test(p+u)?"Windows":/mac/i.test(p+u)?"macOS":/linux/i.test(p+u)?"Linux":"Other";
+  const br=/edg\//i.test(u)?"Edge":/firefox/i.test(u)?"Firefox":/chrome|crios/i.test(u)?"Chrome":/safari/i.test(u)?"Safari":"Other";return {os,browser:br}}
+const ENV=coarse();
+$("tBrowser").textContent=ENV.browser;$("tOs").textContent=ENV.os;
+
+function fillSelect(){
+  const sel=$("gpuSel"),cur=sel.value,groups={};
+  GPUS.forEach(g=>{(groups[g.g]=groups[g.g]||[]).push(g)});
+  sel.innerHTML='<option value="">Pick your graphics card</option>'+Object.keys(groups).map(k=>`<optgroup label="${esc(k)}">`+groups[k].map(g=>`<option>${esc(g.n)}</option>`).join("")+"</optgroup>").join("");
+  if(cur&&GPUS.some(g=>g.n===cur))sel.value=cur;
+}
+const gpuBy=n=>GPUS.find(g=>g.n===n);
+
+function matchName(s){
+  const n=String(s||"").toLowerCase().replace(/geforce|radeon|nvidia|amd|intel\(r\)|\(tm\)|\(r\)/g," ");
+  if(!n.trim())return null;
+  const laptop=/laptop|mobile|max-q/.test(n);
+  const hit=GPUS.filter(x=>x.k!=="c").map(x=>({x,k:x.n.toLowerCase().replace(/ laptop| \d+gb/g,"")}))
+    .filter(o=>new RegExp("(^|\\s)"+o.k.replace(/[+]/g,"\\+")+"(\\s|$|\\(|,)").test(n))
+    .sort((a,b)=>b.k.length-a.k.length||((b.x.k==="l")===laptop)-((a.x.k==="l")===laptop));
+  if(hit.length)return hit[0].x.n;
+  if(/(uhd|iris|hd graphics|vega \d|radeon\(tm\) graphics|\s+graphics\s*$|780m|680m|890m)/.test(n)&&!/swiftshader|llvmpipe|software/.test(n))return "CPU only / integrated";
+  return null;
+}
+function detect(){
+  let s="";
+  try{const c=document.createElement("canvas").getContext("webgl");const d=c&&c.getExtension("WEBGL_debug_renderer_info");s=d?c.getParameter(d.UNMASKED_RENDERER_WEBGL):(c?c.getParameter(c.RENDERER):"")}catch(e){}
+  const wg=S.info&&S.info.description||"";
+  S.detected=s||wg;
+  const hit=matchName(s)||matchName(wg);
+  if(S.gpuSource==="manual")return;
+  if(hit){$("gpuSel").value=hit;S.gpuSource="auto";$("gpuDet").textContent=`Found ${hit}. Not right? Pick yours from the list.`}
+  else if(/apple/i.test(s+wg)){$("gpuSel").value="";$("gpuDet").textContent="Found an Apple chip. Pick your exact M-series chip from the list."}
+  else{$("gpuSel").value="";$("gpuDet").textContent=S.detected&&!/swiftshader|llvmpipe/i.test(S.detected)?`Your browser reports "${S.detected.slice(0,80)}". Pick the closest match from the list.`:"Your browser hides the card name. Pick it from the list so your result is labelled right."}
+  onGpu();
+}
+$("gpuSel").addEventListener("change",()=>{S.gpuSource="manual";$("gpuDet").textContent=$("gpuSel").value?"Picked by you.":"Pick your graphics card.";onGpu()});
+function onGpu(){renderLadder();if(S.exp)renderBoard();if(S.result)renderResult()}
+
+async function probe(){
+  if(!("gpu" in navigator)||!navigator.gpu){S.webgpu=false}
+  else{try{S.adapter=await navigator.gpu.requestAdapter();S.webgpu=!!S.adapter}catch(e){S.webgpu=false}}
+  if(S.adapter){S.f16=S.adapter.features&&S.adapter.features.has("shader-f16");S.info=S.adapter.info||{}}
+  $("tWebgpu").innerHTML=S.webgpu?'<span class="yes">Yes</span>':'<span class="no">No</span>';
+  $("tF16").innerHTML=S.webgpu?(S.f16?'<span class="yes">Yes</span>':'<span class="mut">No (still works)</span>'):'<span class="mut">-</span>';
+  $("noGpu").hidden=!!S.webgpu;
+  if(!S.webgpu){$("goQuick").disabled=true;$("goNote").textContent="The speed test needs WebGPU. See below."}
+  detect();renderLadder();
+}
+
+/* ---------- die drawing (machine interior) ---------- */
+const CELLS=[];
+(function drawDie(){
+  const svg=$("die");let h="";
+  h+='<defs><linearGradient id="ctSub" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E2430"/><stop offset="1" stop-color="#08151C"/></linearGradient>'+
+     '<linearGradient id="ctScan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FE0FF" stop-opacity="0"/><stop offset=".8" stop-color="#3FE0FF" stop-opacity=".22"/><stop offset="1" stop-color="#3FE0FF" stop-opacity=".6"/></linearGradient>'+
+     '<clipPath id="ctDieClip"><rect x="72" y="72" width="176" height="176" rx="2"/></clipPath></defs>';
+  // substrate edge pins (all four sides)
+  h+='<g fill="#2C5A6A">';
+  for(let i=0;i<17;i++){const p=34+i*15.25;h+=`<rect x="${p}" y="4" width="6" height="10" rx="1"/><rect x="${p}" y="306" width="6" height="10" rx="1"/><rect x="4" y="${p}" width="10" height="6" rx="1"/><rect x="306" y="${p}" width="10" height="6" rx="1"/>`}
+  h+='</g>';
+  // substrate
+  h+='<rect x="14" y="14" width="292" height="292" rx="12" fill="url(#ctSub)" stroke="#1E4757"/>';
+  h+='<rect x="22" y="22" width="276" height="276" rx="8" fill="none" stroke="#123240" stroke-dasharray="2 4"/>';
+  // fan-out traces from die to pins
+  h+='<g stroke="#163A48" stroke-width="1" fill="none">';
+  for(let i=0;i<8;i++){const o=86+i*21;h+=`<path d="M${o} 66V40L${o-8} 30"/><path d="M${o} 254V270L${o+8} 280"/><path d="M66 ${o}H40L30 ${o+8}"/><path d="M254 ${o}H280L290 ${o-8}"/>`}
+  h+='</g><g stroke="#2FB8D6" stroke-width="1.4" fill="none" class="flow"><path d="M128 66V40L120 30"/><path d="M233 254V270L241 280"/><path d="M66 191H40L30 199"/><path d="M254 107H280L290 99"/></g>';
+  // decoupling capacitors
+  h+='<g>';
+  [[44,58],[44,250],[262,58],[262,250],[150,44],[150,268],[44,150],[262,150]].forEach(([x,y])=>{const v=y===44||y===268;
+    h+=v?`<rect x="${x}" y="${y}" width="16" height="7" rx="1" fill="#1A3A47"/><rect x="${x}" y="${y}" width="4" height="7" fill="#7E9EA9"/><rect x="${x+12}" y="${y}" width="4" height="7" fill="#7E9EA9"/>`
+        :`<rect x="${x}" y="${y}" width="7" height="16" rx="1" fill="#1A3A47"/><rect x="${x}" y="${y}" width="7" height="4" fill="#7E9EA9"/><rect x="${x}" y="${y+12}" width="7" height="4" fill="#7E9EA9"/>`});
+  h+='</g>';
+  // die: bevelled silicon
+  h+='<rect x="64" y="64" width="192" height="192" rx="4" fill="#040B10" stroke="#1B8FAE"/>';
+  h+='<rect x="68" y="68" width="184" height="184" rx="3" fill="#06121A" stroke="#11303C"/>';
+  h+='<g id="cells">';
+  for(let r=0;r<16;r++)for(let c=0;c<16;c++)h+=`<rect class="cell" x="${73+c*10.875}" y="${73+r*10.875}" width="8.6" height="8.6" rx="1"/>`;
+  h+='</g>';
+  h+='<g clip-path="url(#ctDieClip)"><rect class="scan" x="72" y="48" width="176" height="24" fill="url(#ctScan)"/></g>';
+  // pin-1 mark and labels
+  h+='<path d="M24 24h14L24 38z" fill="#3FE0FF"/>';
+  svg.innerHTML=h;
+  svg.querySelectorAll(".cell").forEach(c=>CELLS.push(c));
+})();
+/* ---------- speed scale (display only: mirrors the numbers already shown) ---------- */
+const GMAX=500,gp=v=>Math.log10(Math.max(1,Math.min(GMAX,v)))/Math.log10(GMAX)*100;
+function buildGauge(el){
+  const ticks=[1,2,5,10,20,50,100,200,500],minor=[3,4,6,7,8,9,30,40,60,70,80,90,300,400];
+  el.innerHTML=`<div class="gl"><span class="z1">Slower than reading</span><span class="z3" style="left:${gp(7.5)}%">Faster than you can read</span></div>`+
+    `<div class="gb"><i class="zs" style="width:${gp(READ_TPS)}%"></i><i class="zr" style="left:${gp(READ_TPS)}%;width:${gp(7.5)-gp(READ_TPS)}%"></i><i class="zf" style="left:${gp(7.5)}%;right:0"></i>`+
+    minor.map(v=>`<b class="mi" style="left:${gp(v)}%"></b>`).join("")+ticks.slice(1,-1).map(v=>`<b class="ma" style="left:${gp(v)}%"></b>`).join("")+
+    `<em class="rd" style="left:${gp(READ_TPS)}%"></em><span class="nd" style="left:0"></span></div>`+
+    `<div class="gt">${ticks.map((v,i)=>`<span style="left:${gp(v)}%"${i===0?' class="a0"':i===ticks.length-1?' class="a1"':""}>${v}</span>`).join("")}</div>`+
+    `<div class="gf"><span class="rl" style="left:${gp(READ_TPS)}%">Reading speed, about ${READ_TPS}</span><span class="ul">tok/s</span></div>`;
+}
+function setGauge(el,v){if(el.id==="gLive")$("sLive").classList.toggle("idle",!(v>0)&&!$("stage").classList.contains("run"));const n=el.querySelector(".nd");if(n)n.style.left=gp(v)+"%";el.classList.toggle("idle",!(v>0))}
+[["sLive","gLive"],["rTps","gRes"]].forEach(([src,g])=>{const G=$(g);buildGauge(G);setGauge(G,0);
+  new MutationObserver(()=>setGauge(G,parseFloat($(src).textContent)||0)).observe($(src),{childList:true,characterData:true,subtree:true})});
+let lastHot=-1;
+function lightCells(n){
+  for(let i=0;i<CELLS.length;i++){CELLS[i].classList.toggle("on",i<n);}
+  if(lastHot>=0&&CELLS[lastHot])CELLS[lastHot].classList.remove("hot");
+  lastHot=Math.min(n,CELLS.length)-1;if(lastHot>=0)CELLS[lastHot].classList.add("hot");
+}
+function setStatus(msg,p,step){
+  if(msg!=null)$("status").textContent=msg;
+  if(p!=null)$("bar").firstChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+"%";
+  if(step!=null)document.querySelectorAll("#steps span").forEach(s=>{const k=+s.dataset.s;s.className=k<step?"done":k===step?"on":""});
+}
+
+/* ---------- ladder ---------- */
+function renderLadder(){
+  const g=gpuBy($("gpuSel").value);
+  $("ladderCards").innerHTML=TEST_KEYS.map(k=>{
+    const t=TESTS[k];let warn="";
+    if(g){
+      if(g.k==="c"&&t.vram>=2)warn="Built-in graphics share your system memory. This test may fail or be very slow.";
+      else if(g.v>0&&g.v<t.vram)warn=`Your ${esc(g.n)} has ${g.v} GB of graphics memory. This test needs about ${t.vram} GB, so it will likely fail.`;
+      else if(g.v>0&&g.v<t.vram+1&&k!=="quick")warn=`Tight fit: your ${esc(g.n)} has ${g.v} GB and this test needs about ${t.vram} GB. Close games and other heavy tabs first.`;
+    }
+    const lbl=k==="quick"?"Run Quick test":`Run ${t.label} test (${t.dl.replace("~","")} download)`;
+    const dlm=t.dl.match(/([\d.]+)\s*(MB|GB)/),dlGB=dlm?(+dlm[1])/(dlm[2]==="MB"?1000:1):0,pc=gb=>Math.max(1.5,Math.min(100,gb/5*100));
+    return `<div class="rung"><div class="nm"><span class="ix">R${TEST_KEYS.indexOf(k)+1}</span><div><h3>${t.label} <span>${t.size}</span></h3><p class="mono md">${t.name}</p></div></div>
+      <div class="mt"><div class="meter"><span class="mono k">Download</span><span class="trk"><i style="width:${pc(dlGB)}%"></i></span><b>${t.dl.replace("~","")}</b></div>
+      <div class="meter vm"><span class="mono k">GPU memory</span><span class="trk"><i style="width:${pc(t.vram)}%"></i></span><b>${t.vram} GB</b></div>
+      <p class="bl">${t.blurb}</p>${warn?`<p class="warn">${warn}</p>`:""}</div>
+      <button type="button" class="${k==="quick"?"bp":"bg"}" data-run="${k}" ${S.webgpu===false||S.busy?"disabled":""}>${lbl}</button></div>`}).join("");
+}
+$("ladderCards").addEventListener("click",e=>{const b=e.target.closest("[data-run]");if(b)run(b.dataset.run)});
+$("goQuick").addEventListener("click",()=>run("quick"));
+
+/* ---------- run ---------- */
+function setBusy(b){S.busy=b;$("goQuick").disabled=b||S.webgpu===false;document.querySelectorAll("[data-run]").forEach(x=>x.disabled=b||S.webgpu===false);$("stage").classList.toggle("run",b)}
+async function fetchT(url,opt,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);try{return await fetch(url,Object.assign({},opt,{signal:c.signal}))}finally{clearTimeout(t)}}
+function friendlyProgress(r){
+  const p=r&&r.progress||0,txt=String(r&&r.text||"");
+  if(/cache|loading model from cache/i.test(txt)&&!/fetch/i.test(txt))return `Loading the model from your browser's storage... ${Math.round(p*100)}%`;
+  if(/shader|compil/i.test(txt))return "Preparing your graphics card...";
+  const m=txt.match(/(\d+)MB/);return `Downloading the model (first time only)... ${Math.round(p*100)}%${m?" ("+m[1]+" MB so far)":""}`;
+}
+function friendlyError(e,t){
+  const m=String(e&&e.message||e);
+  if(/memory|oom|allocat|device.*lost|lost/i.test(m))return `Your graphics card ran out of memory for the ${t.label} test. Try a smaller test, or close games and other heavy tabs and try again.`;
+  if(/network|fetch|failed to fetch|load/i.test(m))return "The model download was interrupted. Check your connection and press the button again. Parts already downloaded are kept.";
+  return "The test stopped early: "+m.slice(0,160);
+}
+async function run(test){
+  if(S.busy)return;const t=TESTS[test];if(!t)return;
+  setBusy(true);let engine=null;S.nonce=null;S.shared=false;
+  $("sTest").textContent=`${t.label}: ${t.name}`;$("sLive").textContent="0.0";$("sTok").textContent="0";lightCells(0);
+  $("stage").scrollIntoView&&window.innerWidth<880&&$("stage").scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    if(!S.adapter){if(navigator.gpu)S.adapter=await navigator.gpu.requestAdapter();if(!S.adapter)throw new Error("No usable graphics card found by the browser.")}
+    const f16=S.adapter.features&&S.adapter.features.has("shader-f16"),model=f16?t.f16:t.f32,info=S.adapter.info||{};
+    setStatus("Getting ready...",.01,0);
+    if(CT_API){try{const r=await fetchT(CT_API+"/v1/nonce?model="+encodeURIComponent(model),{},8000);if(r.ok){const j=await r.json();S.nonce=j&&j.nonce||null}}catch(e){S.nonce=null}}
+    setStatus("Loading the AI engine...",.02,1);
+    const wl=await import(WLLM);
+    engine=await wl.CreateMLCEngine(model,{initProgressCallback:r=>setStatus(friendlyProgress(r),.03+.77*(r&&r.progress||0),1)});
+    setStatus("Warming up your graphics card...",.82,2);
+    await engine.chat.completions.create({messages:[{role:"user",content:PROMPT}],max_tokens:8,temperature:0});
+    setStatus("Measuring. Keep this tab in front.",.85,3);
+    const st=await engine.chat.completions.create({messages:[{role:"user",content:PROMPT}],max_tokens:MAX_TOKENS,temperature:0,ignore_eos:true,stream:true,stream_options:{include_usage:true}});
+    let n=0,usage=null,t0=0,last=0;
+    for await(const ch of st){
+      if(ch&&ch.usage)usage=ch.usage;
+      const d=ch&&ch.choices&&ch.choices[0]&&ch.choices[0].delta;
+      if(d&&d.content){n++;const now=performance.now();if(!t0)t0=now;
+        if(now-last>50||n>=MAX_TOKENS){last=now;lightCells(n);$("sTok").textContent=n;if(n>1)$("sLive").textContent=fmt((n-1)/((now-t0)/1000));setStatus(null,.85+.15*n/MAX_TOKENS)}}
+    }
+    const x=usage&&usage.extra||{};const tps=x.decode_tokens_per_s;
+    if(!tps)throw new Error("The engine did not report a speed.");
+    lightCells(Math.min(MAX_TOKENS,usage.completion_tokens||n));$("sTok").textContent=usage.completion_tokens||n;$("sLive").textContent=fmt(tps);
+    S.result={test,model,tps:r1(tps),prefill:x.prefill_tokens_per_s?Math.round(x.prefill_tokens_per_s):null,
+      tokens:usage.completion_tokens!=null?usage.completion_tokens:n,e2e:x.e2e_latency_s!=null?Math.round(x.e2e_latency_s*1000)/1000:null,
+      ttft:x.time_to_first_token_s!=null?Math.round(x.time_to_first_token_s*1000)/1000:null,vendor:info.vendor||null,arch:info.architecture||null,nonce:S.nonce};
+    setStatus("Done. Your result is below.",1,4);
+    renderResult();$("res").hidden=false;
+    $("sMsg").className="smsg";$("sMsg").textContent=S.nonce?"":"Adding to the public database is not available right now. You can still share on X or download your card.";
+    $("res").scrollIntoView&&$("res").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(e){setStatus(friendlyError(e,t),0,-1)}
+  finally{try{if(engine)await engine.unload()}catch(_){}setBusy(false)}
+}
+
+/* ---------- result ---------- */
+function rowsForTest(test){ // merge f16/f32 per gpu: keep larger-sample row
+  const t=TESTS[test],m={};
+  ((S.exp&&S.exp.benchmarks)||[]).forEach(b=>{if(b.model!==t.f16&&b.model!==t.f32)return;if(!b.tokensPerSec)return;const o=m[b.gpu];if(!o||b.samples>o.samples)m[b.gpu]=b});
+  return Object.values(m).sort((a,b)=>b.tokensPerSec.median-a.tokensPerSec.median);
+}
+function gpuTotal(g){return ((S.exp&&S.exp.benchmarks)||[]).filter(b=>b.gpu===g).reduce((s,b)=>s+(b.samples||0),0)}
+function shareUrl(g){return g&&gpuTotal(g)>=PAGE_MIN?`https://computertech.co/local-ai-lab/gpu/${slug(g)}/`:HUB}
+function readMeaning(tps){
+  const k=tps/READ_TPS,secs=Math.max(1,Math.round(400/tps));
+  if(k>=1.5)return `About ${k>=3?Math.round(k):r1(k)}x faster than you can read. A 300-word answer appears in about ${secs} seconds.`;
+  if(k>=0.8)return `About as fast as you can read. A 300-word answer takes about ${secs} seconds.`;
+  return `Slower than you can read, so you will wait for answers. A 300-word answer takes about ${secs} seconds. Try a smaller test or a stronger card.`;
+}
+function renderResult(){
+  const R=S.result;if(!R)return;const t=TESTS[R.test],g=$("gpuSel").value;
+  $("rHead").textContent=`Your result · ${t.label} test · ${t.name}`;
+  $("rTps").textContent=fmt(R.tps);
+  $("rVerdict").textContent=readMeaning(R.tps);
+  $("rDetail").textContent=`${g||"Your graphics card"} on ${ENV.os}, ${ENV.browser}. 4-bit model (${/q4f16/.test(R.model)?"f16":"f32"} mode), ${R.tokens} tokens written${R.prefill?`, reads your question at ${R.prefill} tokens/sec`:""}.`;
+  const rows=rowsForTest(R.test),same=(S.exp&&S.exp.benchmarks||[]).filter(b=>b.gpu===g&&b.model===R.model)[0]||rows.find(b=>b.gpu===g);
+  if(same){const md=same.tokensPerSec.median,d=Math.round((R.tps/md-1)*100);
+    $("rCrowd").textContent=`Other visitors with the ${g} got a middle result of ${fmt(md)} tokens/sec on this test (${same.samples} run${same.samples>1?"s":""}). You are ${Math.abs(d)<5?"right in line with them":d>0?d+"% faster":-d+"% slower"}.`}
+  else $("rCrowd").textContent=g?`No one has shared a result for the ${g} on this test yet. Add yours and be the first.`:"Pick your graphics card above so your result is labelled right.";
+  // comparison bars
+  let others=rows.filter(b=>b.gpu!==g);let pickd=FAMOUS.map(n=>others.find(b=>b.gpu===n)).filter(Boolean).slice(0,2);
+  if(pickd.length<2)others.sort((a,b)=>b.samples-a.samples).forEach(b=>{if(pickd.length<2&&!pickd.includes(b))pickd.push(b)});
+  const items=[{n:g?`You (${g})`:"You",v:R.tps,me:1},...(same?[{n:`${g} average`,v:same.tokensPerSec.median}]:[]),...pickd.map(b=>({n:b.gpu,v:b.tokensPerSec.median})),{n:"Reading speed",v:READ_TPS}];
+  const mx=Math.max(...items.map(i=>i.v))||1;
+  $("rCmp").innerHTML=items.map(i=>`<div class="r${i.me?" me":""}"><span>${esc(i.n)}</span><span class="t"><i style="width:${Math.max(2,i.v/mx*100)}%"></i></span><span class="n">${fmt(i.v)}</span></div>`).join("");
+  $("bShare").disabled=!R.nonce||S.shared;
+}
+function xText(){const R=S.result,g=$("gpuSel").value||"PC";return `My ${g} runs ${TESTS[R.test].name} at ${fmt(R.tps)} tokens/sec in the browser. Test yours:`}
+function xUrl(){const g=$("gpuSel").value;return "https://x.com/intent/post?text="+encodeURIComponent(xText())+"&url="+encodeURIComponent(shareUrl(g))}
+$("bX").addEventListener("click",()=>{if(S.result)window.open(xUrl(),"_blank","noopener,width=600,height=500")});
+$("bCopy").addEventListener("click",async()=>{const u=shareUrl($("gpuSel").value);try{await navigator.clipboard.writeText(u);$("bCopy").textContent="Link copied"}catch(e){$("sMsg").className="smsg";$("sMsg").textContent="Copy this link: "+u}setTimeout(()=>$("bCopy").textContent="Copy link",2500)});
+$("bCard").addEventListener("click",async()=>{const R=S.result;if(!R)return;
+  const c=await drawCard({gpu:$("gpuSel").value||"My PC",model:TESTS[R.test].name+" ("+TESTS[R.test].label+" test)",tps:R.tps,verdict:readMeaning(R.tps).split(".")[0]+"."});
+  c.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="local-ai-lab-"+slug($("gpuSel").value||"pc")+"-"+R.test+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)},"image/png")});
+
+$("bShare").addEventListener("click",async()=>{
+  const R=S.result,m=$("sMsg");if(!R||!R.nonce||S.shared)return;
+  const g=$("gpuSel").value;if(!g){m.className="smsg err";m.textContent="Pick your graphics card in the list at the top first, so your result is filed under the right card.";return}
+  const body={gpu:g,model:R.model,tps:R.tps,prefill:R.prefill,os:ENV.os,browser:ENV.browser,vendor:R.vendor,arch:R.arch,nonce:R.nonce,tokens:R.tokens,e2e:R.e2e,ttft:R.ttft,gpuSource:S.gpuSource};
+  $("bShare").disabled=true;m.className="smsg";m.textContent="Sending...";
+  try{const r=await fetchT(CT_API+"/v1/bench",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)},10000);const j=await r.json().catch(()=>({}));
+    if(r.status===200){S.shared=true;m.className="smsg ok";m.textContent="Added, thank you. It shows up in the table within about an hour.";$("bShare").textContent="Added to the database";return}
+    if(r.status===409){S.shared=true;m.className="smsg ok";m.textContent="You already shared a result for this card and test today. Thanks!";return}
+    m.className="smsg err";
+    if(r.status===422)m.textContent=j.error==="outlier"?"This result looked very different from others on this card, so it was not saved. Check that the right card is picked above.":j.error==="unknown_gpu"?"We could not match that card name. Pick your card from the list and try again.":"This result could not be saved ("+esc(j.error||"invalid")+").";
+    else if(r.status===429)m.textContent="Too many results from your network right now. Please try again later.";
+    else if(r.status===403)m.textContent="Sharing only works on computertech.co.";
+    else m.textContent="Could not share right now. Please try again later.";
+    $("bShare").disabled=r.status===422&&j.error!=="unknown_gpu";if(r.status===429||r.status>=500)$("bShare").disabled=false;
+  }catch(e){m.className="smsg err";m.textContent="Could not reach the database. Please try again later.";$("bShare").disabled=false}
+});
+
+/* ---------- result card (1200x630 PNG) ---------- */
+async function drawCard(o){
+  try{await Promise.all(["400 200px Anton","800 64px 'Schibsted Grotesk'","500 24px 'IBM Plex Mono'","italic 500 34px 'EB Garamond'"].map(f=>document.fonts.load(f)))}catch(e){}
+  const W=1200,H=630,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createRadialGradient(860,280,20,860,280,760);g.addColorStop(0,"#0B2A38");g.addColorStop(1,"#04070B");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.strokeStyle="rgba(22,50,63,.55)";x.lineWidth=1;for(let i=0;i<=W;i+=40){x.beginPath();x.moveTo(i+.5,0);x.lineTo(i+.5,H);x.stroke()}for(let j=0;j<=H;j+=40){x.beginPath();x.moveTo(0,j+.5);x.lineTo(W,j+.5);x.stroke()}
+  // die on the right
+  const dx=830,dy=150,cs=17;x.fillStyle="#0A131B";x.strokeStyle="#16323F";x.lineWidth=2;x.fillRect(dx-30,dy-30,16*cs+56,16*cs+56);x.strokeRect(dx-30,dy-30,16*cs+56,16*cs+56);
+  x.strokeStyle="#1B8FAE";x.strokeRect(dx-6,dy-6,16*cs+8,16*cs+8);
+  const lit=Math.max(8,Math.min(256,Math.round(o.tps/150*256)));
+  for(let r=0;r<16;r++)for(let k=0;k<16;k++){const i=r*16+k;x.fillStyle=i<lit?(i===lit-1?"#E8F7FC":"#3FE0FF"):"#0E2230";x.fillRect(dx+k*cs,dy+r*cs,cs-4,cs-4)}
+  // corner brackets
+  x.strokeStyle="#3FE0FF";x.lineWidth=3;x.beginPath();x.moveTo(40,90);x.lineTo(40,40);x.lineTo(90,40);x.moveTo(W-40,H-90);x.lineTo(W-40,H-40);x.lineTo(W-90,H-40);x.stroke();
+  x.fillStyle="#3FE0FF";x.font="500 24px 'IBM Plex Mono',monospace";x.textBaseline="alphabetic";x.fillText("LOCAL AI LAB  ·  MEASURED IN THE BROWSER",72,96);
+  let fs=64;x.font=`800 ${fs}px 'Schibsted Grotesk',system-ui,sans-serif`;while(x.measureText(o.gpu).width>700&&fs>34){fs-=2;x.font=`800 ${fs}px 'Schibsted Grotesk',system-ui,sans-serif`}
+  x.fillStyle="#E8F7FC";x.fillText(o.gpu,72,172);
+  x.fillStyle="#93AEB9";x.font="500 26px 'IBM Plex Mono',monospace";x.fillText(String(o.model).toUpperCase(),72,218);
+  const num=fmt(o.tps);x.fillStyle="#FFB547";let nf=210;x.font=`400 ${nf}px Anton,Impact,sans-serif`;while(x.measureText(num).width>520&&nf>120){nf-=10;x.font=`400 ${nf}px Anton,Impact,sans-serif`}
+  x.fillText(num,66,450);const nw=x.measureText(num).width;
+  x.fillStyle="#93AEB9";x.font="500 28px 'IBM Plex Mono',monospace";x.fillText("TOKENS",66+nw+24,400);x.fillText("/ SEC",66+nw+24,440);
+  if(o.verdict){x.fillStyle="#E8F7FC";x.font="italic 500 34px 'EB Garamond',Georgia,serif";x.fillRect(72,492,3,44);x.fillText(o.verdict,92,526)}
+  x.fillStyle="#3FE0FF";x.font="500 26px 'IBM Plex Mono',monospace";x.fillText("computertech.co/local-ai-lab",72,590);
+  x.fillStyle="#93AEB9";x.font="500 20px 'IBM Plex Mono',monospace";x.textAlign="right";x.fillText("TEST YOURS, FREE, NO INSTALL",W-110,590);x.textAlign="left";
+  return c;
+}
+
+/* ---------- leaderboard ---------- */
+function renderTabs(){
+  $("tabs").innerHTML=TEST_KEYS.map(k=>`<button type="button" role="tab" aria-selected="${k===S.tab}" data-tab="${k}">${TESTS[k].label} &middot; ${TESTS[k].size}</button>`).join("");
+}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;S.tab=b.dataset.tab;renderTabs();renderBoard()});
+function renderBoard(){
+  const rows=rowsForTest(S.tab),me=$("gpuSel").value,t=TESTS[S.tab];
+  if(!rows.length){$("lbWrap").innerHTML=`<div class="empty"><p style="color:var(--ink);font-weight:600">No one has shared a ${t.label} test result yet.</p><p>Run the ${t.label} test above and add your result to be the first on the board.</p></div>`;return}
+  const mx=Math.max(...rows.map(b=>b.tokensPerSec.p75||b.tokensPerSec.median))*1.05||1;
+  $("lbWrap").innerHTML=`<table class="lb"><thead><tr><th>Graphics card</th><th class="spd">Middle speed (tok/s)</th><th>Runs</th><th class="cfc">Confidence</th></tr></thead><tbody>`+rows.map(b=>{
+    const s=b.tokensPerSec,p25=s.p25!=null?s.p25:s.median,p75=s.p75!=null?s.p75:s.median,tot=gpuTotal(b.gpu);
+    const name=tot>=PAGE_MIN?`<a href="/local-ai-lab/gpu/${slug(b.gpu)}/">${esc(b.gpu)}</a>`:esc(b.gpu);
+    const q=/q4f16/.test(b.model)?"4-bit, f16":"4-bit, f32";
+    const cn=b.confidence==="high"?3:b.confidence==="medium"?2:1,dots=`<span class="dots" aria-hidden="true">${[0,1,2].map(i=>`<i${i<cn?' class="f"':""}></i>`).join("")}</span>`;
+    return `<tr${b.gpu===me?' class="me"':""}><td class="g">${name}<span class="q">${q}<span class="cm conf ${esc(b.confidence)}">${dots}${esc(b.confidence)}</span></span></td>
+      <td class="spd"><div class="rng"><b>${fmt(s.median)}</b><span class="t" title="${b.samples<3?"Too few runs for a range":`Middle half: ${fmt(p25)} to ${fmt(p75)}`}">${b.samples<3?"":`<i style="left:${p25/mx*100}%;width:${Math.max(1,(p75-p25)/mx*100)}%"></i>`}<em style="left:${s.median/mx*100}%"></em></span><small><span>0</span><span class="m">${b.samples<3?(b.samples===1?"One run so far":b.samples+" runs so far"):`Middle half ${fmt(p25)} to ${fmt(p75)}`}</span><span>${fmt(mx)}</span></small></div></td>
+      <td class="rn">${b.samples}</td><td class="cfc"><span class="conf ${esc(b.confidence)}">${dots}${esc(b.confidence)}</span></td></tr>`}).join("")+"</tbody></table>"+
+    `<p class="fine">Model page: <a href="/local-ai-lab/model/${t.mslug}/">${t.name} speeds</a> (appears once 5 runs are shared).</p>`;
+}
+async function loadExport(){
+  let d=null,src="";
+  if(CT_API){try{const r=await fetchT(CT_API+"/v1/export",{},8000);if(r.ok){d=await r.json();src="live"}}catch(e){}}
+  if(!d||!Array.isArray(d.benchmarks)){try{const r=await fetchT(DATA_URL,{},10000);if(r.ok){d=await r.json();src="daily copy"}}catch(e){}}
+  S.exp=d&&Array.isArray(d.benchmarks)?d:{benchmarks:[]};
+  const total=S.exp.benchmarks.filter(b=>MODEL2TEST[b.model]).reduce((s,b)=>s+(b.samples||0),0);
+  $("lbSrc").textContent=d?`${total} shared run${total===1?"":"s"}${d.updated?" · updated "+String(d.updated).slice(0,10):""}`:"Could not load shared results right now";
+  // default to the tab with most data if quick is empty
+  if(!rowsForTest(S.tab).length){const best=TEST_KEYS.map(k=>[k,rowsForTest(k).length]).sort((a,b)=>b[1]-a[1])[0];if(best[1])S.tab=best[0]}
+  renderTabs();renderBoard();if(S.result)renderResult();
+}
+async function loadGpus(){
+  try{const r=await fetchT(GPUS_URL,{},8000);if(!r.ok)return;const d=await r.json();
+    if(d&&Array.isArray(d.gpus)&&d.gpus.length>20){GPUS=d.gpus.map(g=>({n:g.name,g:g.group,v:+g.vramGB||0,k:g.kind==="unified-memory"?"u":g.kind==="cpu-only"?"c":(/laptop/.test(g.kind)||/Laptop/.test(g.name))?"l":"d"}));fillSelect();if(S.gpuSource==="auto"&&S.webgpu!==null)detect()}}catch(e){}
+}
+
+/* ---------- FAQ ---------- */
+$("faqList").innerHTML=FAQ.map((q,i)=>`<div class="qa"><p class="mono qn">Q${String(i+1).padStart(2,"0")}</p><h3>${esc(q[0])}</h3><p class="an">${esc(q[1])}</p></div>`).join("");
+
+/* ---------- boot ---------- */
+fillSelect();renderTabs();renderLadder();
+$("lbWrap").innerHTML='<div class="empty">Loading results...</div>';
+probe();loadExport();loadGpus();
+window.CTLAB={drawCard,slug,shareUrl,xUrl,xText,state:S,run};
+})();
+</script>
+</div>
+</body>
+</html>

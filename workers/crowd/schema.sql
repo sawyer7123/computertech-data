@@ -9,7 +9,8 @@ CREATE TABLE IF NOT EXISTS bench (
   os TEXT NOT NULL,         -- coarse: Windows, macOS, Linux, ChromeOS, Android, iOS, Other
   browser TEXT NOT NULL,    -- coarse: Chrome, Edge, Firefox, Safari, Other
   vendor TEXT,              -- WebGPU adapter vendor (nvidia, amd, intel, apple...)
-  arch TEXT                 -- WebGPU adapter architecture (ampere, rdna-3...)
+  arch TEXT,                -- WebGPU adapter architecture (ampere, rdna-3...)
+  src TEXT                  -- auto (detected card) or manual (picked by the visitor)
 );
 CREATE INDEX IF NOT EXISTS bench_gpu ON bench (gpu, model);
 CREATE TABLE IF NOT EXISTS fixfb (

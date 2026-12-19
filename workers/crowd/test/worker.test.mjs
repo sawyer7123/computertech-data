@@ -76,3 +76,19 @@ test("stats: trim and wilson", () => {
   assert.ok(f[0].rateLowerBound < 0.5 && f[0].rate === 1);
   assert.equal(summarizeBench([]).length, 0);
 });
+
+test("Local AI Lab models need a valid, fresh, single-use run nonce", async () => {
+  const env = { DB: d1(), SALT: "s" }, model = "Llama-3.2-3B-Instruct-q4f16_1-MLC", T = 1_800_000_000;
+  const n = await (await call(env, "/v1/nonce?model=" + model, null, { method: "GET", now: T })).json();
+  assert.match(n.nonce, /^\d+\.[0-9a-f]{18}\.[0-9a-f]{32}$/);
+  const run = { ...good, model, tps: 50, nonce: n.nonce, tokens: 256, e2e: 6.12, ttft: 1, gpuSource: "auto" };
+  assert.equal((await call(env, "/v1/bench", { ...run, nonce: undefined }, { ip: "7.0.0.1", now: T + 60 })).status, 422);
+  assert.equal((await call(env, "/v1/bench", { ...run, nonce: n.nonce.slice(0, -1) + "0" }, { ip: "7.0.0.2", now: T + 60 })).status, 422);
+  assert.equal((await call(env, "/v1/bench", run, { ip: "7.0.0.3", now: T + 3 })).status, 422, "faster than the run itself");
+  assert.equal((await call(env, "/v1/bench", { ...run, tps: 200 }, { ip: "7.0.0.4", now: T + 60 })).status, 422, "tps inconsistent with tokens/time");
+  assert.equal((await call(env, "/v1/bench", run, { ip: "7.0.0.5", now: T + 4 * 3600 })).status, 422, "expired");
+  assert.equal((await call(env, "/v1/bench", { ...run, model: "Llama-3.1-8B-Instruct-q4f16_1-MLC" }, { ip: "7.0.0.6", now: T + 60 })).status, 422, "nonce bound to model");
+  assert.equal((await call(env, "/v1/bench", run, { ip: "7.0.0.7", now: T + 60 })).status, 200);
+  assert.equal((await call(env, "/v1/bench", run, { ip: "7.0.0.8", now: T + 61 })).status, 409, "nonce reused");
+  assert.equal((await call(env, "/v1/nonce?model=Nope", null, { method: "GET", now: T })).status, 422);
+});
