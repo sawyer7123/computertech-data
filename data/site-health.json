@@ -1,0 +1,53 @@
+{
+ "updated": "2026-12-19T23:17:29Z",
+ "status": "alert",
+ "problems": [
+  "/anthropic-claude-enterprise-agents-review-cowork-plugins-for-business-2026/ returns HTTP 503",
+  "/apple-siri-open-to-third-party-ai-2026/ returns HTTP 503",
+  "/best-ai-chatbots/ returns HTTP 503",
+  "/best-ai-productivity-tools/ returns HTTP 503",
+  "/best-ai-tools-for-youtubers/ returns HTTP 503",
+  "/best-ai-video-generators/ returns HTTP 503",
+  "/best-ai-writing-tools/ returns HTTP 503",
+  "/byword-review/ returns HTTP 503",
+  "/category/ai-agents/ returns HTTP 503",
+  "/category/ai-coding-tools/ returns HTTP 503",
+  "/category/ai-productivity-tools/ returns HTTP 503",
+  "/category/ai-seo-tools/ returns HTTP 503",
+  "/category/ai-video-tools/ returns HTTP 503",
+  "robots.txt blocks the whole site (Disallow: /)"
+ ],
+ "warnings": [],
+ "home": {
+  "code": 200,
+  "ms": 328
+ },
+ "certDaysLeft": 87,
+ "pagesChecked": 64,
+ "sitemapUrls": 122,
+ "goLinks": {
+  "/go/byword/": {
+   "state": "ok",
+   "dest": "https://byword.ai/?via=computertech"
+  },
+  "/go/pictory/": {
+   "state": "ok",
+   "dest": "https://pictory.ai/?ref=skynet81"
+  },
+  "/go/synthesia/": {
+   "state": "ok",
+   "dest": "https://www.synthesia.io/?via=sawyer"
+  }
+ },
+ "history": [
+  {
+   "t": "2026-12-19T23:17:29Z",
+   "ok": false,
+   "homeCode": 200,
+   "homeMs": 328,
+   "problems": 14,
+   "pagesChecked": 64,
+   "goChecked": 3
+  }
+ ]
+}
