@@ -44,7 +44,7 @@ function fakeFetch(url) {
   const ok = (o) => Promise.resolve(new Response(JSON.stringify(o)));
   if (u.includes("/.well-known/lnurlp/")) return ok({ tag: "payRequest", callback: "https://wallet.test/cb", minSendable: 1000, maxSendable: 1e9, commentAllowed: 100 });
   if (u.startsWith("https://wallet.test/cb")) return ok({ pr: fakeInvoice(current.hash) });
-  const m = u.match(/data\/([a-z-]+)\.json$/);
+  const m = u.match(/\/main\/data\/([a-z0-9/-]+)\.json$/);
   if (m) return ok(data(m[1]));
   return Promise.resolve(new Response("nope", { status: 404 }));
 }
@@ -184,6 +184,9 @@ test("answers: ledger, compare, pick, fit, discovery files", async () => {
   assert.ok(pick.best.length > 0 && pick.best.every((m) => m.priceOutPerM == null || m.priceOutPerM <= 20));
   const fit = await (await getE(env, "/v1/fit?vram=8")).json();
   assert.ok(fit.runs.every((m) => m.q4SizeGB * 1.2 <= 8));
+  const hist = await (await getE(env, "/v1/history?model=deepseek-v4-1-flash")).json();
+  assert.equal(hist.model, "deepseek-v4-1-flash");
+  assert.ok(hist.changes.length >= 1 && hist.trackedSince);
   const st = await (await getE(env, "/v1/status?id=anthropic")).json();
   assert.equal(st.services[0].id, "anthropic");
   const oa = await (await getE(env, "/openapi.json")).json();

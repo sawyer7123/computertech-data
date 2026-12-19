@@ -150,3 +150,15 @@ export function trustAnswer(params, trust) {
   const hits = Object.entries(trust.entries).filter(([id, e]) => norm(id).includes(q) || norm(e.repo).includes(q) || norm(e.npmPackage).includes(q));
   return { updated: trust.updated, query: q, servers: hits.map(([id, e]) => ({ id, ...e })), method: "Signals: publisher, GitHub activity, licence, archive state, npm data. Grade A-F." };
 }
+
+export function historyAnswer(params, hist) {
+  const q = norm(params.model);
+  if (!q) return { error: "model_required", hint: "Pass ?model=<id> (see /v1/models)", firstDate: hist.firstDate, models: Object.keys(hist.models) };
+  const id = Object.keys(hist.models).find((k) => norm(k) === q) || Object.keys(hist.models).find((k) => norm(k).includes(q));
+  if (!id) return { error: "unknown_model", query: params.model };
+  const pts = hist.models[id];
+  const first = pts[0], last = pts[pts.length - 1];
+  const pct = (a, b) => (a && b != null ? Math.round(((b - a) / a) * 1000) / 10 : null);
+  return { model: id, trackedSince: first.date, changes: pts, priceInChangePct: pct(first.priceIn, last.priceIn), priceOutChangePct: pct(first.priceOut, last.priceOut), updated: hist.updated,
+    note: "A point is recorded on each day something changed. Daily snapshots: https://github.com/sawyer7123/computertech-data/tree/main/data/history/models" };
+}

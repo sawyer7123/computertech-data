@@ -5,7 +5,7 @@ import { decodeBolt11 } from "./bolt11.js";
 import { mintMacaroon, verifyAuthorization } from "./l402.js";
 import { mppChallenge, mppVerify, mppReceipt, x402Offer, x402Header, x402Settle, x402Response } from "./rails.js";
 import { useFree, newKey, createKey, spendKey, recordPayment, paymentKey } from "./ledger.js";
-import { load, fixAnswer, fitAnswer, pickAnswer, modelsAnswer, compareAnswer, lifecycleAnswer, statusAnswer, trustAnswer } from "./data.js";
+import { load, fixAnswer, fitAnswer, pickAnswer, modelsAnswer, compareAnswer, lifecycleAnswer, statusAnswer, trustAnswer, historyAnswer } from "./data.js";
 
 const SERVICE = "ctapi";
 const REALM = "computertech.co";
@@ -23,6 +23,7 @@ const json = (o, status = 200, h = {}) => {
 export const ENDPOINTS = {
   "/v1/models": { about: "AI model price and capability ledger: price per 1M tokens, context, quality, release date. Filter by lab, open, reasoning, max price, min context.", example: "/v1/models?max_price_out=10&min_context=200000&sort=quality" },
   "/v1/compare": { about: "Token cost calculator: what a call (or N calls) costs on every model, cheapest first.", example: "/v1/compare?in=12000&out=800&calls=1000" },
+  "/v1/history": { about: "Price and capability history of an AI model: every dated change since we started tracking.", example: "/v1/history?model=deepseek-v4-1-flash" },
   "/v1/pick": { about: "Best and best-value hosted AI model for a task and budget.", example: "/v1/pick?task=coding&max_price_out=15" },
   "/v1/lifecycle": { about: "AI model deprecations and shutdown dates with the suggested replacement.", example: "/v1/lifecycle?model=gpt-4" },
   "/v1/status": { about: "Is an AI or developer API reachable right now: status, latency, uptime from our probes.", example: "/v1/status?id=anthropic" },
@@ -134,6 +135,7 @@ async function answer(path, url, fetchImpl) {
     case "/v1/lifecycle": return lifecycleAnswer(p, await load("model-lifecycle", fetchImpl));
     case "/v1/status": return statusAnswer(p, await load("directory", fetchImpl), await load("directory-health", fetchImpl));
     case "/v1/trust": return trustAnswer(p, await load("trust", fetchImpl));
+    case "/v1/history": return historyAnswer(p, await load("history/models-changes", fetchImpl));
   }
 }
 
