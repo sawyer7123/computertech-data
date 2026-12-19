@@ -146,7 +146,8 @@ async function serve(path, url, fetchImpl, headers = {}) {
   try {
     return json(await answer(path, url, fetchImpl), 200, headers);
   } catch (e) {
-    return json({ error: "upstream_data_unavailable", detail: String(e.message || e) }, 502);
+    // Keep the payment headers (a new X-CT-Key) even when the data fetch fails, so a buyer never loses a key.
+    return json({ error: "upstream_data_unavailable", detail: String(e.message || e), ...(headers["x-ct-key"] ? { key: headers["x-ct-key"] } : {}) }, 502, headers);
   }
 }
 
@@ -203,9 +204,9 @@ export async function meter(req, env, path, now, fetchImpl) {
   if (/^\s*(L402|LSAT)\s/i.test(auth)) {
     const v = await verifyAuthorization(auth, c.secret, SERVICE, Math.floor(now / 1000));
     if (!v.ok) return stop(v.reason === "malformed" ? challenge(env, path, now, fetchImpl, "malformed_token") : json({ error: "invalid_token", reason: v.reason }, 401));
-    const owner = await paymentKey(env, v.paymentHash);
-    if (owner && owner !== "l402:" + v.tokenId) return stop(json({ error: "payment_already_redeemed" }, 401));
-    if (!owner) await recordPayment(env, { id: v.paymentHash, rail: "l402", amount: c.sats, unit: "sat", keyId: "l402:" + v.tokenId, country }, fetchImpl, now);
+    // Claim the payment atomically (primary key on the payment hash), then check who owns it.
+    await recordPayment(env, { id: v.paymentHash, rail: "l402", amount: c.sats, unit: "sat", keyId: "l402:" + v.tokenId, country }, fetchImpl, now);
+    if ((await paymentKey(env, v.paymentHash)) !== "l402:" + v.tokenId) return stop(json({ error: "payment_already_redeemed" }, 401));
     const left = c.calls - (await useL402Token(env, v.tokenId, now));
     if (left < 0) return stop(challenge(env, path, now, fetchImpl, "token_used_up"));
     return ok({ "x-calls-left": String(left) });

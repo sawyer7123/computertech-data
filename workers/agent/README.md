@@ -47,9 +47,9 @@ Tests: `npm test` (BOLT11 spec vector, macaroons, free tier, L402, MPP, x402 wit
 
 ## Remote MCP server
 
-`POST /mcp` speaks MCP over streamable HTTP (stateless, JSON responses; protocol 2025-03-26 to 2025-11-25).
-Nine read-only tools: `compare_token_costs`, `pick_model`, `list_models`, `model_price_history`,
-`model_retirement`, `api_status`, `mcp_trust_check`, `local_gpu_fit`, `fix_error`.
+`POST /mcp` speaks MCP over streamable HTTP (stateless, JSON responses; protocol 2025-06-18 and 2025-11-25; browser Origins limited to computertech.co).
+Nine read-only tools: `compare_token_costs`, `recommend_ai_model`, `list_models`, `model_price_history`,
+`check_model_deprecation`, `check_api_status`, `mcp_trust_check`, `local_gpu_fit`, `find_error_fix`.
 `initialize` and `tools/list` are free. Each `tools/call` uses the same allowance as a REST call:
 free calls first, then a prepaid key sent as `Authorization: Bearer ctk_...` on the MCP connection.
 When the allowance runs out the tool returns `isError` with buy instructions and the full payment offer
