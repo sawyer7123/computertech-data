@@ -91,3 +91,62 @@ export function pickAnswer(params, data) {
   const value = pool.filter((m) => blended(m) > 0 && q(m) > 0).sort((a, b) => q(b) / blended(b) - q(a) / blended(a)).slice(0, 3).map(view);
   return { task, maxPriceOutPerM: Number.isFinite(maxOut) ? maxOut : null, best, bestValue: value, updated: data.updated, leaderboard: "https://computertech.co/tools/ai-model-leaderboard/" };
 }
+
+// ---- Price & capability ledger, token cost compare, lifecycle, status, trust ----
+const num = (v) => (v == null || v === "" ? null : Number(v));
+const quality = (m) => (m.bench && (m.bench.aaIndex || (m.bench.arena ? Math.round((m.bench.arena - 1000) / 8) : 0))) || null;
+
+export function modelsAnswer(params, data) {
+  const lab = norm(params.lab), maxIn = num(params.max_price_in), maxOut = num(params.max_price_out), minCtx = num(params.min_context);
+  let rows = data.models.filter((m) =>
+    (!lab || norm(m.lab) === lab) &&
+    (params.open == null || String(m.open) === String(params.open === "1" || params.open === "true")) &&
+    (params.reasoning == null || String(!!m.reasoning) === String(params.reasoning === "1" || params.reasoning === "true")) &&
+    (maxIn == null || (m.priceIn != null && m.priceIn <= maxIn)) &&
+    (maxOut == null || (m.priceOut != null && m.priceOut <= maxOut)) &&
+    (minCtx == null || (m.context || 0) >= minCtx));
+  const sort = params.sort || "quality";
+  const key = { quality: (m) => -(quality(m) || 0), price: (m) => (m.priceIn || 0) * 0.75 + (m.priceOut || 0) * 0.25, context: (m) => -(m.context || 0), newest: (m) => -Date.parse(m.released || 0) }[sort] || ((m) => -(quality(m) || 0));
+  rows = [...rows].sort((a, b) => key(a) - key(b));
+  return {
+    updated: data.updated, count: rows.length, sort,
+    models: rows.map((m) => ({ id: m.id, name: m.name, lab: m.lab, open: m.open, released: m.released, context: m.context, maxOutput: m.maxOutput,
+      priceInPerM: m.priceIn, priceOutPerM: m.priceOut, reasoning: !!m.reasoning, modalities: m.modalities, quality: quality(m), openrouter: m.openrouter || null, sources: m.sources })),
+    licence: "Free to reuse with credit to computertech.co, including commercial use.",
+  };
+}
+
+export function compareAnswer(params, data) {
+  const tin = num(params.in ?? params.input_tokens), tout = num(params.out ?? params.output_tokens) || 0, calls = num(params.calls) || 1;
+  if (!tin && !tout) return { error: "tokens_required", hint: "Pass ?in=12000&out=800 (tokens per call), optionally &calls=1000 and &models=id1,id2" };
+  const want = params.models ? new Set(String(params.models).split(",").map(norm)) : null;
+  const rows = data.models.filter((m) => m.priceIn != null && m.priceOut != null && (!want || want.has(norm(m.id)) || want.has(norm(m.name))))
+    .map((m) => {
+      const per = ((tin || 0) * m.priceIn + tout * m.priceOut) / 1e6;
+      return { id: m.id, name: m.name, lab: m.lab, quality: quality(m), costPerCallUSD: Math.round(per * 1e6) / 1e6, totalUSD: Math.round(per * calls * 1e4) / 1e4, fitsContext: !m.context || (tin || 0) + tout <= m.context };
+    }).sort((a, b) => a.costPerCallUSD - b.costPerCallUSD);
+  return { inputTokens: tin || 0, outputTokens: tout, calls, cheapest: rows[0] || null, models: rows, updated: data.updated,
+    note: "List prices per 1M tokens, before caching or batch discounts. Count tokens free at https://computertech.co/tools/" };
+}
+
+export function lifecycleAnswer(params, data) {
+  const q = norm(params.model);
+  const rows = data.models.filter((m) => !q || norm(m.id).includes(q) || (m.aliases || []).some((a) => norm(a).includes(q)) || norm(m.openrouterId).includes(q));
+  return { updated: data.updated, query: params.model || null, models: rows, note: data.note };
+}
+
+export function statusAnswer(params, dir, health) {
+  const id = norm(params.id || params.q);
+  const rows = dir.entries.filter((e) => !id || norm(e.id) === id || norm(e.name).includes(id)).map((e) => {
+    const h = health.entries[e.id] || {};
+    return { id: e.id, name: e.name, kind: e.kind, status: h.status || "unknown", latencyMs: h.latencyMs ?? null, uptimePct: h.uptimePct ?? null, lastChecked: h.lastChecked || null, docs: e.docs, auth: e.auth };
+  });
+  return { updated: health.updated, services: rows, method: "Reachability probe of each API; a 401/403 counts as up (reachable, needs auth)." };
+}
+
+export function trustAnswer(params, trust) {
+  const q = norm(params.q || params.server);
+  if (!q) return { error: "q_required", hint: "Pass ?q=github-mcp (server id, repo or npm package)", known: Object.keys(trust.entries) };
+  const hits = Object.entries(trust.entries).filter(([id, e]) => norm(id).includes(q) || norm(e.repo).includes(q) || norm(e.npmPackage).includes(q));
+  return { updated: trust.updated, query: q, servers: hits.map(([id, e]) => ({ id, ...e })), method: "Signals: publisher, GitHub activity, licence, archive state, npm data. Grade A-F." };
+}

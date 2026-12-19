@@ -104,5 +104,5 @@ export async function verifyAuthorization(header, rootKey, service, nowSec) {
     const [k, v] = c.split("=");
     if (k === `${service}_valid_until` && Number(v) < nowSec) return { ok: false, reason: "expired" };
   }
-  return { ok: true, tokenId: mac.tokenId };
+  return { ok: true, tokenId: mac.tokenId, paymentHash: mac.paymentHash };
 }

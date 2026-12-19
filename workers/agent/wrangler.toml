@@ -3,17 +3,22 @@ main = "src/index.js"
 compatibility_date = "2025-01-01"
 
 [vars]
-PRICE_SATS = "21"
-CALLS_PER_TOKEN = "50"
-TOKEN_DAYS = "30"
-LN_ADDRESS = ""            # Sawyer's Lightning address, e.g. name@wallet.com
+FREE_CALLS_PER_DAY = "25"  # free to start: calls per client per day, no key
+BUNDLE_CALLS = "1000"      # one payment buys this many calls
+BUNDLE_SATS = "1000"       # Lightning price of a bundle
+BUNDLE_USD_CENTS = "100"   # USDC price of a bundle ($1.00)
+TOKEN_DAYS = "365"
+LN_ADDRESS = ""            # Sawyer's Lightning address, e.g. name@wallet.com (turns on Lightning)
+X402_PAY_TO = ""           # Sawyer's self-custody Base (EVM) address (turns on USDC)
+X402_FACILITATOR = "https://facilitator.payai.network"
+PUBLIC_ORIGIN = "https://ct-agent.sawyer7123.workers.dev"
 
 [[d1_databases]]
 binding = "DB"
 database_name = "ct-agent"
 database_id = "1bf37ac6-6f48-436f-abda-750c51e7d638"
 
-# Weekly cleanup of old token counters
+# Weekly cleanup of old token counters and free-tier rows
 [triggers]
 crons = ["23 4 * * 1"]
 # Secret (not in this file): wrangler secret put L402_ROOT_KEY
