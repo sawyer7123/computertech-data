@@ -1,0 +1,17 @@
+[
+  {"slug":"synthesia","brand":"Synthesia","network":"rewardful","url":"https://www.synthesia.io/?via=sawyer","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"live","added":"2026-12-19"},
+  {"slug":"pictory","brand":"Pictory","network":"direct","url":"https://pictory.ai/?ref=skynet81","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"live","added":"2026-12-19"},
+  {"slug":"byword","brand":"Byword","network":"rewardful","url":"https://byword.ai/?via=computertech","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"live","added":"2026-12-19"},
+  {"slug":"scalenut","brand":"Scalenut","network":"firstpromoter","url":"https://www.scalenut.com/?fpr=skynet67","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"live","added":"2026-12-19"},
+  {"slug":"veena","brand":"Veena","network":"direct","url":"https://www.veena.studio/","subid_param":null,"commission":"30%, code COMPUTERTECHVDXBZK","cookie_days":null,"status":"live","added":"2026-12-19"},
+  {"slug":"collabpals","brand":"CollabPals","network":"direct","url":"https://www.collabpals.com/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"speechify","brand":"Speechify","network":"direct","url":"https://speechify.com/","subid_param":null,"commission":"30%","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"kreator","brand":"Kreator","network":"direct","url":"https://kreator.ai/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"poko","brand":"Poko","network":"rewardful","url":"https://poko.video/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"strawberry","brand":"Strawberry","network":"direct","url":"https://strawberrybrowser.com/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"mices","brand":"Mices","network":"direct","url":"https://mices.lol/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"digitalocean","brand":"DigitalOcean","network":"awin","url":"https://www.digitalocean.com/","subid_param":"clickref","commission":"10% for 12 months","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"symphony","brand":"Symphony","network":"impact","url":"https://www.wix.com/symphony","subid_param":"subId1","commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"runpod","brand":"RunPod","network":"partnerstack","url":"https://www.runpod.io/","subid_param":"sid","commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"higgsfield","brand":"Higgsfield","network":"firstpromoter","url":"https://higgsfield.ai/","subid_param":null,"commission":"20% for 12 months","cookie_days":null,"status":"pending","added":"2026-12-19"}
+]
