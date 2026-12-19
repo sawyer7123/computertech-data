@@ -53,12 +53,18 @@ jobs:
           status=$(jq -r .status data/site-health.json)
           num=$(gh issue list --label site-health --state open --json number --jq '.[0].number // empty')
           body=$(jq -r '"Checked " + .updated + "\n\n**Problems**\n" + ((.problems | map("- " + .) | join("\n")) // "") + "\n\n**Warnings**\n" + (if (.warnings|length)>0 then (.warnings | map("- " + .) | join("\n")) else "- none" end)' data/site-health.json)
+          sig="<!-- sig:$(jq -c .problems data/site-health.json | sha1sum | cut -c1-12) -->"
+          body=$(printf '%s\n\n%s' "$body" "$sig")
           if [ "$status" = "alert" ]; then
             gh label create site-health --color B60205 --description "Automated site health alert" 2>/dev/null || true
             if [ -z "$num" ]; then
               gh issue create --title "Site health alert" --label site-health --body "$body"
             else
-              gh issue comment "$num" --body "$body"
+              # comment only when the list of problems changed, so the owner isn't emailed every 6 hours
+              last=$(gh issue view "$num" --json body,comments --jq '(.comments | last | .body) // .body')
+              if ! printf '%s' "$last" | grep -qF -- "$sig"; then
+                gh issue comment "$num" --body "$body"
+              fi
             fi
           elif [ -n "$num" ]; then
             gh issue close "$num" --comment "All clear at $(jq -r .updated data/site-health.json)."
