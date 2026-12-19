@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T15:57:06.293Z",
+ "updated": "2026-12-19T15:12:14.764Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -52,11 +52,6 @@
    "expirationDate": "2027-01-20"
   },
   {
-   "openrouterId": "z-ai/glm-4.7",
-   "name": "Z.ai: GLM 4.7",
-   "expirationDate": "2026-12-31"
-  },
-  {
    "openrouterId": "google/gemini-3-pro-image-preview",
    "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
    "expirationDate": "2026-12-28"
@@ -65,11 +60,6 @@
    "openrouterId": "google/gemini-2.5-flash-image",
    "name": "Google: Nano Banana (Gemini 2.5 Flash Image)",
    "expirationDate": "2027-03-15"
-  },
-  {
-   "openrouterId": "z-ai/glm-4.5v",
-   "name": "Z.ai: GLM 4.5V",
-   "expirationDate": "2026-12-31"
   },
   {
    "openrouterId": "openai/gpt-5",
@@ -99,11 +89,6 @@
   {
    "openrouterId": "mistralai/codestral-2508:batch",
    "name": "Mistral: Codestral 2508 (batch)",
-   "expirationDate": "2026-12-31"
-  },
-  {
-   "openrouterId": "z-ai/glm-4.5",
-   "name": "Z.ai: GLM 4.5",
    "expirationDate": "2026-12-31"
   },
   {
