@@ -1,15 +1,5 @@
 [
   {
-    "slug": "google/gemini-helium",
-    "name": "Google: Gemini Helium",
-    "created": "2026-12-18",
-    "context": 1048576,
-    "prices": {
-      "in": 1.5,
-      "out": 7.5
-    }
-  },
-  {
     "slug": "google/gemini-helium:batch",
     "name": "Google: Gemini Helium (batch)",
     "created": "2026-12-18",
@@ -47,16 +37,6 @@
     "prices": {
       "in": 0.0,
       "out": 0.0
-    }
-  },
-  {
-    "slug": "deepseek/deepseek-v4.1-flash-1214",
-    "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
-    "created": "2026-12-14",
-    "context": 1048576,
-    "prices": {
-      "in": 0.034,
-      "out": 0.6
     }
   },
   {
