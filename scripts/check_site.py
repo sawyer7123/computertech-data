@@ -68,6 +68,36 @@ def fetch(url, follow=True, read=True, timeout=20):
     return r
 
 
+def star_blocks_all(robots):
+    """True only if the "User-agent: *" group has "Disallow: /" (other bots' groups don't count)."""
+    agents, in_rules, star = [], False, False
+    for line in robots.splitlines():
+        line = line.split("#", 1)[0].strip()
+        if ":" not in line:
+            continue
+        k, v = (x.strip() for x in line.split(":", 1))
+        k = k.lower()
+        if k == "user-agent":
+            if in_rules:
+                agents, in_rules = [], False
+            agents.append(v)
+        elif k in ("disallow", "allow"):
+            in_rules = True
+            if k == "disallow" and v == "/" and "*" in agents:
+                star = True
+    return star
+
+
+def polite_fetch(url):
+    """For the bulk page checks: one retry after a pause on 429/503 (busy server, not broken)."""
+    r = fetch(url)
+    if r["code"] in (429, 503) or r["err"]:
+        time.sleep(8)
+        r = fetch(url)
+    time.sleep(0.5)
+    return r
+
+
 def links(html, base):
     out = set()
     for h in re.findall(r'href=["\']([^"\'#]+)', html):
@@ -158,8 +188,8 @@ def main():
         r = fetch(SITE + p)
         if r["code"] != 200:
             problems.append(f"{p} returns {r['code'] or r['err']}")
-        elif re.search(r"^\s*Disallow:\s*/\s*$", r["body"], re.M | re.I):
-            problems.append("robots.txt blocks the whole site (Disallow: /)")
+        elif star_blocks_all(r["body"]):
+            problems.append("robots.txt blocks the whole site for all crawlers (User-agent: * / Disallow: /)")
 
     found = set()
     for p, r in pages.items():
@@ -176,18 +206,24 @@ def main():
         sample = (smap + smap)[start:start + min(SAMPLE, len(smap))]
 
     extra = [u for u in dict.fromkeys(tool_pages + sample) if urllib.parse.urlparse(u).path not in pages]
-    with cf.ThreadPoolExecutor(6) as ex:
-        res = list(ex.map(fetch, extra))
-    slow = []
+    with cf.ThreadPoolExecutor(2) as ex:   # WordPress has few PHP workers: stay gentle
+        res = list(ex.map(polite_fetch, extra))
+    slow, busy = [], []
     for r in res:
         path = urllib.parse.urlparse(r["url"]).path
         pp = page_problems(r, path)
+        if r["code"] in (429, 503):
+            busy.append(path)
+            continue
         problems += [x for x in pp if "slow" not in x]
         slow += [x for x in pp if "slow" in x]
         go |= {u for u in links(r["body"], r["url"]) if "/go/" in u}
     for p, r in pages.items():
         slow += [x for x in page_problems(r, p) if "slow" in x]
     problems = [x for x in problems if "slow" not in x]
+    if busy:
+        msg = f"{len(busy)} of {len(res)} pages answered 503/429 (server busy) even after a retry, e.g. {busy[0]}"
+        (problems if len(busy) > len(res) // 2 else warnings).append(msg)
     # one slow page is noise; several at once is a real problem
     (problems if len(slow) >= 3 else warnings).extend(slow)
 
@@ -201,7 +237,7 @@ def main():
             if g.get("state") == "broken":
                 problems.append(f"{path} was broken at the last daily /go/ check")
         go = set()
-    with cf.ThreadPoolExecutor(6) as ex:
+    with cf.ThreadPoolExecutor(3) as ex:
         for url, state, msg, dest in ex.map(check_go, sorted(go)):
             go_results[urllib.parse.urlparse(url).path] = {"state": state, "dest": dest}
             if state == "broken":
