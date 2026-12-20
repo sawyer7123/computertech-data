@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Grammar Checker: Private Grammarly Alternative, No Sign-Up | ComputerTech</title>
+<meta name="description" content="Check grammar, spelling and punctuation for free. Your text never leaves your device: the checker runs in your browser. US, UK, Canadian, Australian and Indian English. No account.">
+<link rel="canonical" href="https://computertech.co/tools/grammar-checker/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"Free Grammar Checker","url":"https://computertech.co/tools/grammar-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in your browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free, private grammar, spelling and punctuation checker that runs in your browser. Your text never leaves your device.","publisher":{"@type":"Organization","name":"ComputerTech","url":"https://computertech.co/"}},
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://computertech.co/tools/"},{"@type":"ListItem","position":2,"name":"Free Grammar Checker"}]},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Is this grammar checker really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There is no account, no word limit and no paid tier. It costs us nothing to run because the checking happens on your own computer or phone, not on our servers."}},
+{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The page downloads the grammar engine once, then checks your text inside your browser. Nothing you type is sent to us or anyone else, which makes it safe for work emails, contracts and private notes."}},
+{"@type":"Question","name":"How is it different from Grammarly?","acceptedAnswer":{"@type":"Answer","text":"It catches the same everyday spelling, grammar and punctuation mistakes, for free and privately. Grammarly Pro (about $12 a month) adds full-sentence rewrites, tone changes, a plagiarism checker, AI writing and a browser extension that works inside Gmail, Docs and Word. This checker works on this page only: paste, fix, copy."}},
+{"@type":"Question","name":"Does it use AI?","acceptedAnswer":{"@type":"Answer","text":"It uses Harper, an open-source grammar engine built on hundreds of hand-written language rules and a dictionary, not a chatbot. That makes it fast and predictable, and it never invents new sentences. It is less good than AI at judging tone and style."}},
+{"@type":"Question","name":"Does it support Canadian and British spelling?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pick American, British, Canadian, Australian or Indian English and the spelling rules change to match, so colour and centre are not flagged in British or Canadian mode."}},
+{"@type":"Question","name":"Why does the first check take a few seconds?","acceptedAnswer":{"@type":"Answer","text":"The first visit downloads the grammar engine (about 20 MB). Your browser keeps it, so later checks start almost instantly and keep working as you type."}}]}]
+</script>
+<style>
+:root{color-scheme:dark;--void:#04070B;--panel:#0A131B;--panel2:#0D1B25;--line:#16323F;--cyan:#3FE0FF;--deep:#1B8FAE;--amber:#FFB547;--crimson:#FF4258;--ink:#E8F7FC;--mut:#93AEB9;--on:#021219}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.ctg [hidden]{display:none!important}
+.ctg .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ctg p{margin:0}.ctg a{color:var(--cyan)}
+.ctg .mono{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.ctg .hero{background:radial-gradient(110% 90% at 80% 20%,#0b2a38 0%,var(--void) 70%);border-bottom:1px solid var(--line)}
+.ctg .hero .wrap{padding-block:clamp(26px,4vw,48px)}
+.ctg .kick{color:var(--cyan);margin-bottom:10px}
+.ctg h1{font:800 clamp(32px,4.4vw,52px)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+.ctg .lede{color:var(--mut);font-size:17px;max-width:60ch}
+.ctg .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ctg .chip{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--ink);background:rgba(13,27,37,.7)}
+.ctg .chip b{color:var(--cyan);font-weight:600}
+.ctg main .wrap{padding-block:26px 56px}
+.ctg .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px;align-items:start}
+.ctg .panel{position:relative;background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-radius:6px}
+.ctg .br::before,.ctg .br::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--cyan);pointer-events:none}
+.ctg .br::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.ctg .br::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.ctg .bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctg .bar .sp{flex:1}
+.ctg select{font:15px 'Schibsted Grotesk',sans-serif;color:var(--ink);background:var(--void);border:1px solid var(--line);border-radius:4px;padding:8px 10px;min-height:40px}
+.ctg button{font:600 15px 'Schibsted Grotesk',sans-serif;border-radius:4px;padding:8px 14px;min-height:40px;cursor:pointer;background:none;color:var(--ink);border:1px solid var(--line)}
+.ctg button:hover:not(:disabled){border-color:var(--deep)}
+.ctg button:disabled{opacity:.5;cursor:default}
+.ctg button.pri{background:var(--cyan);color:var(--on);border-color:var(--cyan);font-weight:800}
+.ctg select:focus-visible,.ctg button:focus-visible,.ctg a:focus-visible,.ctg textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.ctg .ed{position:relative;margin:0}
+.ctg .ed .hl,.ctg .ed textarea{font:17px/1.7 'Schibsted Grotesk',system-ui,sans-serif;padding:16px 18px;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;letter-spacing:normal;tab-size:4}
+.ctg .ed .hl{position:absolute;inset:0;color:transparent;overflow:hidden;pointer-events:none;border:1px solid transparent}
+.ctg .ed textarea{position:relative;display:block;width:100%;min-height:340px;height:340px;resize:vertical;background:transparent;color:var(--ink);border:1px solid transparent;border-radius:0 0 6px 6px;caret-color:var(--cyan)}
+.ctg .ed textarea::placeholder{color:#5d7884}
+.ctg .hl mark{color:transparent;background:none;border-bottom:2px solid var(--amber);border-radius:1px}
+.ctg .hl mark.k-sp{border-bottom-color:var(--crimson)}
+.ctg .hl mark.k-st{border-bottom-color:var(--cyan);border-bottom-style:dashed}
+.ctg .hl mark.on{background:rgba(255,181,71,.22)}
+.ctg .hl mark.k-sp.on{background:rgba(255,66,88,.22)}
+.ctg .hl mark.k-st.on{background:rgba(63,224,255,.16)}
+.ctg .stats{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 14px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+.ctg .stats b{color:var(--ink);font-weight:600}
+.ctg .state{margin-left:auto;color:var(--mut)}
+.ctg .state.ok{color:var(--cyan)}.ctg .state.err{color:var(--crimson)}
+.ctg .rail{display:flex;flex-direction:column;max-height:min(78vh,760px)}
+.ctg .rail .head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ctg .big{font:400 44px/1 Anton,'Schibsted Grotesk',sans-serif;color:var(--cyan)}
+.ctg .big.zero{color:var(--ink)}
+.ctg .legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--mut);font-size:13px}
+.ctg .legend i{display:inline-block;width:14px;height:0;border-bottom:2px solid var(--amber);margin-right:5px;vertical-align:middle}
+.ctg .legend .sp i{border-color:var(--crimson)}.ctg .legend .st i{border-color:var(--cyan);border-bottom-style:dashed}
+.ctg .list{overflow:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+.ctg .card{border:1px solid var(--line);border-left:3px solid var(--amber);border-radius:4px;padding:10px 12px;background:rgba(4,7,11,.55);cursor:pointer}
+.ctg .card.k-sp{border-left-color:var(--crimson)}.ctg .card.k-st{border-left-color:var(--cyan)}
+.ctg .card.on{border-color:var(--deep);background:rgba(13,27,37,.95)}
+.ctg .card .kind{color:var(--mut);margin-bottom:4px}
+.ctg .card .msg{font-size:15px}
+.ctg .card .prob{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--mut);margin-top:6px}
+.ctg .card .prob s{color:var(--ink);text-decoration-color:var(--crimson)}
+.ctg .sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ctg .sugs button{min-height:34px;padding:4px 10px;font-size:14px}
+.ctg .sugs button.fix{background:var(--cyan);color:var(--on);border-color:var(--cyan);font-weight:800}
+.ctg .sugs button.ign{color:var(--mut)}
+.ctg .empty{padding:22px 16px;color:var(--mut)}
+.ctg .empty em{font:italic 500 20px/1.3 'EB Garamond',serif;color:var(--ink);display:block;margin-bottom:6px}
+.ctg h2{font:800 clamp(24px,2.6vw,32px)/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-.01em;margin:48px 0 8px}
+.ctg .sub{color:var(--mut);max-width:70ch;margin-bottom:16px}
+.ctg .vs{width:100%;border-collapse:collapse;font-size:15px}
+.ctg .vs th,.ctg .vs td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctg .vs thead th{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ctg .vs thead th.us{color:var(--cyan)}
+.ctg .vs tbody th{font-weight:600;color:var(--mut);width:24%}
+.ctg .vs .y{color:var(--cyan)}.ctg .vs .n{color:var(--mut)}
+.ctg .tablewrap{overflow-x:auto}
+.ctg .verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;margin-top:16px}
+.ctg .verdict p{font:italic 500 21px/1.35 'EB Garamond',serif}
+.ctg .verdict .cta{display:flex;gap:8px;flex-wrap:wrap}
+.ctg .cta a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:4px;font-weight:800;text-decoration:none}
+.ctg .cta a.pri{background:var(--cyan);color:var(--on)}
+.ctg .cta a.sec{border:1px solid var(--line);color:var(--ink);font-weight:600}
+.ctg .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctg .how .panel{padding:16px}
+.ctg .how .n{font:400 30px/1 Anton,sans-serif;color:var(--cyan);margin-bottom:8px;display:block}
+.ctg details{border-bottom:1px solid var(--line);padding:12px 0}
+.ctg summary{cursor:pointer;font-weight:600;font-size:17px}
+.ctg details p{color:var(--mut);margin-top:8px;max-width:75ch}
+.ctg .foot{color:var(--mut);font-size:13px;margin-top:36px}
+@media (max-width:860px){
+.ctg .grid{grid-template-columns:minmax(0,1fr)}
+.ctg .rail{max-height:none}
+.ctg .list{max-height:60vh}
+.ctg .how{grid-template-columns:minmax(0,1fr)}
+.ctg .verdict{grid-template-columns:minmax(0,1fr)}
+.ctg .ed textarea{min-height:260px;height:260px}
+.ctg .bar select{flex:1 1 100%}.ctg .bar .sp{display:none}.ctg .bar button{flex:1}
+.ctg .vs th,.ctg .vs td{padding:9px 8px;font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){.ctg *{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ctg">
+<header class="hero"><div class="wrap">
+  <p class="mono kick">Free alternative · Grammarly</p>
+  <h1>Free grammar checker that never sees your text</h1>
+  <p class="lede">Paste anything and fix spelling, grammar and punctuation as you type. It runs inside your browser, so your writing never leaves your device. No account, no word limit.</p>
+  <div class="chips"><span class="chip"><b>$0</b> forever</span><span class="chip"><b>0</b> uploads</span><span class="chip">US · UK · Canadian · Australian · Indian English</span></div>
+</div></header>
+<main><div class="wrap">
+  <div class="grid">
+    <section class="panel br" aria-label="Your text">
+      <div class="bar">
+        <select id="ctg-dia" aria-label="English dialect">
+          <option value="0">American English</option>
+          <option value="1">British English</option>
+          <option value="3">Canadian English</option>
+          <option value="2">Australian English</option>
+          <option value="4">Indian English</option>
+        </select>
+        <span class="sp"></span>
+        <button id="ctg-copy" type="button">Copy text</button>
+        <button id="ctg-clear" type="button">Clear</button>
+      </div>
+      <div class="ed">
+        <div class="hl" id="ctg-hl" aria-hidden="true"></div>
+        <textarea id="ctg-tx" spellcheck="false" autocomplete="off" autocapitalize="sentences" aria-label="Text to check" placeholder="Paste or type your text here…">Their going to send the report tomorow morning. Its a important document, so we should of started sooner. Alot of people asked about it, and i think the the numbers in the second section needs another look before Friday.</textarea>
+      </div>
+      <div class="stats" aria-live="polite">
+        <span><b id="ctg-w">0</b> words</span><span><b id="ctg-c">0</b> characters</span><span><b id="ctg-r">0 min</b> read</span>
+        <span class="state" id="ctg-state">Loading grammar engine…</span>
+      </div>
+    </section>
+    <aside class="panel br rail" aria-label="Suggestions">
+      <div class="head">
+        <div><span class="big" id="ctg-n">–</span> <span class="mono" style="color:var(--mut)">issues</span></div>
+        <div class="legend"><span class="sp"><i></i>Spelling</span><span><i></i>Grammar</span><span class="st"><i></i>Style</span></div>
+      </div>
+      <div class="list" id="ctg-list" role="list"></div>
+    </aside>
+  </div>
+
+  <h2>This free checker vs Grammarly</h2>
+  <p class="sub">An honest look at where the free version is enough and where paying for Grammarly makes sense. Grammarly prices checked December 2026.</p>
+  <div class="panel tablewrap">
+    <table class="vs">
+      <thead><tr><th></th><th class="us">This checker</th><th>Grammarly Free</th><th>Grammarly Pro</th></tr></thead>
+      <tbody>
+        <tr><th>Price</th><td class="y">Free, no account</td><td>Free, account needed</td><td>About $12 a month</td></tr>
+        <tr><th>Spelling, grammar, punctuation</th><td class="y">Yes</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>Your text stays private</th><td class="y">Yes, checked on your device</td><td class="n">Sent to Grammarly's servers</td><td class="n">Sent to Grammarly's servers</td></tr>
+        <tr><th>Word limit</th><td class="y">None</td><td>None for basic checks</td><td>None</td></tr>
+        <tr><th>Full-sentence rewrites and tone</th><td class="n">No</td><td class="n">Tone view only</td><td>Yes</td></tr>
+        <tr><th>AI writing help</th><td class="n">No</td><td>100 prompts a month</td><td>2,000 prompts a month</td></tr>
+        <tr><th>Plagiarism and AI-text check</th><td class="n">No</td><td class="n">No</td><td>Yes</td></tr>
+        <tr><th>Works inside Gmail, Docs, Word</th><td class="n">No, paste here and copy back</td><td>Yes, with the extension</td><td>Yes, with the extension</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel br verdict">
+    <p>Use this for quick, private fixes to emails, posts and documents. Pay for Grammarly if you want rewrites, tone control and a checker that follows you into every app.</p>
+    <div class="cta"><a class="pri" href="/grammarly-review/">Read our Grammarly review</a><a class="sec" href="/tools/">More free tools</a></div>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="how">
+    <div class="panel"><span class="n">01</span><p>The page downloads Harper, an open-source grammar engine, once. Your browser keeps it for next time.</p></div>
+    <div class="panel"><span class="n">02</span><p>As you type, Harper checks your text against hundreds of language rules and a dictionary, right on your device.</p></div>
+    <div class="panel"><span class="n">03</span><p>Click a fix to apply it, or ignore it. Copy your clean text back to wherever you're writing.</p></div>
+  </div>
+
+  <h2>Questions</h2>
+  <div id="ctg-faq">
+    <details><summary>Is this grammar checker really free?</summary><p>Yes. There is no account, no word limit and no paid tier. It costs us nothing to run because the checking happens on your own computer or phone, not on our servers.</p></details>
+    <details><summary>Is my text uploaded anywhere?</summary><p>No. The page downloads the grammar engine once, then checks your text inside your browser. Nothing you type is sent to us or anyone else, which makes it safe for work emails, contracts and private notes.</p></details>
+    <details><summary>How is it different from Grammarly?</summary><p>It catches the same everyday spelling, grammar and punctuation mistakes, for free and privately. Grammarly Pro (about $12 a month) adds full-sentence rewrites, tone changes, a plagiarism checker, AI writing and a browser extension that works inside Gmail, Docs and Word. This checker works on this page only: paste, fix, copy.</p></details>
+    <details><summary>Does it use AI?</summary><p>It uses Harper, an open-source grammar engine built on hundreds of hand-written language rules and a dictionary, not a chatbot. That makes it fast and predictable, and it never invents new sentences. It is less good than AI at judging tone and style.</p></details>
+    <details><summary>Does it support Canadian and British spelling?</summary><p>Yes. Pick American, British, Canadian, Australian or Indian English and the spelling rules change to match, so colour and centre are not flagged in British or Canadian mode.</p></details>
+    <details><summary>Why does the first check take a few seconds?</summary><p>The first visit downloads the grammar engine (about 20 MB). Your browser keeps it, so later checks start almost instantly and keep working as you type.</p></details>
+  </div>
+  <p class="foot">Grammar engine: <a href="https://github.com/Automattic/harper">Harper</a> (Apache 2.0 licence). Grammarly is a trademark of Grammarly, Inc. ComputerTech is not affiliated with Grammarly.</p>
+</div></main>
+</div>
+<script type="module">
+const HARPER = window.CT_HARPER_BASE || 'https://cdn.jsdelivr.net/npm/harper.js@3.2.0/dist/';
+const $ = (id) => document.getElementById('ctg-' + id);
+const tx = $('tx'), hl = $('hl'), list = $('list'), state = $('state');
+let linter = null, lints = [], gen = 0, timer = 0, active = -1;
+const DRAFT = 'ctg-draft-v1';
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KIND = { BoundaryError: 'Word spacing', Miscellaneous: 'Grammar', Typo: 'Spelling', WordChoice: 'Word choice', WordOrder: 'Word order', Nonstandard: 'Nonstandard word' };
+const kindClass = (k) => (k === 'Spelling' || k === 'Typo') ? 'k-sp' : (['Style', 'Readability', 'Redundancy', 'Repetition', 'Enhancement', 'WordChoice', 'Regionalism', 'Formatting'].includes(k) ? 'k-st' : '');
+
+function setState(t, cls) { state.textContent = t; state.className = 'state' + (cls ? ' ' + cls : ''); }
+
+function stats(text) {
+  const w = (text.match(/[\p{L}\p{N}'’-]+/gu) || []).length;
+  $('w').textContent = w.toLocaleString(); $('c').textContent = text.length.toLocaleString();
+  $('r').textContent = Math.max(1, Math.round(w / 230)) + ' min';
+}
+
+function paint() {
+  const t = tx.value; let out = '', at = 0;
+  lints.forEach((l, i) => {
+    if (l.s < at) return;
+    out += esc(t.slice(at, l.s)) + '<mark class="' + l.cls + (i === active ? ' on' : '') + '">' + esc(t.slice(l.s, l.e) || ' ') + '</mark>';
+    at = l.e;
+  });
+  hl.innerHTML = out + esc(t.slice(at)) + '\n ';
+  hl.scrollTop = tx.scrollTop;
+}
+
+function renderList() {
+  const n = $('n'); n.textContent = lints.length; n.classList.toggle('zero', !lints.length);
+  if (!lints.length) {
+    list.innerHTML = tx.value.trim() ? '<div class="empty"><em>Clean copy.</em>No spelling, grammar or punctuation issues found.</div>' : '<div class="empty"><em>Nothing to check yet.</em>Paste or type some text.</div>';
+    return;
+  }
+  list.innerHTML = '';
+  lints.forEach((l, i) => {
+    const c = document.createElement('div');
+    c.className = 'card ' + l.cls + (i === active ? ' on' : ''); c.setAttribute('role', 'listitem'); c.dataset.i = i;
+    const prob = tx.value.slice(l.s, l.e);
+    c.innerHTML = '<div class="mono kind">' + esc(l.pretty) + '</div><div class="msg"></div>' + (prob.trim() ? '<div class="prob">“<s></s>”</div>' : '') + '<div class="sugs"></div>';
+    c.querySelector('.msg').textContent = l.msg;
+    if (prob.trim()) c.querySelector('s').textContent = prob;
+    const sg = c.querySelector('.sugs');
+    l.sugs.slice(0, 4).forEach((s, j) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = j === 0 ? 'fix' : '';
+      b.textContent = s.kind === 1 ? 'Remove' : s.kind === 2 ? 'Add “' + s.text + '”' : (s.text || 'Remove');
+      b.addEventListener('click', (e) => { e.stopPropagation(); apply(i, j); });
+      sg.appendChild(b);
+    });
+    const ig = document.createElement('button'); ig.type = 'button'; ig.className = 'ign'; ig.textContent = 'Ignore';
+    ig.addEventListener('click', (e) => { e.stopPropagation(); ignore(i); });
+    sg.appendChild(ig);
+    c.addEventListener('click', () => select(i, true));
+    list.appendChild(c);
+  });
+}
+
+function select(i, focusText) {
+  active = i; paint();
+  list.querySelectorAll('.card').forEach((c) => c.classList.toggle('on', +c.dataset.i === i));
+  const card = list.querySelector('.card[data-i="' + i + '"]');
+  if (card && !focusText) card.scrollIntoView({ block: 'nearest' });
+  if (focusText && lints[i]) {
+    tx.focus({ preventScroll: true }); tx.setSelectionRange(lints[i].s, lints[i].e);
+    const m = hl.querySelectorAll('mark')[[...lints.keys()].filter((k) => k <= i).length - 1];
+    if (m) { const top = m.offsetTop - tx.clientHeight / 3; if (top > tx.scrollTop + tx.clientHeight - 40 || m.offsetTop < tx.scrollTop) tx.scrollTop = Math.max(0, top); }
+  }
+}
+
+function replaceRange(s, e, text) {
+  tx.focus({ preventScroll: true }); tx.setSelectionRange(s, e);
+  // execCommand keeps the browser's undo history (Ctrl+Z works after a fix); fall back where it isn't supported.
+  if (!document.execCommand || !document.execCommand('insertText', false, text)) { tx.setRangeText(text, s, e, 'end'); }
+  tx.dispatchEvent(new Event('input'));
+}
+
+function apply(i, j) {
+  const l = lints[i], s = l.sugs[j]; if (!l || !s) return;
+  if (s.kind === 2) replaceRange(l.e, l.e, s.text);
+  else replaceRange(l.s, l.e, s.kind === 1 ? '' : s.text);
+  active = -1; lint(true);
+}
+
+async function ignore(i) {
+  const l = lints[i]; if (!l || !linter) return;
+  try { await linter.ignoreLint(l.src, l.raw); } catch (e) { /* stale lint: just re-check */ }
+  active = -1; lint(true);
+}
+
+async function lint(now) {
+  clearTimeout(timer);
+  if (!now) { timer = setTimeout(() => lint(true), 300); return; }
+  const text = tx.value, my = ++gen;
+  stats(text);
+  try { localStorage.setItem(DRAFT, text); } catch (e) {}
+  if (!linter) return;
+  if (!text.trim()) { lints = []; paint(); renderList(); setState('Ready · runs on your device', 'ok'); return; }
+  setState('Checking…');
+  const t0 = performance.now();
+  let raw;
+  try { raw = await linter.lint(text, { language: 'plaintext' }); } catch (e) { try { raw = await linter.lint(text); } catch (e2) { setState('Check failed: ' + (e2.message || e2), 'err'); return; } }
+  if (my !== gen) return;
+  lints = raw.map((r) => {
+    const sp = r.span();
+    const s = Math.min(sp.start, text.length), e = Math.min(sp.end, text.length);
+    const kind = r.lint_kind();
+    return { s, e, kind, pretty: KIND[kind] || r.lint_kind_pretty(), msg: r.message().replace(/`([^`]*)`/g, '“$1”'), cls: kindClass(kind),
+      sugs: r.suggestions().map((g) => ({ text: g.get_replacement_text(), kind: Number(g.kind()) }))
+        .filter((g, i, a) => a.findIndex((h) => h.kind === g.kind && h.text.trim() === g.text.trim()) === i), raw: r, src: text };
+  }).sort((a, b) => a.s - b.s || a.e - b.e);
+  if (active >= lints.length) active = -1;
+  paint(); renderList();
+  setState('Checked in ' + Math.max(1, Math.round(performance.now() - t0)) + ' ms · on your device', 'ok');
+}
+
+tx.addEventListener('input', () => { active = -1; paint(); lint(false); });
+tx.addEventListener('scroll', () => { hl.scrollTop = tx.scrollTop; });
+tx.addEventListener('click', () => {
+  const p = tx.selectionStart; const i = lints.findIndex((l) => p >= l.s && p <= l.e);
+  if (i !== active) select(i, false);
+});
+new ResizeObserver(() => { hl.style.height = tx.offsetHeight + 'px'; paint(); }).observe(tx);
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(tx.value); } catch (e) { tx.select(); document.execCommand('copy'); }
+  $('copy').textContent = 'Copied'; setTimeout(() => { $('copy').textContent = 'Copy text'; }, 1400);
+});
+$('clear').addEventListener('click', () => { tx.value = ''; tx.dispatchEvent(new Event('input')); tx.focus(); });
+$('dia').addEventListener('change', async () => {
+  try { localStorage.setItem('ctg-dia', $('dia').value); } catch (e) {}
+  if (linter) { await linter.setDialect(+$('dia').value); lint(true); }
+});
+
+try { const d = localStorage.getItem(DRAFT); if (d && d.trim()) tx.value = d; const di = localStorage.getItem('ctg-dia'); if (di) $('dia').value = di; } catch (e) {}
+stats(tx.value); paint(); renderList();
+
+(async () => {
+  try {
+    const t0 = performance.now();
+    const h = await import(HARPER + 'index.js');
+    const bin = h.createBinaryModuleFromUrl(HARPER + 'harper_wasm_bg.wasm');
+    const l = new h.LocalLinter({ binary: bin, dialect: +$('dia').value });
+    await l.setup();
+    linter = l; window.__ctgLinter = l;
+    window.__ctgReadyMs = Math.round(performance.now() - t0);
+    lint(true);
+  } catch (e) {
+    setState('Could not load the grammar engine. Check your connection and reload.', 'err');
+    console.error(e);
+  }
+})();
+</script>
+</body>
+</html>

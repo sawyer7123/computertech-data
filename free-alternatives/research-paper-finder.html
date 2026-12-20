@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free Research Paper Finder: Key Findings, Study Type, Sample Size (Elicit Alternative) | ComputerTech</title>
+<meta name="description" content="Ask a research question and get a table of real papers with the key finding, study type and sample size pulled from each abstract. Free, no account, export to CSV, Zotero (RIS) or BibTeX.">
+<link rel="canonical" href="https://computertech.co/tools/research-paper-finder/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"Free Research Paper Finder","url":"https://computertech.co/tools/research-paper-finder/","applicationCategory":"EducationalApplication","operatingSystem":"Any (runs in your browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Search over 250 million scholarly works and get a table of papers with the key finding, study type and sample size from each abstract. Export to CSV, RIS or BibTeX.","publisher":{"@type":"Organization","name":"ComputerTech","url":"https://computertech.co/"}},
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://computertech.co/tools/"},{"@type":"ListItem","position":2,"name":"Research Paper Finder"}]},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Where do the papers come from?","acceptedAnswer":{"@type":"Answer","text":"From OpenAlex, a free and open index of more than 250 million scholarly works run by the nonprofit OurResearch. It covers journals, preprints, conference papers and books across every field."}},
+{"@type":"Question","name":"How is the key finding picked?","acceptedAnswer":{"@type":"Answer","text":"Your browser scores every sentence of each abstract for how well it matches your question and whether it reports a result, then shows the best one word for word. Nothing is rewritten or made up, so the quote is always the authors' own words. Always read the full paper before you rely on it."}},
+{"@type":"Question","name":"How does it compare with Elicit?","acceptedAnswer":{"@type":"Answer","text":"Elicit uses AI to summarise papers, answer questions across them and extract custom columns, and its free plan is generous for searching. This finder needs no account, quotes the authors directly instead of summarising, and exports to CSV, RIS and BibTeX for free, which Elicit keeps for paid plans."}},
+{"@type":"Question","name":"Is the sample size always right?","acceptedAnswer":{"@type":"Answer","text":"No. It is read from the abstract with simple patterns such as n = 120 or 120 participants. Abstracts that don't state a number show a dash, and pooled reviews may show the total across studies. Check the paper for the exact figure."}},
+{"@type":"Question","name":"Can I export the results to Zotero or EndNote?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download RIS for Zotero, EndNote and Mendeley, BibTeX for LaTeX, or CSV for Excel and Google Sheets. The export includes the key finding, study type and sample size columns."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with no account. Searches go straight from your browser to OpenAlex's free public API, so there is a fair-use cap of roughly 100 searches a day per connection."}}]}]
+</script>
+<style>
+:root{color-scheme:dark;--void:#04070B;--panel:#0A131B;--panel2:#0D1B25;--line:#16323F;--cyan:#3FE0FF;--deep:#1B8FAE;--amber:#FFB547;--crimson:#FF4258;--ink:#E8F7FC;--mut:#93AEB9;--on:#021219}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.ctr [hidden]{display:none!important}
+.ctr .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ctr p{margin:0}.ctr a{color:var(--cyan)}
+.ctr .mono{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.ctr .hero{background:radial-gradient(110% 90% at 80% 20%,#0b2a38 0%,var(--void) 70%);border-bottom:1px solid var(--line)}
+.ctr .hero .wrap{padding-block:clamp(26px,4vw,48px)}
+.ctr .kick{color:var(--cyan);margin-bottom:10px}
+.ctr h1{font:800 clamp(32px,4.4vw,52px)/1.04 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 12px;max-width:22ch}
+.ctr .lede{color:var(--mut);font-size:17px;max-width:62ch}
+.ctr .ask{position:relative;margin-top:22px;max-width:900px;background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-radius:6px;padding:14px}
+.ctr .br::before,.ctr .br::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--cyan);pointer-events:none}
+.ctr .br::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.ctr .br::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.ctr form .q{display:flex;gap:8px}
+.ctr input[type=search]{flex:1;font:18px 'Schibsted Grotesk',sans-serif;color:var(--ink);background:var(--void);border:1px solid var(--line);border-radius:4px;padding:12px 14px;min-height:50px}
+.ctr input[type=search]::placeholder{color:#5d7884}
+.ctr button,.ctr select{font:600 15px 'Schibsted Grotesk',sans-serif;border-radius:4px;min-height:40px;color:var(--ink);background:var(--void);border:1px solid var(--line)}
+.ctr button{cursor:pointer;padding:8px 14px;background:none}
+.ctr button:hover:not(:disabled),.ctr select:hover{border-color:var(--deep)}
+.ctr button:disabled{opacity:.5;cursor:default}
+.ctr button.pri{background:var(--cyan);color:var(--on);border-color:var(--cyan);font-weight:800;padding:0 22px;font-size:16px}
+.ctr select{padding:8px 10px}
+.ctr input:focus-visible,.ctr button:focus-visible,.ctr select:focus-visible,.ctr a:focus-visible,.ctr summary:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.ctr .opts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;color:var(--mut);font-size:14px}
+.ctr .opts label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ctr .opts input[type=checkbox]{width:18px;height:18px;accent-color:var(--cyan)}
+.ctr .tries{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ctr .tries button{font-weight:400;font-size:14px;border-radius:999px;min-height:34px;padding:4px 12px;color:var(--mut)}
+.ctr main .wrap{padding-block:22px 56px}
+.ctr .sumbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:12px}
+.ctr .sumbar .big{font:400 40px/1 Anton,sans-serif;color:var(--cyan)}
+.ctr .sumbar .st{color:var(--mut);font-size:14px}
+.ctr .sumbar .st b{color:var(--ink);font-weight:600}
+.ctr .sumbar .sp{flex:1}
+.ctr .exp{display:flex;gap:6px;flex-wrap:wrap}
+.ctr .msg{padding:18px;color:var(--mut)}
+.ctr .msg.err{color:var(--crimson)}
+.ctr .msg em{font:italic 500 21px/1.3 'EB Garamond',serif;color:var(--ink);display:block;margin-bottom:6px}
+.ctr .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+.ctr table.res{width:100%;border-collapse:collapse;font-size:15px;min-width:900px}
+.ctr .res th{position:sticky;top:0;background:var(--panel2);text-align:left;font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line)}
+.ctr .res td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctr .res tr:hover td{background:rgba(13,27,37,.6)}
+.ctr .res .t{font-weight:600;color:var(--ink);text-decoration:none}
+.ctr .res .t:hover{color:var(--cyan)}
+.ctr .res .meta{color:var(--mut);font-size:13px;margin-top:4px}
+.ctr .res .find{max-width:52ch}
+.ctr .res .find mark{background:rgba(63,224,255,.14);color:var(--ink);border-radius:2px;padding:0 1px}
+.ctr .res details{margin-top:6px}
+.ctr .res summary{cursor:pointer;color:var(--cyan);font-size:13px}
+.ctr .res details p{color:var(--mut);font-size:14px;margin-top:6px}
+.ctr .tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:2px 7px;font:500 12px/1.4 'IBM Plex Mono',monospace;white-space:nowrap}
+.ctr .tag.hi{border-color:var(--cyan);color:var(--cyan)}
+.ctr .tag.mid{border-color:var(--amber);color:var(--amber)}
+.ctr .num{font:400 22px/1 Anton,sans-serif}
+.ctr .lk{display:flex;flex-direction:column;gap:4px;font-size:14px;white-space:nowrap}
+.ctr .cards{display:none}
+.ctr h2{font:800 clamp(24px,2.6vw,32px)/1.15 'Schibsted Grotesk',sans-serif;letter-spacing:-.01em;margin:48px 0 8px}
+.ctr .sub{color:var(--mut);max-width:70ch;margin-bottom:16px}
+.ctr .panel{position:relative;background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-radius:6px}
+.ctr .vs{width:100%;border-collapse:collapse;font-size:15px}
+.ctr .vs th,.ctr .vs td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.ctr .vs thead th{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.ctr .vs thead th.us{color:var(--cyan)}
+.ctr .vs tbody th{font-weight:600;color:var(--mut);width:26%}
+.ctr .vs .y{color:var(--cyan)}.ctr .vs .n{color:var(--mut)}
+.ctr .vswrap{overflow-x:auto}
+.ctr .verdict{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px 20px;margin-top:16px}
+.ctr .verdict p{font:italic 500 21px/1.35 'EB Garamond',serif}
+.ctr .cta{display:flex;gap:8px;flex-wrap:wrap}
+.ctr .cta a{display:inline-flex;align-items:center;min-height:42px;padding:8px 16px;border-radius:4px;font-weight:800;text-decoration:none}
+.ctr .cta a.pri{background:var(--cyan);color:var(--on)}
+.ctr .cta a.sec{border:1px solid var(--line);color:var(--ink);font-weight:600}
+.ctr .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ctr .how .panel{padding:16px}
+.ctr .how .n{font:400 30px/1 Anton,sans-serif;color:var(--cyan);margin-bottom:8px;display:block}
+.ctr .faq details{border-bottom:1px solid var(--line);padding:12px 0}
+.ctr .faq summary{cursor:pointer;font-weight:600;font-size:17px}
+.ctr .faq details p{color:var(--mut);margin-top:8px;max-width:75ch}
+.ctr .foot{color:var(--mut);font-size:13px;margin-top:36px}
+@media (max-width:860px){
+.ctr form .q{flex-direction:column}
+.ctr button.pri{min-height:48px}
+.ctr .tablewrap{display:none}
+.ctr .cards{display:flex;flex-direction:column;gap:10px}
+.ctr .card{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:14px}
+.ctr .card .t{font-weight:600;color:var(--ink);text-decoration:none;font-size:16px}
+.ctr .card .meta{color:var(--mut);font-size:13px;margin:4px 0 10px}
+.ctr .card .find{font-size:15px}
+.ctr .card .find mark{background:rgba(63,224,255,.14);color:var(--ink)}
+.ctr .card .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-size:14px}
+.ctr .how{grid-template-columns:minmax(0,1fr)}
+.ctr .verdict{grid-template-columns:minmax(0,1fr)}
+.ctr .vs th,.ctr .vs td{padding:9px 8px;font-size:14px}
+.ctr .sumbar .sp{display:none}
+}
+</style>
+</head>
+<body>
+<div class="ctr">
+<header class="hero"><div class="wrap">
+  <p class="mono kick">Free alternative · Elicit</p>
+  <h1>Ask a research question, get the evidence in a table</h1>
+  <p class="lede">Search 250 million papers. For each one you get the key finding in the authors' own words, the study type and the sample size, ready to export to Zotero, BibTeX or a spreadsheet. Free, no account.</p>
+  <div class="ask br">
+    <form id="ctr-form" role="search">
+      <div class="q">
+        <input type="search" id="ctr-q" name="q" aria-label="Research question" placeholder="e.g. Does creatine improve memory?" autocomplete="off" required>
+        <button class="pri" type="submit" id="ctr-go">Find papers</button>
+      </div>
+      <div class="opts">
+        <select id="ctr-year" aria-label="Published since"><option value="">Any year</option><option value="2020">Since 2020</option><option value="2015" selected>Since 2015</option><option value="2010">Since 2010</option></select>
+        <select id="ctr-type" aria-label="Study type"><option value="">All studies</option><option value="review">Reviews and meta-analyses</option><option value="trial">Trials</option></select>
+        <select id="ctr-sort" aria-label="Sort"><option value="rel">Most relevant</option><option value="cited">Most cited</option><option value="new">Newest</option></select>
+        <label><input type="checkbox" id="ctr-oa"> Free full text only</label>
+      </div>
+    </form>
+    <div class="tries" id="ctr-tries">
+      <button type="button">Does creatine improve memory?</button>
+      <button type="button">Do cold water plunges reduce muscle soreness?</button>
+      <button type="button">Does blue light at night hurt sleep?</button>
+      <button type="button">Is intermittent fasting better than calorie restriction for weight loss?</button>
+    </div>
+  </div>
+</div></header>
+<main><div class="wrap">
+  <div id="ctr-out" aria-live="polite"><div class="msg"><em>Your evidence table appears here.</em>Type a question in plain English, or tap one of the examples.</div></div>
+
+  <h2>This free finder vs Elicit</h2>
+  <p class="sub">Elicit is an excellent AI research assistant. Here's where a free, no-account tool is enough, and where Elicit earns its price. Elicit plans checked December 2026.</p>
+  <div class="panel vswrap">
+    <table class="vs">
+      <thead><tr><th></th><th class="us">This finder</th><th>Elicit Basic (free)</th><th>Elicit Plus and up</th></tr></thead>
+      <tbody>
+        <tr><th>Price</th><td class="y">Free, no account</td><td>Free, account needed</td><td>From about $11 a month</td></tr>
+        <tr><th>Papers searched</th><td class="y">250M+ (OpenAlex)</td><td>138M+</td><td>138M+, plus clinical trials</td></tr>
+        <tr><th>Key finding per paper</th><td class="y">Yes, quoted word for word</td><td>Yes, AI summary</td><td>Yes, AI summary</td></tr>
+        <tr><th>Study type and sample size columns</th><td class="y">Yes, read from the abstract</td><td class="n">Limited</td><td>Yes, plus custom AI columns</td></tr>
+        <tr><th>Export to CSV, RIS, BibTeX</th><td class="y">Yes</td><td class="n">No</td><td>Yes</td></tr>
+        <tr><th>Chat with full-text papers</th><td class="n">No</td><td>Yes</td><td>Yes</td></tr>
+        <tr><th>AI research reports, systematic reviews</th><td class="n">No</td><td>Limited</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="panel br verdict">
+    <p>Use this to scan the evidence fast and export a reading list. Use Elicit when you need AI to read the full papers, answer across them and build a systematic review.</p>
+    <div class="cta"><a class="pri" href="/elicit-review/">Read our Elicit review</a><a class="sec" href="/tools/">More free tools</a></div>
+  </div>
+
+  <h2>How it works</h2>
+  <div class="how">
+    <div class="panel"><span class="n">01</span><p>Your question goes from your browser to OpenAlex, a free open index of scholarly work. We don't see or store it.</p></div>
+    <div class="panel"><span class="n">02</span><p>Your browser scores each sentence of every abstract against your question and picks the one that reports a result.</p></div>
+    <div class="panel"><span class="n">03</span><p>Study type and sample size are read from the abstract. Open the paper, or export the whole table.</p></div>
+  </div>
+
+  <h2>Questions</h2>
+  <div class="faq">
+    <details><summary>Where do the papers come from?</summary><p>From OpenAlex, a free and open index of more than 250 million scholarly works run by the nonprofit OurResearch. It covers journals, preprints, conference papers and books across every field.</p></details>
+    <details><summary>How is the key finding picked?</summary><p>Your browser scores every sentence of each abstract for how well it matches your question and whether it reports a result, then shows the best one word for word. Nothing is rewritten or made up, so the quote is always the authors' own words. Always read the full paper before you rely on it.</p></details>
+    <details><summary>How does it compare with Elicit?</summary><p>Elicit uses AI to summarise papers, answer questions across them and extract custom columns, and its free plan is generous for searching. This finder needs no account, quotes the authors directly instead of summarising, and exports to CSV, RIS and BibTeX for free, which Elicit keeps for paid plans.</p></details>
+    <details><summary>Is the sample size always right?</summary><p>No. It is read from the abstract with simple patterns such as n = 120 or 120 participants. Abstracts that don't state a number show a dash, and pooled reviews may show the total across studies. Check the paper for the exact figure.</p></details>
+    <details><summary>Can I export the results to Zotero or EndNote?</summary><p>Yes. Download RIS for Zotero, EndNote and Mendeley, BibTeX for LaTeX, or CSV for Excel and Google Sheets. The export includes the key finding, study type and sample size columns.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, with no account. Searches go straight from your browser to OpenAlex's free public API, so there is a fair-use cap of roughly 100 searches a day per connection.</p></details>
+  </div>
+  <p class="foot">Paper data: <a href="https://openalex.org/">OpenAlex</a> (CC0). Elicit is a trademark of Elicit Research, PBC. ComputerTech is not affiliated with Elicit.</p>
+</div></main>
+</div>
+<script>
+(() => {
+const API = window.CT_OPENALEX || 'https://api.openalex.org/works';
+const $ = (id) => document.getElementById('ctr-' + id);
+const out = $('out');
+let rows = [], lastQ = '';
+
+const STOP = new Set('a an and are as at be been being but by can could did do does doing for from had has have how i if in into is it its may might more most of on or should than that the their them then there these they this to was were what when where which who why will with would you your vs versus effect effects affect impact better worse good bad'.split(' '));
+const RESULT = /\b(found|find|finds|showed|shows|show|demonstrated|suggest|suggests|suggested|indicate|indicates|indicated|associated|significant(ly)?|improv\w*|reduc\w*|increas\w*|decreas\w*|no (significant )?(difference|effect)|conclu\w*|results?|evidence|effective|benefit\w*)\b/i;
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const stem = (w) => w.toLowerCase().replace(/(ing|ed|es|s)$/, '').replace(/[^a-z0-9]/g, '');
+const terms = (q) => [...new Set((q.toLowerCase().match(/[a-z0-9-]+/g) || []).filter((w) => !STOP.has(w) && w.length > 2).map(stem))].filter(Boolean);
+
+function abstractOf(inv) {
+  if (!inv) return '';
+  const words = [];
+  for (const [w, pos] of Object.entries(inv)) for (const p of pos) words[p] = w;
+  return words.filter((w) => w !== undefined).join(' ').replace(/\s+([.,;:!?)])/g, '$1').replace(/^(abstract|background|summary)[:.\s]+/i, '').trim();
+}
+const sentences = (t) => (t.match(/[^.!?]+(?:[.!?](?!\d)|$)+/g) || [t]).map((s) => s.trim()).filter((s) => s.length > 25);
+
+function keyFinding(abs, qt) {
+  const ss = sentences(abs); if (!ss.length) return { s: '', score: 0 };
+  let best = { s: ss[ss.length - 1], score: -1 };
+  ss.forEach((s, i) => {
+    const ws = new Set((s.toLowerCase().match(/[a-z0-9-]+/g) || []).map(stem));
+    let sc = qt.reduce((a, t) => a + (ws.has(t) ? 2 : 0), 0);
+    if (RESULT.test(s)) sc += 2.5;
+    if (/^(conclusions?|results?|findings?)\b/i.test(s)) sc += 1.5;
+    if (/\b(aim|objective|purpose)s?\b.*\b(was|were|is|of this)\b|^(we|this study) (aimed|sought|investigat)/i.test(s)) sc -= 3;
+    sc += (i / ss.length) * 1.5;
+    if (s.length > 420) sc -= 1;
+    if (sc > best.score) best = { s, score: sc };
+  });
+  return best;
+}
+function highlight(s, qt) {
+  return esc(s).replace(/[A-Za-z0-9-]+/g, (w) => qt.includes(stem(w)) ? '<mark>' + w + '</mark>' : w);
+}
+function studyType(w, abs) {
+  const t = (w.title + ' ' + abs).toLowerCase();
+  if (/meta-?analys/.test(t)) return ['Meta-analysis', 'hi'];
+  if (/systematic review|umbrella review/.test(t)) return ['Systematic review', 'hi'];
+  if (/randomi[sz]ed|placebo-controlled|\brct\b/.test(t)) return ['Randomized trial', 'hi'];
+  if (/\btrial\b/.test(t)) return ['Trial', 'mid'];
+  if (/\b(mice|mouse|rats?|murine|zebrafish|in vitro|cell lines?)\b/.test(t)) return ['Animal or lab', ''];
+  if (/cohort|longitudinal|prospective/.test(t)) return ['Cohort study', 'mid'];
+  if (/cross-sectional|survey|questionnaire/.test(t)) return ['Cross-sectional', ''];
+  if (/case-control/.test(t)) return ['Case-control', ''];
+  if (w.type === 'review' || /\breview\b/.test(t)) return ['Review', 'mid'];
+  if (/case report/.test(t)) return ['Case report', ''];
+  return ['Other', ''];
+}
+function sampleSize(abs) {
+  const ns = [];
+  const add = (v) => { const n = parseInt(v.replace(/[,\s]/g, ''), 10); if (n >= 5 && n < 5e7) ns.push(n); };
+  for (const m of abs.matchAll(/\b[nN]\s*=\s*(\d{1,3}(?:[,\s]\d{3})+|\d+)/g)) add(m[1]);
+  for (const m of abs.matchAll(/(\d{1,3}(?:,\d{3})+|\d{2,})\s+(?:healthy\s+|adult\s+|older\s+|young\s+|eligible\s+|male\s+|female\s+)?(participants|patients|subjects|adults|children|adolescents|women|men|individuals|volunteers|students|athletes|people|persons|respondents|infants|veterans)/gi)) add(m[1]);
+  return ns.length ? Math.max(...ns) : null;
+}
+
+function buildUrl(q) {
+  const f = ['has_abstract:true'];
+  const y = $('year').value; if (y) f.push('from_publication_date:' + y + '-01-01');
+  if ($('oa').checked) f.push('is_oa:true');
+  const type = $('type').value;
+  // Send the meaningful words only: OpenAlex ranks better on 'creatine memory' than on 'Does creatine improve memory?'.
+  let search = (q.match(/[\p{L}\p{N}-]+/gu) || []).filter((w) => !STOP.has(w.toLowerCase())).join(' ') || q;
+  if (type === 'review') f.push('type:review');
+  if (type === 'trial') search = q + ' trial';
+  const sort = { cited: '&sort=cited_by_count:desc', new: '&sort=publication_date:desc' }[$('sort').value] || '';
+  const sel = 'id,doi,title,display_name,publication_year,cited_by_count,authorships,primary_location,open_access,best_oa_location,abstract_inverted_index,type,biblio';
+  return API + '?search=' + encodeURIComponent(search) + '&filter=' + f.join(',') + '&per-page=50' + sort + '&select=' + sel;
+}
+
+function toRow(w, qt) {
+  const abs = abstractOf(w.abstract_inverted_index);
+  const kf = keyFinding(abs, qt);
+  const auth = (w.authorships || []).map((a) => a.author && a.author.display_name).filter(Boolean);
+  const src = w.primary_location && w.primary_location.source;
+  const pdf = (w.best_oa_location && (w.best_oa_location.pdf_url || w.best_oa_location.landing_page_url)) || (w.open_access && w.open_access.oa_url) || '';
+  const [st, stc] = studyType({ title: w.title || w.display_name || '', type: w.type }, abs);
+  return {
+    title: (w.title || w.display_name || 'Untitled').replace(/<[^>]+>/g, ''), year: w.publication_year || '', cites: w.cited_by_count || 0,
+    authors: auth, venue: (src && src.display_name) || '', doi: w.doi || '', link: w.doi || (w.primary_location && w.primary_location.landing_page_url) || w.id,
+    pdf, abs, finding: kf.s, score: kf.score, type: st, typeCls: stc, n: sampleSize(abs), id: w.id,
+    volume: w.biblio && w.biblio.volume, issue: w.biblio && w.biblio.issue, fp: w.biblio && w.biblio.first_page, lp: w.biblio && w.biblio.last_page
+  };
+}
+
+const authShort = (a) => a.length ? (a[0] + (a.length > 2 ? ' et al.' : a.length === 2 ? ' and ' + a[1] : '')) : 'Unknown authors';
+
+function render(qt) {
+  if (!rows.length) { out.innerHTML = '<div class="msg"><em>No papers with abstracts matched.</em>Try fewer or simpler words, or widen the year range.</div>'; return; }
+  const types = {}; rows.forEach((r) => { types[r.type] = (types[r.type] || 0) + 1; });
+  const strong = (types['Meta-analysis'] || 0) + (types['Systematic review'] || 0) + (types['Randomized trial'] || 0);
+  const years = rows.map((r) => r.year).filter(Boolean);
+  let h = '<div class="sumbar"><span class="big">' + rows.length + '</span><span class="st">papers for <b>' + esc(lastQ) + '</b></span>'
+    + '<span class="st"><b>' + strong + '</b> high-evidence studies (reviews, meta-analyses, randomized trials)</span>'
+    + (years.length ? '<span class="st">published <b>' + Math.min(...years) + '–' + Math.max(...years) + '</b></span>' : '')
+    + '<span class="sp"></span><span class="exp"><button type="button" data-x="csv">CSV</button><button type="button" data-x="ris">RIS (Zotero)</button><button type="button" data-x="bib">BibTeX</button></span></div>';
+  h += '<div class="tablewrap"><table class="res"><thead><tr><th style="width:30%">Paper</th><th>Key finding (authors\' words)</th><th>Study type</th><th>Sample</th><th>Links</th></tr></thead><tbody>';
+  rows.forEach((r) => {
+    h += '<tr><td><a class="t" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a><div class="meta">' + esc(authShort(r.authors)) + ' · ' + esc(r.year) + (r.venue ? ' · ' + esc(r.venue) : '') + ' · ' + r.cites.toLocaleString() + ' citations</div></td>'
+      + '<td class="find">' + (r.finding ? highlight(r.finding, qt) : '<span style="color:var(--mut)">No abstract text</span>') + '<details><summary>Full abstract</summary><p>' + esc(r.abs) + '</p></details></td>'
+      + '<td><span class="tag ' + r.typeCls + '">' + esc(r.type) + '</span></td>'
+      + '<td>' + (r.n ? '<span class="num">' + r.n.toLocaleString() + '</span>' : '<span style="color:var(--mut)">–</span>') + '</td>'
+      + '<td><div class="lk"><a href="' + esc(r.link) + '" target="_blank" rel="noopener">Paper</a>' + (r.pdf ? '<a href="' + esc(r.pdf) + '" target="_blank" rel="noopener">Free full text</a>' : '') + '</div></td></tr>';
+  });
+  h += '</tbody></table></div><div class="cards">';
+  rows.forEach((r) => {
+    h += '<article class="card"><a class="t" href="' + esc(r.link) + '" target="_blank" rel="noopener">' + esc(r.title) + '</a><div class="meta">' + esc(authShort(r.authors)) + ' · ' + esc(r.year) + ' · ' + r.cites.toLocaleString() + ' citations</div>'
+      + '<div class="find">' + (r.finding ? highlight(r.finding, qt) : '') + '</div>'
+      + '<div class="row"><span class="tag ' + r.typeCls + '">' + esc(r.type) + '</span>' + (r.n ? '<span>n = <b>' + r.n.toLocaleString() + '</b></span>' : '') + (r.pdf ? '<a href="' + esc(r.pdf) + '" target="_blank" rel="noopener">Free full text</a>' : '') + '</div></article>';
+  });
+  h += '</div>';
+  out.innerHTML = h;
+  out.querySelectorAll('[data-x]').forEach((b) => b.addEventListener('click', () => exportAs(b.dataset.x)));
+}
+
+function download(name, text, type) {
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+const slug = () => (lastQ.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'papers');
+function exportAs(kind) {
+  if (kind === 'csv') {
+    const q = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+    const lines = [['Title', 'Authors', 'Year', 'Venue', 'Citations', 'Study type', 'Sample size', 'Key finding', 'DOI', 'Free full text'].map(q).join(',')];
+    rows.forEach((r) => lines.push([r.title, r.authors.join('; '), r.year, r.venue, r.cites, r.type, r.n || '', r.finding, r.doi, r.pdf].map(q).join(',')));
+    download(slug() + '.csv', '\ufeff' + lines.join('\r\n'), 'text/csv');
+  } else if (kind === 'ris') {
+    const t = rows.map((r) => ['TY  - JOUR', 'TI  - ' + r.title, ...r.authors.map((a) => 'AU  - ' + a), r.year && 'PY  - ' + r.year, r.venue && 'JO  - ' + r.venue,
+      r.volume && 'VL  - ' + r.volume, r.issue && 'IS  - ' + r.issue, r.fp && 'SP  - ' + r.fp, r.lp && 'EP  - ' + r.lp,
+      r.doi && 'DO  - ' + r.doi.replace('https://doi.org/', ''), 'UR  - ' + r.link, r.abs && 'AB  - ' + r.abs, 'N1  - Key finding: ' + r.finding + ' | Study type: ' + r.type + (r.n ? ' | n = ' + r.n : ''), 'ER  - '].filter(Boolean).join('\r\n'));
+    download(slug() + '.ris', t.join('\r\n\r\n') + '\r\n', 'application/x-research-info-systems');
+  } else {
+    const used = {};
+    const t = rows.map((r) => {
+      let key = ((r.authors[0] || 'anon').split(/\s+/).pop().toLowerCase().replace(/[^a-z]/g, '') || 'anon') + (r.year || '');
+      used[key] = (used[key] || 0) + 1; if (used[key] > 1) key += String.fromCharCode(96 + used[key]);
+      const f = (k, v) => v ? '  ' + k + ' = {' + String(v).replace(/[{}]/g, '') + '},\n' : '';
+      return '@article{' + key + ',\n' + f('title', r.title) + f('author', r.authors.join(' and ')) + f('year', r.year) + f('journal', r.venue) + f('volume', r.volume) + f('number', r.issue)
+        + f('pages', r.fp && (r.fp + (r.lp ? '--' + r.lp : ''))) + f('doi', r.doi && r.doi.replace('https://doi.org/', '')) + f('url', r.link) + f('note', 'Key finding: ' + r.finding) + '}';
+    });
+    download(slug() + '.bib', t.join('\n\n') + '\n', 'application/x-bibtex');
+  }
+}
+
+async function run(q) {
+  q = q.trim(); if (!q) return;
+  lastQ = q; const qt = terms(q);
+  $('go').disabled = true; $('go').textContent = 'Searching…';
+  out.innerHTML = '<div class="msg"><em>Reading abstracts…</em>Searching 250 million papers for “' + esc(q) + '”.</div>';
+  try {
+    let url = buildUrl(q);
+    let res = await fetch(url);
+    if (res.status === 429) throw new Error('busy');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    let data = await res.json();
+    // A long natural-language question can match nothing; retry with just its key terms.
+    if (!data.results.length && qt.length > 1) { res = await fetch(buildUrl(qt.join(' '))); if (res.ok) data = await res.json(); }
+    rows = data.results.map((w) => toRow(w, qt));
+    if ($('type').value === 'trial') rows = rows.filter((r) => /trial/i.test(r.type)).concat(rows.filter((r) => !/trial/i.test(r.type)));
+    render(qt);
+    try { history.replaceState(null, '', '?q=' + encodeURIComponent(q)); } catch (e) {}
+  } catch (e) {
+    out.innerHTML = '<div class="msg err">' + (e.message === 'busy' ? 'The paper index is busy or your daily free searches are used up. Try again in a minute.' : 'Could not reach the paper index. Check your connection and try again.') + '</div>';
+  } finally { $('go').disabled = false; $('go').textContent = 'Find papers'; }
+}
+
+$('form').addEventListener('submit', (e) => { e.preventDefault(); run($('q').value); });
+$('tries').querySelectorAll('button').forEach((b) => b.addEventListener('click', () => { $('q').value = b.textContent; run(b.textContent); }));
+const initQ = new URLSearchParams(location.search).get('q');
+if (initQ) { $('q').value = initQ; run(initQ); }
+window.__ctr = { terms, keyFinding, sampleSize, studyType, abstractOf };
+})();
+</script>
+</body>
+</html>
