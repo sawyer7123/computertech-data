@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T15:12:14.764Z",
+ "updated": "2026-12-20T15:27:27.631Z",
  "note": "Curated deprecation list. Entries were seeded from provider deprecation pages as remembered by the build; each has a source URL and confidence. Refreshed daily against OpenRouter; new announced retirements land in lifecycle-candidates.json for review.",
  "models": [
   {
@@ -171,7 +171,8 @@
     "gemini hydrogen"
    ],
    "confidence": "medium",
-   "lastVerified": "2026-12-20"
+   "lastVerified": "2026-12-20",
+   "listed": true
   }
  ]
 }
