@@ -27,6 +27,9 @@ jobs:
       - name: Refresh model data
         run: python refresh_models.py
 
+      - name: Save today's dated snapshot
+        run: python scripts/snapshot_models.py
+
       - name: Commit updated data
         run: |
           git config user.name "github-actions[bot]"
