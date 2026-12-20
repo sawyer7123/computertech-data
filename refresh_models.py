@@ -201,8 +201,8 @@ def new_model_entry(om: dict[str, Any], today_iso: str) -> dict[str, Any] | None
         return None
     arch = om.get("architecture") if isinstance(om.get("architecture"), dict) else {}
     outs = arch.get("output_modalities") or []
-    if outs and "text" not in outs:
-        return None  # image, audio or video generators
+    if (outs and "text" not in outs) or any(o in outs for o in ("image", "audio", "video")):
+        return None  # image, audio or video generators (some list text output too)
     pricing = om.get("pricing") if isinstance(om.get("pricing"), dict) else {}
     p_in, p_out = parse_price_per_m(pricing.get("prompt")), parse_price_per_m(pricing.get("completion"))
     if not p_in or not p_out:

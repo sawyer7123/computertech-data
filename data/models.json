@@ -1256,36 +1256,6 @@
       "auto": true
     },
     {
-      "id": "gemini-nano-banana-3",
-      "name": "Nano Banana 3",
-      "lab": "Google",
-      "open": false,
-      "released": "2026-12-08",
-      "context": 131072,
-      "maxOutput": 65536,
-      "priceIn": 1.5,
-      "priceOut": 7.5,
-      "modalities": [
-        "image",
-        "text"
-      ],
-      "reasoning": true,
-      "bench": {
-        "aaIndex": null,
-        "gpqa": null,
-        "hle": null,
-        "swe": null,
-        "arena": null
-      },
-      "notes": "Added automatically from OpenRouter on 2026-12-20. Quality score pending.",
-      "sources": [
-        "https://openrouter.ai/google/gemini-nano-banana-3"
-      ],
-      "openrouter": "google/gemini-nano-banana-3",
-      "uses": [],
-      "auto": true
-    },
-    {
       "id": "gpt-6-3-astra",
       "name": "GPT-6.3 Astra",
       "lab": "OpenAI",
@@ -1427,16 +1397,6 @@
       "summary": "$0.02 in / $0.15 out per 1M tokens, 1.04858M context",
       "model": "qwen4-35b-a3b",
       "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-20",
-      "lab": "Google",
-      "type": "new_model",
-      "title": "New model: Nano Banana 3",
-      "summary": "$1.5 in / $7.5 out per 1M tokens, 131K context",
-      "model": "gemini-nano-banana-3",
-      "url": "https://openrouter.ai/google/gemini-nano-banana-3",
       "auto": true
     },
     {
