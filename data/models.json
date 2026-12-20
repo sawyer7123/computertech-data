@@ -982,7 +982,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 4,
+        "aaIndex": null,
         "gpqa": 84.3,
         "hle": 19.5,
         "swe": null,
@@ -1015,7 +1015,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 4,
+        "aaIndex": null,
         "gpqa": 80.1,
         "hle": 14.9,
         "swe": 62.4,
