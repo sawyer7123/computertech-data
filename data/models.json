@@ -283,6 +283,40 @@
       ]
     },
     {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "lab": "Google",
+      "open": false,
+      "released": "2026-12-18",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Replaces Gemini 4 Hydrogen at the same price (launched about Dec 18 2026). Benchmarks pending.",
+      "sources": [
+        "https://letsdatascience.com/news/google-releases-gemini-helium-to-replace-hydrogen-at-same-pr-a8b180f1",
+        "https://openrouter.ai/google/gemini-helium"
+      ],
+      "openrouter": "google/gemini-helium",
+      "uses": [
+        "chat"
+      ]
+    },
+    {
       "id": "gemini-4-hydrogen",
       "name": "Gemini 4 Hydrogen",
       "lab": "Google",
@@ -306,7 +340,7 @@
         "swe": null,
         "arena": null
       },
-      "notes": "Fast mid-tier multimodal model adapted from Carbon for low-hallucination multi-agent workflows and coding",
+      "notes": "Being replaced by Gemini Helium (same price, Dec 2026). Fast mid-tier multimodal model adapted from Carbon for low-hallucination multi-agent workflows and coding",
       "sources": [
         "https://blog.google/technology/ai/",
         "https://ai.google.dev/pricing",
@@ -650,9 +684,10 @@
       "notes": "Ultra-cheap multimodal reasoning and agentic coding model; hosted via DeepInfra",
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-        "https://artificialanalysis.ai/leaderboards/models"
+        "https://artificialanalysis.ai/leaderboards/models",
+        "https://thenextweb.com/news/deepseek-significant-api-price-increase"
       ],
-      "openrouter": "deepseek/deepseek-v4.1-flash",
+      "openrouter": "deepseek/deepseek-v4.1-flash-1214",
       "uses": [
         "chat"
       ]
