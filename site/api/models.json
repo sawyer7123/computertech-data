@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -283,6 +283,40 @@
       ]
     },
     {
+      "id": "gemini-helium",
+      "name": "Gemini Helium",
+      "lab": "Google",
+      "open": false,
+      "released": "2026-12-18",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Replaces Gemini 4 Hydrogen at the same price (launched about Dec 18 2026). Benchmarks pending.",
+      "sources": [
+        "https://letsdatascience.com/news/google-releases-gemini-helium-to-replace-hydrogen-at-same-pr-a8b180f1",
+        "https://openrouter.ai/google/gemini-helium"
+      ],
+      "openrouter": "google/gemini-helium",
+      "uses": [
+        "chat"
+      ]
+    },
+    {
       "id": "gemini-4-hydrogen",
       "name": "Gemini 4 Hydrogen",
       "lab": "Google",
@@ -306,7 +340,7 @@
         "swe": null,
         "arena": null
       },
-      "notes": "Fast mid-tier multimodal model adapted from Carbon for low-hallucination multi-agent workflows and coding",
+      "notes": "Being replaced by Gemini Helium (same price, Dec 2026). Fast mid-tier multimodal model adapted from Carbon for low-hallucination multi-agent workflows and coding",
       "sources": [
         "https://blog.google/technology/ai/",
         "https://ai.google.dev/pricing",
@@ -566,8 +600,8 @@
       "released": "2026-12-01",
       "context": 1048576,
       "maxOutput": 131072,
-      "priceIn": 0.78,
-      "priceOut": 2.34,
+      "priceIn": 1.0,
+      "priceOut": 3.0,
       "modalities": [
         "text"
       ],
@@ -633,8 +667,8 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.05,
-      "priceOut": 0.48,
+      "priceIn": 0.034,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image"
@@ -650,9 +684,10 @@
       "notes": "Ultra-cheap multimodal reasoning and agentic coding model; hosted via DeepInfra",
       "sources": [
         "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-        "https://artificialanalysis.ai/leaderboards/models"
+        "https://artificialanalysis.ai/leaderboards/models",
+        "https://thenextweb.com/news/deepseek-significant-api-price-increase"
       ],
-      "openrouter": "deepseek/deepseek-v4.1-flash",
+      "openrouter": "deepseek/deepseek-v4.1-flash-1214",
       "uses": [
         "chat"
       ]
@@ -1098,6 +1133,26 @@
   ],
   "news": [
     {
+      "date": "2026-12-20",
+      "lab": "Amazon",
+      "type": "price",
+      "title": "Amazon Ergo price increase",
+      "summary": "Input $0.78 -> $1/1M (+28.2%); Output $2.34 -> $3/1M (+28.2%)",
+      "model": "amazon-ergo",
+      "url": "https://openrouter.ai/amazon/ergo-1.0",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash pricing updated",
+      "summary": "Input $0.05 -> $0.034/1M (-32.0%); Output $0.48 -> $0.6/1M (+25.0%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "auto": true
+    },
+    {
       "date": "2026-12-19",
       "lab": "MiniMax",
       "type": "price",
@@ -1469,24 +1524,6 @@
       "summary": "Alibaba Cloud launched the production release of its flagship Qwen4-Max foundation model via Model Studio and the QwenCloud API, following its November 11 preview.",
       "model": "Qwen4-Max",
       "url": "https://qwenlm.github.io/blog/"
-    },
-    {
-      "date": "2026-11-10",
-      "lab": "Google",
-      "type": "release",
-      "title": "Google releases deep-reasoning Gemini 4 Carbon",
-      "summary": "Google launched Gemini 4 Carbon, a heavy-duty frontier reasoning model engineered for long-horizon coding, open-ended scientific research, and advanced cybersecurity vulnerability detection and patching.",
-      "model": "Gemini 4 Carbon",
-      "url": "https://blog.google/technology/ai/"
-    },
-    {
-      "date": "2026-11-09",
-      "lab": "Anthropic",
-      "type": "release",
-      "title": "Anthropic releases Claude Fable 5.2",
-      "summary": "Anthropic launched Claude Fable 5.2, a 1M-context frontier model at $8/$40 per million tokens. It now tops the Artificial Analysis index.",
-      "model": "Claude Fable 5.2 and Mythos 5.2",
-      "url": "https://www.anthropic.com/news"
     }
   ],
   "media": {

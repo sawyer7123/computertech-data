@@ -158,6 +158,20 @@
    "aliases": [],
    "confidence": "medium",
    "lastVerified": "2026-12-03"
+  },
+  {
+   "id": "gemini-4-hydrogen",
+   "provider": "Google",
+   "status": "deprecated",
+   "shutdownDate": null,
+   "replacement": "gemini-helium (same price: $1.50 in / $7.50 out per 1M)",
+   "source": "https://letsdatascience.com/news/google-releases-gemini-helium-to-replace-hydrogen-at-same-pr-a8b180f1",
+   "openrouterId": "google/gemini-4-hydrogen",
+   "aliases": [
+    "gemini hydrogen"
+   ],
+   "confidence": "medium",
+   "lastVerified": "2026-12-20"
   }
  ]
 }

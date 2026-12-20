@@ -1,13 +1,13 @@
 {
- "updated": "2026-12-19T15:08:17Z",
+ "updated": "2026-12-20T15:25:02Z",
  "entries": {
   "anthropic": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 114,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 106,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -110,16 +110,22 @@
      "code": 401,
      "ok": true,
      "ms": 114
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 106
     }
    ]
   },
   "openai": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 133,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 109,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -222,16 +228,22 @@
      "code": 401,
      "ok": true,
      "ms": 133
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 109
     }
    ]
   },
   "gemini": {
    "status": "up",
    "httpCode": 403,
-   "latencyMs": 56,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 92,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -334,16 +346,22 @@
      "code": 403,
      "ok": true,
      "ms": 56
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 403,
+     "ok": true,
+     "ms": 92
     }
    ]
   },
   "mistral": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 214,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 219,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -446,16 +464,22 @@
      "code": 401,
      "ok": true,
      "ms": 214
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 219
     }
    ]
   },
   "groq": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 67,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 191,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -558,16 +582,22 @@
      "code": 401,
      "ok": true,
      "ms": 67
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 191
     }
    ]
   },
   "openrouter": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 46,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 67,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -670,16 +700,22 @@
      "code": 200,
      "ok": true,
      "ms": 46
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 67
     }
    ]
   },
   "together": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 70,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 356,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -782,16 +818,22 @@
      "code": 401,
      "ok": true,
      "ms": 70
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 356
     }
    ]
   },
   "deepseek": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 361,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 532,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -894,16 +936,22 @@
      "code": 401,
      "ok": true,
      "ms": 361
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 532
     }
    ]
   },
   "xai": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 125,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 130,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1006,16 +1054,22 @@
      "code": 401,
      "ok": true,
      "ms": 125
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 130
     }
    ]
   },
   "perplexity": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 136,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 180,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1118,16 +1172,22 @@
      "code": 401,
      "ok": true,
      "ms": 136
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 180
     }
    ]
   },
   "cohere": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 142,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 315,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1230,16 +1290,22 @@
      "code": 401,
      "ok": true,
      "ms": 142
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 315
     }
    ]
   },
   "fireworks": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 53,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 92,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1342,16 +1408,22 @@
      "code": 401,
      "ok": true,
      "ms": 53
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 92
     }
    ]
   },
   "replicate": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 51,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 182,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1454,16 +1526,22 @@
      "code": 401,
      "ok": true,
      "ms": 51
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 182
     }
    ]
   },
   "huggingface": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 161,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 117,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1566,16 +1644,22 @@
      "code": 200,
      "ok": true,
      "ms": 161
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 117
     }
    ]
   },
   "elevenlabs": {
    "status": "up",
    "httpCode": 404,
-   "latencyMs": 149,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 124,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1678,16 +1762,22 @@
      "code": 404,
      "ok": true,
      "ms": 149
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 404,
+     "ok": true,
+     "ms": 124
     }
    ]
   },
   "github-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 277,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 184,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1790,16 +1880,22 @@
      "code": 401,
      "ok": true,
      "ms": 277
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 184
     }
    ]
   },
   "notion-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 36,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 57,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -1902,16 +1998,22 @@
      "code": 401,
      "ok": true,
      "ms": 36
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 57
     }
    ]
   },
   "linear-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 75,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 62,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2014,16 +2116,22 @@
      "code": 401,
      "ok": true,
      "ms": 75
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 62
     }
    ]
   },
   "sentry-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 130,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 167,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2126,16 +2234,22 @@
      "code": 401,
      "ok": true,
      "ms": 130
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 167
     }
    ]
   },
   "stripe-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 86,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 217,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2238,16 +2352,22 @@
      "code": 401,
      "ok": true,
      "ms": 86
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 217
     }
    ]
   },
   "cloudflare-docs-mcp": {
    "status": "up",
    "httpCode": 405,
-   "latencyMs": 35,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 55,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2350,16 +2470,22 @@
      "code": 405,
      "ok": true,
      "ms": 35
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 405,
+     "ok": true,
+     "ms": 55
     }
    ]
   },
   "atlassian-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 87,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 92,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2462,16 +2588,22 @@
      "code": 401,
      "ok": true,
      "ms": 87
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 92
     }
    ]
   },
   "context7-mcp": {
    "status": "up",
    "httpCode": 405,
-   "latencyMs": 287,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 188,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2574,16 +2706,22 @@
      "code": 405,
      "ok": true,
      "ms": 287
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 405,
+     "ok": true,
+     "ms": 188
     }
    ]
   },
   "asana-mcp": {
    "status": "up",
    "httpCode": 410,
-   "latencyMs": 293,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 153,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2686,16 +2824,22 @@
      "code": 410,
      "ok": true,
      "ms": 293
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 410,
+     "ok": true,
+     "ms": 153
     }
    ]
   },
   "paypal-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 201,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 80,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2798,16 +2942,22 @@
      "code": 401,
      "ok": true,
      "ms": 201
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 80
     }
    ]
   },
   "canva-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 39,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 59,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -2910,16 +3060,22 @@
      "code": 401,
      "ok": true,
      "ms": 39
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 59
     }
    ]
   },
   "vercel-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 261,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 208,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3022,16 +3178,22 @@
      "code": 401,
      "ok": true,
      "ms": 261
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 208
     }
    ]
   },
   "supabase-mcp": {
    "status": "up",
    "httpCode": 401,
-   "latencyMs": 59,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 89,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3134,16 +3296,22 @@
      "code": 401,
      "ok": true,
      "ms": 59
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 401,
+     "ok": true,
+     "ms": 89
     }
    ]
   },
   "playwright-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 35,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 67,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3246,16 +3414,22 @@
      "code": 200,
      "ok": true,
      "ms": 35
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 67
     }
    ]
   },
   "filesystem-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 35,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 120,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3358,16 +3532,22 @@
      "code": 200,
      "ok": true,
      "ms": 35
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 120
     }
    ]
   },
   "computertech-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 85,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 166,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3470,16 +3650,22 @@
      "code": 200,
      "ok": true,
      "ms": 85
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 166
     }
    ]
   },
   "memory-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 39,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 214,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3582,16 +3768,22 @@
      "code": 200,
      "ok": true,
      "ms": 39
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 214
     }
    ]
   },
   "sequential-thinking-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 42,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 49,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3694,16 +3886,22 @@
      "code": 200,
      "ok": true,
      "ms": 42
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 49
     }
    ]
   },
   "firecrawl-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 31,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 119,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3806,16 +4004,22 @@
      "code": 200,
      "ok": true,
      "ms": 31
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 119
     }
    ]
   },
   "exa-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 27,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 115,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -3918,16 +4122,22 @@
      "code": 200,
      "ok": true,
      "ms": 27
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 115
     }
    ]
   },
   "tavily-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 30,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 102,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4030,16 +4240,22 @@
      "code": 200,
      "ok": true,
      "ms": 30
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 102
     }
    ]
   },
   "neon-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 93,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 199,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4142,16 +4358,22 @@
      "code": 200,
      "ok": true,
      "ms": 93
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 199
     }
    ]
   },
   "mongodb-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 31,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 36,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4254,16 +4476,22 @@
      "code": 200,
      "ok": true,
      "ms": 31
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 36
     }
    ]
   },
   "browserbase-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 221,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 248,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4366,16 +4594,22 @@
      "code": 200,
      "ok": true,
      "ms": 221
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 248
     }
    ]
   },
   "puppeteer-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 39,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 220,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4478,16 +4712,22 @@
      "code": 200,
      "ok": true,
      "ms": 39
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 220
     }
    ]
   },
   "chrome-devtools-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 33,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 40,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4590,16 +4830,22 @@
      "code": 200,
      "ok": true,
      "ms": 33
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 40
     }
    ]
   },
   "n8n-mcp": {
    "status": "up",
    "httpCode": 200,
-   "latencyMs": 28,
-   "lastChecked": "2026-12-19T15:08:17Z",
+   "latencyMs": 109,
+   "lastChecked": "2026-12-20T15:25:02Z",
    "uptimePct": 100.0,
-   "checks": 17,
+   "checks": 18,
    "history": [
     {
      "t": "2026-12-04T06:59:45Z",
@@ -4702,6 +4948,12 @@
      "code": 200,
      "ok": true,
      "ms": 28
+    },
+    {
+     "t": "2026-12-20T15:25:02Z",
+     "code": 200,
+     "ok": true,
+     "ms": 109
     }
    ]
   }
