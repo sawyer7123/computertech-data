@@ -350,11 +350,35 @@ def main() -> int:
         scores = json.loads(BENCH_OVERRIDES_PATH.read_text(encoding="utf-8")).get("scores", {})
         for model in models:
             sc = scores.get(model.get("id")) if isinstance(model, dict) else None
+            if isinstance(sc, dict) and "aaIndex" in sc and sc["aaIndex"] is None:
+                model.setdefault("bench", {})["aaIndex"] = None  # explicit clear: score was wrong or not on the current index
+                continue
             if isinstance(sc, dict) and isinstance(sc.get("aaIndex"), (int, float)):
                 bench = model.setdefault("bench", {})
                 bench["aaIndex"] = sc["aaIndex"]
                 if model.get("auto") and "Quality score pending" in str(model.get("notes", "")):
                     model["notes"] = model["notes"].replace(" Quality score pending.", "")
+
+    # Sanity check: flag quality scores that look wrong for the model's tier, hide them, and log them
+    # in data/quality-flags.json for the daily quality-score task to fix with a sourced number.
+    flags = []
+    scored = [m for m in models if isinstance(m, dict) and isinstance((m.get("bench") or {}).get("aaIndex"), (int, float))]
+    score_of = {id(m): m["bench"]["aaIndex"] for m in scored}  # read all scores before hiding any
+    for m in scored:
+        q = score_of[id(m)]
+        out = m.get("priceOut") or 0
+        peers = sorted(score_of[id(x)] for x in scored if x is not m and x.get("priceOut") and out and 0.33 <= x["priceOut"] / out <= 3)
+        median = peers[len(peers) // 2] if peers else None
+        reason = None
+        if q < 10:
+            reason = f"score {q} is below 10, lower than any current chat model"
+        elif median is not None and len(peers) >= 3 and abs(q - median) > 25:
+            reason = f"score {q} is {abs(q - median):.0f} points from the median ({median}) of models at a similar price"
+        if reason:
+            flags.append({"id": m["id"], "name": m.get("name"), "aaIndex": q, "reason": reason, "date": today_iso})
+            m["bench"]["aaIndex"] = None
+            print(f"Quality flag: {m['id']}: {reason}; hidden until a sourced score is added.")
+    write_json(Path("data/quality-flags.json"), {"updated": today_iso, "flags": flags})
 
     cutoff_ts = (now - timedelta(days=CANDIDATE_WINDOW_DAYS)).timestamp()
     candidates: list[dict[str, Any]] = []

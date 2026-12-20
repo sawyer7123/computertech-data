@@ -2,20 +2,92 @@
   "note": "Quality scores applied on every daily refresh, keyed by model id. Source of aaIndex: Artificial Analysis Intelligence Index (v5.1 since Dec 18 2026; scores fell ~3 points vs v5.0). Kept current by the daily quality-score routine.",
   "updated": "2026-12-20",
   "scores": {
-    "claude-fable-5-2": {"aaIndex": 62, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "gpt-6-3-astra": {"aaIndex": 61, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "gemini-4-neon": {"aaIndex": 59, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "gemini-helium": {"aaIndex": 55, "source": "https://artificialanalysis.ai/articles/gemini-helium", "index": "v5.1"},
-    "claude-opus-5-5": {"aaIndex": 55, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "gemini-4-carbon": {"aaIndex": 55, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "gpt-6-2-sol": {"aaIndex": 54, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "claude-sonnet-5-5": {"aaIndex": 52, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "gemini-4-hydrogen": {"aaIndex": 50, "source": "https://artificialanalysis.ai/articles/gemini-helium", "index": "v5.1"},
-    "gpt-6-1-terra": {"aaIndex": 47, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "kimi-k3-1-pro": {"aaIndex": 43, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "deepseek-v4-1-flash": {"aaIndex": 38, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "mistral-5-flash": {"aaIndex": 37, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "glm-5-4": {"aaIndex": 37, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"},
-    "amazon-ergo": {"aaIndex": 35, "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores", "index": "v5.1"}
+    "claude-fable-5-2": {
+      "aaIndex": 62,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gpt-6-3-astra": {
+      "aaIndex": 61,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gemini-4-neon": {
+      "aaIndex": 59,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gemini-helium": {
+      "aaIndex": 55,
+      "source": "https://artificialanalysis.ai/articles/gemini-helium",
+      "index": "v5.1"
+    },
+    "claude-opus-5-5": {
+      "aaIndex": 55,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gemini-4-carbon": {
+      "aaIndex": 55,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gpt-6-2-sol": {
+      "aaIndex": 54,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "claude-sonnet-5-5": {
+      "aaIndex": 52,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gemini-4-hydrogen": {
+      "aaIndex": 50,
+      "source": "https://artificialanalysis.ai/articles/gemini-helium",
+      "index": "v5.1"
+    },
+    "gpt-6-1-terra": {
+      "aaIndex": 47,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "kimi-k3-1-pro": {
+      "aaIndex": 43,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "deepseek-v4-1-flash": {
+      "aaIndex": 38,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "mistral-5-flash": {
+      "aaIndex": 37,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "glm-5-4": {
+      "aaIndex": 37,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "amazon-ergo": {
+      "aaIndex": 35,
+      "source": "https://pasqualepillitteri.it/en/news/44140/artificial-analysis-intelligence-index-v5-1-scores",
+      "index": "v5.1"
+    },
+    "gpt-oss-120b": {
+      "aaIndex": null,
+      "source": "https://artificialanalysis.ai/models/comparisons/gemma-4-31b-vs-gpt-oss-120b",
+      "index": "v5.1",
+      "note": "Old score 4 was wrong; AA shows no v5.1 score yet"
+    },
+    "gemma-4-31b": {
+      "aaIndex": null,
+      "source": "https://artificialanalysis.ai/models/comparisons/gemma-4-31b-vs-gpt-oss-120b",
+      "index": "v5.1",
+      "note": "Old score 4 was wrong; AA shows no v5.1 score yet"
+    }
   }
 }
