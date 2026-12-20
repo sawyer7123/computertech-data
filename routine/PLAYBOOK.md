@@ -4,7 +4,7 @@ Runs Monday and Thursday around 5:45 AM Mountain, in the project thread "Automat
 Plan (approved by Sawyer Dec 5 2026): https://claude.ai/artifact/TToyaShVhHkJ9BTaxVs8zv
 Goal: find things people are asking for that don't exist yet (tools, answers, fixes), make the best 2-3, and publish them.
 
-**Standing approval (Sawyer's green list, Dec 18 2026):** publish the picks without waiting for his reply. New URLs share a cap of 4 a week with ship day and comparison pages (check the week's count first; see the 10x plan). Update first; no news; only claims we can back, never invented test results. Back up before every change, keep bulk edits small and throttled (the Dec 18 outage came from unthrottled bulk edits), IndexNow every changed URL, and log each piece in /mnt/project-files/first-to-publish/history.json for the Monday scoreboard.
+**Approval rule (project rule, Dec 19 2026):** every new piece goes to Sawyer for a look and his OK BEFORE it is published, no exceptions. Send each draft with a preview and a one-tap OK; publish only after his yes. New URLs share a cap of 4 a week with ship day and comparison pages. Update first; no news; only claims we can back, never invented test results. Back up before every change, keep edits small and throttled, IndexNow every changed URL, and log each piece in /mnt/project-files/first-to-publish/history.json for the Monday scoreboard.
 
 ## 1. Gather (scripts do the heavy lifting; read only the top of each list)
 1. `data/opportunities.json` on main (daily scan, 4:30 AM MT): take items with status "new", top 25 by score, skip kind "discussion".
@@ -31,11 +31,12 @@ For each pick, spawn an Agent with model "sonnet" and give it: the signal links,
 Then Claude checks each draft against its sources and the 6-question quality gate in the plan, and fixes or drops it.
 Save drafts to `/mnt/project-files/first-to-publish/<YYYY-MM-DD>/` (one file per pick + `shortlist.md`).
 
-## 4. Publish
+## 4. Ask, then publish
+Post each draft in the project thread with a preview and a one-tap OK (decision card). Don't stack new drafts while earlier ones wait. After his yes, publish:
 Through the laptop (C:\Users\sawye\clawd, scripts/ct_api.py, WP App Password) via Remote Control. Back up each page first, update existing pages in place where possible, then ping IndexNow for every changed URL. Error-fixer and checker data: update wherever the live tool reads its data (check the page before editing).
 
 ## 5. Report
-Post one short note in the thread: what went live (links), what was skipped and why. Record each piece (date, URL, type, signals) in history.json under "published" for the Monday scoreboard. Don't ask for approval.
+Post one short note in the thread: what went live (links), what was skipped and why. Record each piece (date, URL, type, signals) in history.json under "published" for the Monday scoreboard.
 
 ## 6. Check-ins
 Each run also lists pieces published 7 and 30 days ago with their Bing/GSC impressions if available; at 30 days with zero impressions, suggest merging or updating. Review the whole routine Jan 4 2027.
