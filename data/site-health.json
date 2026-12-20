@@ -1,29 +1,16 @@
 {
- "updated": "2026-12-19T23:17:29Z",
+ "updated": "2026-12-20T10:48:33Z",
  "status": "alert",
  "problems": [
-  "/anthropic-claude-enterprise-agents-review-cowork-plugins-for-business-2026/ returns HTTP 503",
-  "/apple-siri-open-to-third-party-ai-2026/ returns HTTP 503",
-  "/best-ai-chatbots/ returns HTTP 503",
-  "/best-ai-productivity-tools/ returns HTTP 503",
-  "/best-ai-tools-for-youtubers/ returns HTTP 503",
-  "/best-ai-video-generators/ returns HTTP 503",
-  "/best-ai-writing-tools/ returns HTTP 503",
-  "/byword-review/ returns HTTP 503",
-  "/category/ai-agents/ returns HTTP 503",
-  "/category/ai-coding-tools/ returns HTTP 503",
-  "/category/ai-productivity-tools/ returns HTTP 503",
-  "/category/ai-seo-tools/ returns HTTP 503",
-  "/category/ai-video-tools/ returns HTTP 503",
   "robots.txt blocks the whole site (Disallow: /)"
  ],
  "warnings": [],
  "home": {
   "code": 200,
-  "ms": 328
+  "ms": 411
  },
  "certDaysLeft": 87,
- "pagesChecked": 64,
+ "pagesChecked": 62,
  "sitemapUrls": 122,
  "goLinks": {
   "/go/byword/": {
@@ -34,9 +21,17 @@
    "state": "ok",
    "dest": "https://pictory.ai/?ref=skynet81"
   },
+  "/go/scalenut/": {
+   "state": "ok",
+   "dest": "https://scalenut.com/?fpr=skynet67"
+  },
   "/go/synthesia/": {
    "state": "ok",
    "dest": "https://www.synthesia.io/?via=sawyer"
+  },
+  "/go/veena/": {
+   "state": "ok",
+   "dest": "https://www.veena.studio/"
   }
  },
  "history": [
@@ -48,6 +43,15 @@
    "problems": 14,
    "pagesChecked": 64,
    "goChecked": 3
+  },
+  {
+   "t": "2026-12-20T10:48:33Z",
+   "ok": false,
+   "homeCode": 200,
+   "homeMs": 411,
+   "problems": 1,
+   "pagesChecked": 62,
+   "goChecked": 5
   }
  ]
 }
