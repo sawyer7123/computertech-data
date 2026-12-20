@@ -88,6 +88,19 @@
       "source": "https://artificialanalysis.ai/models/comparisons/gemma-4-31b-vs-gpt-oss-120b",
       "index": "v5.1",
       "note": "Old score 4 was wrong; AA shows no v5.1 score yet"
+    },
+    "minimax-m4": {
+      "aaIndex": 43,
+      "source": "https://artificialanalysis.ai/providers/minimax",
+      "index": "v5.1",
+      "setting": "max"
+    },
+    "mistral-5-nano": {
+      "aaIndex": 36,
+      "source": "https://artificialanalysis.ai/articles/mistral-5-flash-and-nano",
+      "index": "v5.0",
+      "setting": "max",
+      "note": "Pre-v5.1 score (v5.1 runs ~3 lower); replace when AA publishes v5.1"
     }
   }
 }
