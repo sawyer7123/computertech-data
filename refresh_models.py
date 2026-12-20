@@ -12,6 +12,7 @@ from typing import Any
 OPENROUTER_URL = "https://openrouter.ai/api/v1/models"
 MODELS_PATH = Path("data/models.json")
 CANDIDATES_PATH = Path("data/candidates.json")
+BENCH_OVERRIDES_PATH = Path("data/bench-overrides.json")
 
 WATCHLIST_LABS = frozenset(
     {
@@ -26,8 +27,19 @@ WATCHLIST_LABS = frozenset(
         "moonshotai",
         "z-ai",
         "minimax",
+        "amazon",
+        "nvidia",
+        "xiaomi",
+        "tencent",
     }
 )
+LAB_NAMES = {
+    "openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "x-ai": "xAI", "deepseek": "DeepSeek",
+    "qwen": "Alibaba", "meta-llama": "Meta", "mistralai": "Mistral AI", "moonshotai": "Moonshot AI",
+    "z-ai": "Zhipu AI", "minimax": "MiniMax", "amazon": "Amazon", "nvidia": "NVIDIA", "xiaomi": "Xiaomi",
+    "tencent": "Tencent",
+}
+AUTO_ADD_DAYS = 30  # new text models from these labs released in the last 30 days are added automatically
 CANDIDATE_WINDOW_DAYS = 14
 PRICE_CHANGE_THRESHOLD = 0.05
 MAX_NEWS = 40
@@ -164,6 +176,66 @@ def auto_match_slugs(models: list[dict[str, Any]], or_models: list[dict[str, Any
             print(f"No unique OpenRouter match for {model.get('name')} ({len(hits)} hits); set its slug by hand.")
 
 
+def _dated_base(slug: str) -> str:
+    """Strip a trailing date/version stamp: deepseek-v4.1-flash-1214 -> deepseek-v4.1-flash."""
+    import re
+    return re.sub(r"-(\d{4}|\d{6}|\d{8}|\d{4}-\d{2}-\d{2})$", "", slug)
+
+
+def _ctx_label(ctx: Any) -> str:
+    if not isinstance(ctx, int) or ctx <= 0:
+        return "unknown"
+    return f"{ctx / 1_000_000:g}M" if ctx >= 1_000_000 else f"{round(ctx / 1000)}K"
+
+
+def new_model_entry(om: dict[str, Any], today_iso: str) -> dict[str, Any] | None:
+    """Build a models.json entry for a brand-new OpenRouter model, or None if it should not be added."""
+    slug = om.get("id")
+    if not isinstance(slug, str) or "/" not in slug or ":" in slug:
+        return None
+    lab_key = slug.split("/", 1)[0].lower()
+    if lab_key not in LAB_NAMES:
+        return None
+    name = str(om.get("name") or slug).split(":", 1)[-1].strip()
+    if "(free)" in name.lower() or slug.endswith("-free"):
+        return None
+    arch = om.get("architecture") if isinstance(om.get("architecture"), dict) else {}
+    outs = arch.get("output_modalities") or []
+    if outs and "text" not in outs:
+        return None  # image, audio or video generators
+    pricing = om.get("pricing") if isinstance(om.get("pricing"), dict) else {}
+    p_in, p_out = parse_price_per_m(pricing.get("prompt")), parse_price_per_m(pricing.get("completion"))
+    if not p_in or not p_out:
+        return None  # free, router or unpriced listings
+    ctx = om.get("context_length")
+    top = om.get("top_provider") if isinstance(om.get("top_provider"), dict) else {}
+    max_out = top.get("max_completion_tokens")
+    params = om.get("supported_parameters") or []
+    short = slug.split("/", 1)[1]
+    mid = "".join(ch if ch.isalnum() else "-" for ch in short.lower()).strip("-")
+    while "--" in mid:
+        mid = mid.replace("--", "-")
+    return {
+        "id": mid,
+        "name": name,
+        "lab": LAB_NAMES[lab_key],
+        "open": bool(om.get("hugging_face_id")),
+        "released": unix_to_iso_date(om.get("created")),
+        "context": ctx if isinstance(ctx, int) and ctx > 0 else None,
+        "maxOutput": max_out if isinstance(max_out, int) and max_out > 0 else None,
+        "priceIn": p_in,
+        "priceOut": p_out,
+        "modalities": [m for m in (arch.get("input_modalities") or ["text"]) if isinstance(m, str)],
+        "reasoning": "reasoning" in params or "include_reasoning" in params,
+        "bench": {"aaIndex": None, "gpqa": None, "hle": None, "swe": None, "arena": None},
+        "notes": f"Added automatically from OpenRouter on {today_iso}. Quality score pending.",
+        "sources": [f"https://openrouter.ai/{slug}"],
+        "openrouter": slug,
+        "uses": [],
+        "auto": True,
+    }
+
+
 def write_json(path: Path, data: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -244,6 +316,45 @@ def main() -> int:
     combined_news.sort(key=lambda item: str(item.get("date") or ""), reverse=True)
     data["news"] = combined_news[:MAX_NEWS]
     data["updated"] = today_iso
+
+    # Add brand-new models automatically so lists never miss a release.
+    add_cutoff = (now - timedelta(days=AUTO_ADD_DAYS)).timestamp()
+    known_ids = {m.get("id") for m in models if isinstance(m, dict)}
+    known_bases = {_dated_base(s) for s in existing_slugs}
+    added: list[str] = []
+    for om in sorted(or_models, key=lambda m: m.get("created") or 0):
+        slug = om.get("id")
+        created = om.get("created")
+        if not isinstance(slug, str) or slug in existing_slugs or not isinstance(created, (int, float)) or created < add_cutoff:
+            continue
+        if _dated_base(slug) in known_bases:
+            continue  # a dated snapshot of a model we already track
+        entry = new_model_entry(om, today_iso)
+        if entry is None or entry["id"] in known_ids:
+            continue
+        models.append(entry)
+        known_ids.add(entry["id"]); existing_slugs.add(slug); known_bases.add(_dated_base(slug))
+        added.append(entry["name"])
+        new_news.append({
+            "date": today_iso, "lab": entry["lab"], "type": "new_model",
+            "title": f"New model: {entry['name']}",
+            "summary": f"{format_price(entry['priceIn'])} in / {format_price(entry['priceOut'])} out per 1M tokens, {_ctx_label(entry['context'])} context",
+            "model": entry["id"], "url": f"https://openrouter.ai/{slug}", "auto": True,
+        })
+    if added:
+        data["news"] = (new_news + existing_news)[:MAX_NEWS]
+        print("Added new models: " + ", ".join(added))
+
+    # Quality scores kept in data/bench-overrides.json win over stored ones (new models start with none).
+    if BENCH_OVERRIDES_PATH.exists():
+        scores = json.loads(BENCH_OVERRIDES_PATH.read_text(encoding="utf-8")).get("scores", {})
+        for model in models:
+            sc = scores.get(model.get("id")) if isinstance(model, dict) else None
+            if isinstance(sc, dict) and isinstance(sc.get("aaIndex"), (int, float)):
+                bench = model.setdefault("bench", {})
+                bench["aaIndex"] = sc["aaIndex"]
+                if model.get("auto") and "Quality score pending" in str(model.get("notes", "")):
+                    model["notes"] = model["notes"].replace(" Quality score pending.", "")
 
     cutoff_ts = (now - timedelta(days=CANDIDATE_WINDOW_DAYS)).timestamp()
     candidates: list[dict[str, Any]] = []

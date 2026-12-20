@@ -38,6 +38,10 @@ jobs:
           if ! git diff --cached --quiet -- data/; then
             git commit -m "data: daily model refresh"
             git push
+            # Let the site see the new data now instead of after jsDelivr's cache expires.
+            for f in models.json bench-overrides.json history/models-changes.json; do
+              curl -fsS "https://purge.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/$f" > /dev/null || true
+            done
           else
             echo "No changes in data/."
           fi
