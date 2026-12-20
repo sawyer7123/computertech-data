@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Token Counter and Cost Checker: GPT, Claude, Gemini, Llama | ComputerTech</title>
+<meta name="claude:search" content="A free in-browser AI token counter. Paste text or open a file to count tokens with the GPT, Llama 3, Qwen 3 and DeepSeek tokenizers, estimate Claude and Gemini, see each token highlighted, and compare API cost and context window fit across current models. Dark, technical look; also known as a tokenizer or prompt cost calculator.">
+<meta name="description" content="Paste text or open a file to count tokens for GPT, Claude, Gemini, Llama, Qwen and DeepSeek, compare cost and quality on 32 current models, find a cheaper model that scores the same, and see recent price changes. Free and private.">
+<link rel="canonical" href="https://computertech.co/tools/token-counter/">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=EB+Garamond:ital,wght@1,500&family=IBM+Plex+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+[{"@context":"https://schema.org","@type":"WebApplication","name":"Free AI Token Counter","url":"https://computertech.co/tools/token-counter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in your browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Count tokens for GPT, Claude, Gemini, Llama, Qwen and DeepSeek, compare API cost and quality across current models, find cheaper models of similar quality, track price changes and check context window fit. Text never leaves your device.","publisher":{"@type":"Organization","name":"ComputerTech","url":"https://computertech.co/"}},
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tools","item":"https://computertech.co/tools/"},{"@type":"ListItem","position":2,"name":"AI Token Counter"}]},
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How many tokens is a word?","acceptedAnswer":{"@type":"Answer","text":"For plain English, one token is about three quarters of a word, so 100 words is roughly 130 tokens on GPT-style tokenizers. Code, numbers, emoji and non-English text use more tokens per word. Claude's newer tokenizer uses about 1.0 to 1.35 times as many tokens as before for the same text."}},
+{"@type":"Question","name":"Is this token counter exact for Claude?","acceptedAnswer":{"@type":"Answer","text":"No. Anthropic hasn't published the tokenizer for current Claude models, so the Claude numbers here are an estimate with a range. For an exact count, Anthropic's count_tokens API endpoint is free to call with an API key."}},
+{"@type":"Question","name":"Is my text uploaded anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The tokenizers run inside your browser. Your text and files stay on your device. The page only downloads the tokenizer files and a public price list."}},
+{"@type":"Question","name":"Why do different models give different token counts?","acceptedAnswer":{"@type":"Answer","text":"Each model family splits text with its own vocabulary. A bigger vocabulary usually means fewer tokens for the same text. That's why the same paragraph can be 100 tokens on one model and 120 on another, and why price per token alone doesn't tell you the real cost."}},
+{"@type":"Question","name":"Do output tokens cost more than input tokens?","acceptedAnswer":{"@type":"Answer","text":"Yes, on almost every API. Output tokens usually cost 2 to 10 times more than input tokens, so set the expected reply length to see the true cost per call. Reasoning models also bill their hidden thinking as output tokens."}},
+{"@type":"Question","name":"How many tokens fit in a 1 million token context window?","acceptedAnswer":{"@type":"Answer","text":"About 750,000 English words on GPT-style tokenizers, or roughly 1,500 pages of a paperback. On Claude's newer tokenizer it's closer to 550,000 to 750,000 words. Leave room for the model's reply, because the window covers input and output together."}}]}]
+</script>
+<style>
+:root{color-scheme:dark;--void:#04070B;--panel:#0A131B;--panel2:#0D1B25;--line:#16323F;--cyan:#3FE0FF;--deep:#1B8FAE;--amber:#FFB547;--crimson:#FF4258;--ink:#E8F7FC;--mut:#93AEB9;--on:#021219}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,sans-serif;overflow-x:clip}
+.ctt .wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ctt p{margin:0}.ctt a{color:var(--cyan)}
+.ctt .mono{font:500 12px/1.4 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase}
+.ctt .hero{background:radial-gradient(110% 90% at 75% 20%,#0b2a38 0%,var(--void) 68%);border-bottom:1px solid var(--line)}
+.ctt .hero .wrap{padding-block:clamp(24px,3.5vw,44px)}
+.ctt .eyebrow{color:var(--cyan);margin-bottom:12px}
+.ctt h1{font:800 clamp(32px,4.4vw,52px)/1.05 'Schibsted Grotesk',sans-serif;letter-spacing:-.02em;margin:0 0 10px;text-wrap:balance}
+.ctt .lede{color:var(--mut);max-width:64ch}
+.ctt .priv{display:inline-block;margin-top:14px;color:var(--ink);font-size:14px;border:1px solid var(--line);border-radius:4px;padding:6px 10px;background:var(--panel)}
+.ctt .priv b{color:var(--amber);font-weight:600}
+.ctt main .wrap{padding-block:28px 56px}
+.ctt .grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.ctt .box{position:relative;background:linear-gradient(var(--panel2),var(--panel));border:1px solid var(--line);border-radius:6px;padding:18px}
+.ctt .br::before,.ctt .br::after{content:"";position:absolute;width:10px;height:10px;border:1px solid var(--cyan);pointer-events:none}
+.ctt .br::before{top:-1px;left:-1px;border-right:0;border-bottom:0}.ctt .br::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.ctt .box h2{font:600 13px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--cyan);margin:0 0 14px}
+.ctt textarea{width:100%;min-height:260px;resize:vertical;background:var(--void);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:12px;font:400 14px/1.55 'IBM Plex Mono',monospace}
+.ctt .tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.ctt button,.ctt .btn{background:none;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:8px 12px;font:600 14px 'Schibsted Grotesk',sans-serif;cursor:pointer;text-decoration:none}
+.ctt button.pri{border-color:var(--cyan);color:var(--cyan)}
+.ctt button:hover{border-color:var(--cyan)}
+.ctt :focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.ctt .drop{border-color:var(--cyan)!important;background:#06202b}
+.ctt .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ctt .kpi{border:1px solid var(--line);border-radius:6px;padding:12px;background:var(--void)}
+.ctt .kpi .n{font:400 clamp(26px,3vw,38px)/1.1 Anton,Impact,sans-serif;letter-spacing:.01em}
+.ctt .kpi.hot .n{color:var(--amber)}
+.ctt .kpi .l{color:var(--mut);margin-top:4px}
+.ctt .cmp{width:100%;border-collapse:collapse;font-size:14px;margin-top:14px}
+.ctt th{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.ctt td{padding:8px;border-bottom:1px solid #0f222d;white-space:nowrap}
+.ctt .num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
+.ctt .tag{font:500 11px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--mut)}
+.ctt .tag.x{color:var(--cyan);border-color:var(--deep)}
+.ctt .note{color:var(--mut);font-size:13px;margin-top:10px}
+.ctt .viz{margin-top:24px}
+.ctt .tokens{background:var(--void);border:1px solid var(--line);border-radius:4px;padding:12px;font:400 14px/1.9 'IBM Plex Mono',monospace;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
+.ctt .tokens span{border-radius:2px}
+.ctt .t0{background:#103a4a}.ctt .t1{background:#3a2e10}.ctt .t2{background:#123a24}.ctt .t3{background:#3a1520}.ctt .t4{background:#26204a}
+.ctt .sec{margin-top:24px}
+.ctt .ctrl{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:12px}
+.ctt .f{display:flex;flex-direction:column;gap:5px}
+.ctt .f label{font-size:13px;color:var(--mut)}
+.ctt .f input,.ctt .f select{background:var(--void);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:8px 10px;font:500 14px 'IBM Plex Mono',monospace}
+.ctt .tw{overflow-x:auto}
+.ctt table.models{width:100%;border-collapse:collapse;font-size:14px}
+.ctt .fit{display:flex;align-items:center;gap:8px}
+.ctt .fit i{display:block;height:6px;border-radius:2px;background:var(--deep);min-width:2px}
+.ctt .fit.over i{background:var(--crimson)}
+.ctt tr.cheap td{background:#0b2330}
+.ctt tr.curr td{box-shadow:inset 0 1px 0 var(--cyan),inset 0 -1px 0 var(--cyan)}
+.ctt .spend{margin:10px 0 14px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:4px;line-height:1.55}
+.ctt .spend:empty{display:none}
+.ctt .spend b{color:var(--cyan)}
+.ctt .trend{font:500 12px "IBM Plex Mono",monospace;white-space:nowrap}
+.ctt .trend.dn{color:#4ade80}.ctt .trend.up{color:#f87171}.ctt .trend.flat{color:var(--mut)}
+.ctt .prose{max-width:74ch}
+.ctt .prose h2{font:800 clamp(24px,2.6vw,32px)/1.15 'Schibsted Grotesk',sans-serif;margin:40px 0 12px;color:var(--ink);text-transform:none;letter-spacing:-.01em}
+.ctt .prose h3{font-size:19px;margin:22px 0 6px}
+.ctt .prose p,.ctt .prose li{color:#c9dde4;margin:0 0 12px}
+.ctt .verdict{font:italic 500 clamp(19px,2.2vw,24px)/1.35 'EB Garamond',Georgia,serif;color:var(--ink);margin:18px 0}
+.ctt details{border-bottom:1px solid var(--line);padding:12px 0}
+.ctt summary{cursor:pointer;font-weight:600}
+.ctt details p{margin-top:8px!important}
+.ctt .cite{display:flex;gap:8px;margin-top:8px}
+.ctt .cite input{flex:1;background:var(--void);border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:8px;font:400 13px 'IBM Plex Mono',monospace}
+.ctt .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.ctt .cta a{border:1px solid var(--cyan);color:var(--cyan);padding:9px 14px;border-radius:4px;text-decoration:none;font-weight:600;font-size:14px}
+.ctt .ct-newsletter:empty{display:none}
+.ctt .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.ctt .grid{grid-template-columns:1fr}}
+@media (max-width:480px){.ctt .cmp td,.ctt .cmp th{padding:6px 3px;font-size:13px}.ctt .box{padding:14px}.ctt .models td,.ctt .models th{padding:7px 6px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="ctt">
+<header class="hero"><div class="wrap">
+  <p class="mono eyebrow">Free tool · no sign-up</p>
+  <h1>AI Token Counter</h1>
+  <p class="lede">Paste text or open a file to count tokens for GPT, Claude, Gemini, Llama, Qwen and DeepSeek. Then check before you spend: what your workload costs on every current model, which cheaper model scores about the same, and whose prices just moved.</p>
+  <p class="priv"><b>Private:</b> counting runs in your browser. Your text never leaves your device.</p>
+</div></header>
+<main><div class="wrap">
+ <div class="grid">
+  <section class="box br" aria-labelledby="in-h">
+    <h2 id="in-h">Your text</h2>
+    <label for="txt" class="sr">Text to count</label>
+    <textarea id="txt" spellcheck="false" placeholder="Paste a prompt, a document or some code…"></textarea>
+    <div class="tools">
+      <button class="pri" id="open">Open a file</button>
+      <input type="file" id="file" hidden accept=".txt,.md,.markdown,.csv,.tsv,.json,.jsonl,.xml,.html,.htm,.yaml,.yml,.log,.py,.js,.ts,.tsx,.jsx,.java,.c,.cpp,.h,.cs,.go,.rs,.rb,.php,.sh,.sql,.css,.srt,.vtt,text/*">
+      <button id="clear">Clear</button>
+      <button id="sample">Try a sample</button>
+      <span class="note" id="status" role="status" style="margin:0"></span>
+    </div>
+  </section>
+  <section class="box br" aria-labelledby="res-h">
+    <h2 id="res-h">Count</h2>
+    <div class="kpis">
+      <div class="kpi hot"><div class="n" id="k-tok">0</div><div class="l mono">Tokens (GPT)</div></div>
+      <div class="kpi"><div class="n" id="k-claude">0</div><div class="l mono">Claude (estimate)</div></div>
+      <div class="kpi"><div class="n" id="k-words">0</div><div class="l mono">Words</div></div>
+      <div class="kpi"><div class="n" id="k-chars">0</div><div class="l mono">Characters</div></div>
+    </div>
+    <table class="cmp" aria-describedby="cmp-note">
+      <thead><tr><th>Tokenizer</th><th class="num">Tokens</th><th>Type</th></tr></thead>
+      <tbody id="cmp"></tbody>
+    </table>
+    <div class="tools"><button id="loadx">Also count with Llama 3, Qwen 3 and DeepSeek</button></div>
+    <p class="note" id="cmp-note">GPT uses OpenAI's o200k tokenizer (GPT-4o and GPT-5 family). Llama 3, Qwen 3 and DeepSeek V3 are each model's own tokenizer, downloaded on demand (about 7 to 9 MB each). Claude and Gemini don't publish theirs, so those are marked as estimates.</p>
+  </section>
+ </div>
+
+ <section class="box br viz" aria-labelledby="viz-h">
+   <h2 id="viz-h">See the tokens</h2>
+   <div class="ctrl"><div class="f"><label for="vizsel">Tokenizer</label><select id="vizsel"><option value="o200k">GPT (o200k)</option></select></div><p class="note" style="margin:0 0 6px">Each coloured block is one token. Shows the first 2,000 tokens.</p></div>
+   <div class="tokens" id="tokens" aria-live="off"></div>
+ </section>
+
+ <section class="box br sec" aria-labelledby="cost-h">
+   <h2 id="cost-h">Check before you spend: cost, quality and context on <span id="nmodels">32</span> current models</h2>
+   <div class="ctrl">
+     <div class="f"><label for="outTok">Expected reply (output tokens)</label><input id="outTok" type="number" min="0" step="100" value="500" inputmode="numeric"></div>
+     <div class="f"><label for="calls">Number of calls</label><input id="calls" type="number" min="1" step="1" value="1000" inputmode="numeric"></div>
+     <div class="f"><label for="sort">Sort by</label><select id="sort"><option value="cost">Cheapest first</option><option value="q">Highest quality</option><option value="lab">Lab</option><option value="ctx">Biggest context</option></select></div>
+     <div class="f"><label for="cur">Model you use now</label><select id="cur"></select></div>
+   </div>
+   <div class="spend" id="spend" aria-live="polite"></div>
+   <div class="tw"><table class="models">
+     <thead><tr><th>Model</th><th class="num" title="Artificial Analysis Intelligence Index">Quality</th><th class="num">Input tokens</th><th>Context used</th><th class="num">Cost per call</th><th class="num" id="th-calls">Per 1,000 calls</th><th class="num">$ in / out per 1M</th><th>Price trend</th></tr></thead>
+     <tbody id="models"></tbody>
+   </table></div>
+   <p class="note" id="price-note">Prices are list prices per million tokens for standard API calls, without caching or batch discounts. ≈ means the count comes from the closest public tokenizer, not the model's own.</p>
+   <div class="cta"><a href="/tools/ai-cost-calculator/">Full AI cost calculator</a><a href="/tools/ai-model-leaderboard/">Smartest model for the money</a></div>
+ </section>
+
+ <section class="box br sec" aria-labelledby="agent-h">
+   <h2 id="agent-h">For AI agents and developers</h2>
+   <p>The same prices, quality scores and price history are free to use in code. Your agent can check costs before it runs a job.</p>
+   <ul>
+     <li>MCP server for Claude, Cursor and other agents: <code>npx -y computertech-mcp</code></li>
+     <li>Model prices as JSON, refreshed daily: <a href="https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/models.json">models.json</a></li>
+     <li>Price history since December 3, 2026: <a href="https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/history/models-changes.json">models-changes.json</a></li>
+   </ul>
+ </section>
+
+ <div class="ct-newsletter sec"></div>
+
+ <article class="prose">
+  <h2>What is a token?</h2>
+  <p>A token is the chunk of text an AI model actually reads. Models don't see letters or whole words. They see pieces from a fixed vocabulary: common words are one token, rarer words get split into two or three, and spaces and punctuation are usually glued onto the next piece. APIs bill by the token, and context windows are measured in tokens, so the count is what decides both your cost and whether a document fits.</p>
+  <p class="verdict">Rule of thumb: one token is about four characters of English, or three quarters of a word.</p>
+  <h2>Why the count changes between models</h2>
+  <p>Every model family trains its own tokenizer. OpenAI's o200k vocabulary has about 200,000 pieces, Llama 3 has 128,000 and Qwen has about 150,000. Bigger vocabularies tend to need fewer tokens for the same text, especially for code and non-English languages. Paste the same paragraph above and you'll usually see a 5 to 15 percent spread between tokenizers.</p>
+  <p>Claude is the odd one out. Anthropic's newer tokenizer, used from Opus 4.7 on, produces roughly 1.0 to 1.35 times as many tokens as the old one for the same input, so a Claude model can cost more than its per-token price suggests. Because the tokenizer isn't public, this page shows Claude as a range based on the GPT count. For an exact number, Anthropic's <code>count_tokens</code> API endpoint is free to call.</p>
+  <h3>Gemini</h3>
+  <p>Google doesn't publish the Gemini tokenizer for the browser either. Google's own guidance is that a token is about four characters, which is what this page uses, so treat Gemini numbers as a ballpark.</p>
+  <h2>How to cut your token bill</h2>
+  <ul>
+   <li><strong>Trim the prompt, not the reply.</strong> System prompts and pasted documents are sent on every call. Shaving 1,000 tokens off a prompt you send 10,000 times saves 10 million tokens.</li>
+   <li><strong>Use prompt caching.</strong> Most APIs now discount repeated prompt prefixes by up to 90 percent.</li>
+   <li><strong>Cap the output.</strong> Output tokens cost 2 to 10 times more than input. Set a max length and ask for short answers.</li>
+   <li><strong>Pick the cheapest model that passes.</strong> Sort the table above by cost, then test the top few on your task.</li>
+  </ul>
+  <h2>Frequently asked questions</h2>
+  <details><summary>How many tokens is a word?</summary><p>For plain English, one token is about three quarters of a word, so 100 words is roughly 130 tokens on GPT-style tokenizers. Code, numbers, emoji and non-English text use more tokens per word. Claude's newer tokenizer uses about 1.0 to 1.35 times as many tokens as before for the same text.</p></details>
+  <details><summary>Is this token counter exact for Claude?</summary><p>No. Anthropic hasn't published the tokenizer for current Claude models, so the Claude numbers here are an estimate with a range. For an exact count, Anthropic's count_tokens API endpoint is free to call with an API key.</p></details>
+  <details><summary>Is my text uploaded anywhere?</summary><p>No. The tokenizers run inside your browser. Your text and files stay on your device. The page only downloads the tokenizer files and a public price list.</p></details>
+  <details><summary>Why do different models give different token counts?</summary><p>Each model family splits text with its own vocabulary. A bigger vocabulary usually means fewer tokens for the same text. That's why the same paragraph can be 100 tokens on one model and 120 on another, and why price per token alone doesn't tell you the real cost.</p></details>
+  <details><summary>Do output tokens cost more than input tokens?</summary><p>Yes, on almost every API. Output tokens usually cost 2 to 10 times more than input tokens, so set the expected reply length to see the true cost per call. Reasoning models also bill their hidden thinking as output tokens.</p></details>
+  <details><summary>How many tokens fit in a 1 million token context window?</summary><p>About 750,000 English words on GPT-style tokenizers, or roughly 1,500 pages of a paperback. On Claude's newer tokenizer it's closer to 550,000 to 750,000 words. Leave room for the model's reply, because the window covers input and output together.</p></details>
+  <h2>Link to this tool</h2>
+  <p>Writing a guide about prompts or API costs? You're welcome to link here.</p>
+  <div class="cite"><input id="citebox" readonly value='&lt;a href="https://computertech.co/tools/token-counter/"&gt;Free AI token counter&lt;/a&gt; by ComputerTech'><button id="copycite">Copy</button></div>
+  <p class="note">Prices update daily from our <a href="https://github.com/sawyer7123/computertech-data">open model data</a>. Tokenizers: <a href="https://github.com/niieani/gpt-tokenizer">gpt-tokenizer</a> (MIT) and <a href="https://github.com/zhzLuke96/lenml-tokenizers">@lenml/tokenizers</a> (Apache-2.0).</p>
+ </article>
+</div></main>
+</div>
+<script>
+(function(){
+"use strict";
+var VENDOR = window.CT_TOKEN_VENDOR || "./vendor/";
+var MODELS_URL = window.CT_MODELS_URL || "https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/models.json";
+var SNAP = {"updated":"2026-12-15","models":[{"id":"claude-fable-5-2","name":"Claude Fable 5.2","lab":"Anthropic","open":false,"ctx":1000000,"pi":8.0,"po":40.0},{"id":"gpt-6-2-astra","name":"GPT-6.2 Astra","lab":"OpenAI","open":false,"ctx":1050000,"pi":8.0,"po":40.0},{"id":"gemini-4-neon","name":"Gemini 4 Neon","lab":"Google","open":false,"ctx":1048576,"pi":3.0,"po":15.0},{"id":"gemini-4-carbon","name":"Gemini 4 Carbon","lab":"Google","open":false,"ctx":1048576,"pi":4.0,"po":20.0},{"id":"claude-opus-5-5","name":"Claude Opus 5.5","lab":"Anthropic","open":false,"ctx":1000000,"pi":4.0,"po":20.0},{"id":"gpt-6-2-sol","name":"GPT-6.2 Sol","lab":"OpenAI","open":false,"ctx":1050000,"pi":2.0,"po":10.0},{"id":"gpt-6-astra","name":"GPT-6 Astra","lab":"OpenAI","open":false,"ctx":1050000,"pi":10.0,"po":50.0},{"id":"claude-sonnet-5-5","name":"Claude Sonnet 5.5","lab":"Anthropic","open":false,"ctx":1000000,"pi":2.0,"po":10.0},{"id":"gemini-4-hydrogen","name":"Gemini 4 Hydrogen","lab":"Google","open":false,"ctx":1048576,"pi":1.5,"po":7.5},{"id":"muse-wonder","name":"Muse Wonder","lab":"Meta","open":false,"ctx":1048576,"pi":4.0,"po":20.0},{"id":"gpt-6-1-terra","name":"GPT-6.1 Terra","lab":"OpenAI","open":false,"ctx":1050000,"pi":1.0,"po":5.0},{"id":"grok-4-7","name":"Grok 4.7","lab":"xAI","open":false,"ctx":500000,"pi":2.0,"po":6.0},{"id":"claude-haiku-5-5","name":"Claude Haiku 5.5","lab":"Anthropic","open":false,"ctx":1000000,"pi":0.1,"po":0.5},{"id":"gemini-3-5-flash-lite","name":"Gemini 3.5 Flash-Lite","lab":"Google","open":false,"ctx":1048576,"pi":0.3,"po":2.5},{"id":"gpt-6-luna","name":"GPT-6 Luna","lab":"OpenAI","open":false,"ctx":1050000,"pi":0.1,"po":0.5},{"id":"kimi-k3-1-pro","name":"Kimi K3.1 Pro","lab":"Moonshot AI","open":false,"ctx":1048576,"pi":0.21,"po":8.1},{"id":"amazon-ergo","name":"Amazon Ergo","lab":"Amazon","open":true,"ctx":1048576,"pi":1.0,"po":3.0},{"id":"tencent-hy4","name":"Tencent Hy4","lab":"Tencent","open":true,"ctx":1048576,"pi":0.83,"po":2.5},{"id":"deepseek-v4-1-flash","name":"DeepSeek V4.1 Flash","lab":"DeepSeek","open":true,"ctx":1048576,"pi":0.05,"po":0.48},{"id":"glm-5-3","name":"GLM-5.3","lab":"Zhipu AI","open":true,"ctx":1048576,"pi":0.0697,"po":1.4},{"id":"mimo-v2-6-pro","name":"MiMo-V2.6-Pro","lab":"Xiaomi","open":true,"ctx":1048576,"pi":0.435,"po":0.87},{"id":"mistral-large-4","name":"Mistral Large 4","lab":"Mistral AI","open":true,"ctx":1048576,"pi":0.7,"po":2.1},{"id":"muse-spark-open","name":"Muse Spark Open","lab":"Meta","open":true,"ctx":1048576,"pi":1.25,"po":4.25},{"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","lab":"DeepSeek","open":true,"ctx":1048576,"pi":0.955,"po":1.911},{"id":"qwen3-8-2-4t-a95b","name":"Qwen3.8-2.4T-A95B","lab":"Alibaba","open":true,"ctx":1000000,"pi":2.0,"po":6.0},{"id":"minimax-m3-1-flash","name":"MiniMax M3.1 Flash","lab":"MiniMax","open":true,"ctx":1048576,"pi":0.15,"po":0.6},{"id":"nemotron-3-ultra","name":"Nemotron 3 Ultra","lab":"NVIDIA","open":true,"ctx":262144,"pi":0.3,"po":1.2},{"id":"gemma-4-31b","name":"Gemma 4 31B","lab":"Google","open":true,"ctx":262144,"pi":0.2,"po":0.4},{"id":"gpt-oss-120b","name":"gpt-oss-120b","lab":"OpenAI","open":true,"ctx":131072,"pi":0.09,"po":0.36},{"id":"llama-4-maverick","name":"Llama 4 Maverick","lab":"Meta","open":true,"ctx":524288,"pi":0.35,"po":1.0},{"id":"gemini-4-argon","name":"Gemini 4 Argon","lab":"Google","open":false,"ctx":1048576,"pi":4.0,"po":20.0},{"id":"qwen4-max","name":"Qwen4 Max","lab":"Alibaba","open":false,"ctx":1000000,"pi":1.425,"po":4.275}]};
+var $ = function(id){return document.getElementById(id)};
+var txt=$("txt"), statusEl=$("status");
+var nf = new Intl.NumberFormat("en-US");
+var CLAUDE_LO=1.15, CLAUDE_MID=1.3, CLAUDE_HI=1.45;
+var EXTRA = {llama3:{label:"Llama 3",file:"llama3.js"}, qwen3:{label:"Qwen 3",file:"qwen3.js"}, deepseek_v3:{label:"DeepSeek V3",file:"deepseek_v3.js"}};
+var HIST_URL = window.CT_HISTORY_URL || "https://cdn.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/history/models-changes.json";
+var hist = null, histFrom = null;
+var loaded = {}; var extraTok = {}; var counts = {}; var models = SNAP.models; var priceDate = SNAP.updated;
+
+function loadScript(src){return new Promise(function(res,rej){var s=document.createElement("script");s.src=src;s.async=true;s.onload=res;s.onerror=function(){rej(new Error("Couldn't load "+src))};document.head.appendChild(s)})}
+function words(s){var m=s.match(/[^\s]+/g);return m?m.length:0}
+function fmt(n){return nf.format(Math.round(n))}
+function money(x){if(x===0)return "$0";if(x<0.01)return "$"+x.toFixed(x<0.0001?6:4);if(x<1)return "$"+x.toFixed(3);if(x<100)return "$"+x.toFixed(2);return "$"+nf.format(Math.round(x))}
+
+function tokFor(m){
+  var id=m.id, lab=m.lab;
+  if(lab==="OpenAI") return /gpt-oss|gpt-5|gpt-4/.test(id)?{n:counts.o200k,ex:true}:{n:counts.o200k,ex:false};
+  if(lab==="Anthropic") return {n:counts.o200k*CLAUDE_MID,ex:false};
+  if(lab==="Google") return {n:counts.chars/4,ex:false};
+  if(lab==="Alibaba" && counts.qwen3!=null) return {n:counts.qwen3,ex:false};
+  if(lab==="DeepSeek" && counts.deepseek_v3!=null) return {n:counts.deepseek_v3,ex:false};
+  return {n:counts.o200k,ex:false};
+}
+
+var MDATE={"01":"Jan","02":"Feb","03":"Mar","04":"Apr","05":"May","06":"Jun","07":"Jul","08":"Aug","09":"Sep","10":"Oct","11":"Nov","12":"Dec"};
+function niceDate(d){return d?MDATE[d.slice(5,7)]+" "+(+d.slice(8,10)):""}
+function trend(m){
+  var h=hist&&hist[m.id];if(!h||h.length<2)return null;
+  var a=h[0],b=h[h.length-1],pa=(a.priceIn||0)+(a.priceOut||0)*3,pb=(b.priceIn||0)+(b.priceOut||0)*3;if(!pa)return null;
+  var ch=(pb-pa)/pa*100;if(Math.abs(ch)<0.5)return null;return {ch:ch,date:b.date};
+}
+function fillCur(){
+  var sel=$("cur"),keep=sel.value||(localStorage&&localStorage.getItem("ct-cur"))||"";
+  var opts=models.filter(function(m){return m.pi!=null}).slice().sort(function(a,b){return a.lab.localeCompare(b.lab)||a.name.localeCompare(b.name)});
+  sel.innerHTML='<option value="">Pick one to compare</option>'+opts.map(function(m){return '<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>'}).join("");
+  if(keep&&opts.some(function(m){return m.id===keep}))sel.value=keep;
+  $("nmodels").textContent=opts.length;
+}
+function renderModels(){
+  var out=Math.max(0,+$("outTok").value||0), calls=Math.max(1,+$("calls").value||1), cur=$("cur").value;
+  try{cur?localStorage.setItem("ct-cur",cur):localStorage.removeItem("ct-cur")}catch(e){}
+  $("th-calls").textContent="Per "+fmt(calls)+" calls";
+  var rows=models.filter(function(m){return m.pi!=null&&m.po!=null}).map(function(m){var t=tokFor(m);var c=(t.n*m.pi+out*m.po)/1e6;return {m:m,t:t,c:c,tr:trend(m)}});
+  var s=$("sort").value;
+  rows.sort(function(a,b){return s==="lab"?(a.m.lab.localeCompare(b.m.lab)||a.c-b.c):s==="ctx"?((b.m.ctx||0)-(a.m.ctx||0)||a.c-b.c):s==="q"?((b.m.q||0)-(a.m.q||0)||a.c-b.c):a.c-b.c});
+  var minC=Math.min.apply(null,rows.map(function(r){return r.c}));
+  var h=rows.map(function(r){var m=r.m, used=m.ctx?(r.t.n+out)/m.ctx:0, pct=Math.min(1,used), tr=r.tr;
+    var cls=[];if(r.c===minC&&counts.o200k>0)cls.push("cheap");if(m.id===cur)cls.push("curr");
+    var trs=tr?'<span class="trend '+(tr.ch<0?'dn':'up')+'" title="Change in list price since '+esc(niceDate(histFrom))+' (input plus 3 times output)">'+(tr.ch<0?'▼ ':'▲ ')+Math.abs(tr.ch).toFixed(0)+'% '+esc(niceDate(tr.date))+'</span>':(hist&&hist[m.id]?'<span class="trend flat">steady</span>':'');
+    return '<tr'+(cls.length?' class="'+cls.join(" ")+'"':'')+'><td>'+esc(m.name)+' <span class="tag'+(m.open?' x':'')+'">'+esc(m.lab)+(m.open?' · open':'')+'</span></td>'+
+    '<td class="num">'+(m.q!=null?m.q:'—')+'</td>'+
+    '<td class="num">'+(r.t.ex?'':'≈ ')+fmt(r.t.n)+'</td>'+
+    '<td><span class="fit'+(used>1?' over':'')+'"><i style="width:'+(Math.max(2,pct*90)).toFixed(0)+'px"></i><span class="mono" style="text-transform:none">'+(used>1?'too big':(used*100<0.1&&used>0?'<0.1':(used*100).toFixed(used<0.1?1:0))+'%')+(m.ctx?' of '+short(m.ctx):'')+'</span></span></td>'+
+    '<td class="num">'+money(r.c)+'</td><td class="num">'+money(r.c*calls)+'</td><td class="num">$'+m.pi+' / $'+m.po+'</td><td>'+trs+'</td></tr>'}).join("");
+  $("models").innerHTML=h;
+  renderSpend(rows,cur,calls,out);
+  $("price-note").textContent="Prices are list prices per million tokens for standard API calls (updated "+priceDate+"), without caching or batch discounts. Quality is the Artificial Analysis Intelligence Index (higher is smarter). ≈ means the count comes from the closest public tokenizer, not the model's own. Context used includes the expected reply.";
+}
+function renderSpend(rows,cur,calls,out){
+  var el=$("spend");
+  if(!counts.o200k){el.innerHTML="";return}
+  var fits=rows.filter(function(r){return !r.m.ctx||(r.t.n+out)<=r.m.ctx});
+  var me=cur&&rows.filter(function(r){return r.m.id===cur})[0];
+  if(!me){
+    var best=fits.filter(function(r){return r.m.q!=null}).sort(function(a,b){return (b.m.q/(b.c||1e-9))-(a.m.q/(a.c||1e-9))})[0];
+    el.innerHTML=best?'Pick the model you use now to see what you could save. Best value here: <b>'+esc(best.m.name)+'</b>, quality '+best.m.q+', '+money(best.c*calls)+' for '+fmt(calls)+' calls.':'';return;
+  }
+  var total=me.c*calls, q=me.m.q;
+  var alts=fits.filter(function(r){return r.m.id!==cur&&r.c<me.c&&(q==null||(r.m.q!=null&&r.m.q>=q-5))}).sort(function(a,b){return a.c-b.c});
+  var txt='On <b>'+esc(me.m.name)+'</b> these '+fmt(calls)+' calls cost <b>'+money(total)+'</b>.';
+  if(me.tr)txt+=' Its price moved '+(me.tr.ch<0?'down ':'up ')+Math.abs(me.tr.ch).toFixed(0)+'% on '+esc(niceDate(me.tr.date))+'.';
+  if(alts.length){var a=alts[0],save=total-a.c*calls;
+    txt+=' <b>'+esc(a.m.name)+'</b> scores '+(a.m.q!=null?a.m.q:'—')+(q!=null?' (yours: '+q+')':'')+' and would cost '+money(a.c*calls)+': you save <b>'+money(save)+'</b> ('+Math.round(save/total*100)+'%).';
+    if(alts.length>1)txt+=' '+(alts.length-1)+' more model'+(alts.length>2?'s':'')+' within 5 quality points are also cheaper.';
+  } else txt+=' No model within 5 quality points is cheaper for this job. You are already on good value.';
+  el.innerHTML=txt;
+}
+function short(n){return n>=1e6?(n/1e6).toFixed(n%1e6?2:0).replace(/\.?0+$/,"")+"M":Math.round(n/1e3)+"K"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+function renderCmp(){
+  var r=[["GPT (o200k)",counts.o200k,"exact","x"],["Claude (estimate)",null,"estimate",""],["Gemini (≈ 4 chars/token)",counts.chars/4,"estimate",""]];
+  var claude=counts.o200k? fmt(counts.o200k*CLAUDE_LO)+" – "+fmt(counts.o200k*CLAUDE_HI) : "0";
+  Object.keys(EXTRA).forEach(function(k){ if(counts[k]!=null) r.push([EXTRA[k].label,counts[k],"exact","x"]) });
+  $("cmp").innerHTML=r.map(function(x){return '<tr><td>'+x[0]+'</td><td class="num">'+(x[1]==null?claude:(x[2]==="estimate"?"≈ ":"")+fmt(x[1]))+'</td><td><span class="tag '+x[3]+'">'+x[2]+'</span></td></tr>'}).join("");
+}
+
+function renderViz(){
+  var which=$("vizsel").value, s=txt.value, el=$("tokens");
+  if(!s){el.textContent="Tokens will show here.";return}
+  var pieces=[];
+  try{
+    if(which==="o200k"){var ids=window.GPTTok.encode(s).slice(0,2000);pieces=ids.map(function(i){return window.GPTTok.decode([i])})}
+    else {var t=extraTok[which];var ids2=t.encode(s,{add_special_tokens:false}).slice(0,2000);pieces=ids2.map(function(i){return t.decode([i])})}
+  }catch(e){el.textContent="Couldn't draw tokens: "+e.message;return}
+  var frag=document.createDocumentFragment();
+  pieces.forEach(function(p,i){var sp=document.createElement("span");sp.className="t"+(i%5);sp.textContent=p;frag.appendChild(sp)});
+  el.replaceChildren(frag);
+}
+
+var timer=null;
+function recount(){
+  clearTimeout(timer);
+  var s=txt.value;
+  var delay=s.length>200000?600:150;
+  statusEl.textContent=s.length>200000?"Counting…":"";
+  timer=setTimeout(function(){
+    if(!window.GPTTok){statusEl.textContent="Loading tokenizer…";return}
+    var t0=performance.now();
+    counts={chars:[...s].length, words:words(s), o200k:s?window.GPTTok.countTokens(s):0};
+    Object.keys(extraTok).forEach(function(k){try{counts[k]=s?extraTok[k].encode(s,{add_special_tokens:false}).length:0}catch(e){counts[k]=null}});
+    $("k-tok").textContent=fmt(counts.o200k);
+    $("k-claude").textContent=counts.o200k?"≈"+fmt(counts.o200k*CLAUDE_MID):"0";
+    $("k-words").textContent=fmt(counts.words);
+    $("k-chars").textContent=fmt(counts.chars);
+    renderCmp(); renderModels(); renderViz();
+    var ms=performance.now()-t0;
+    statusEl.textContent=s.length>200000?"Counted in "+(ms/1000).toFixed(1)+" s":"";
+  },delay);
+}
+
+txt.addEventListener("input",recount);
+["outTok","calls","sort","cur"].forEach(function(id){$(id).addEventListener("input",renderModels)});
+$("vizsel").addEventListener("change",renderViz);
+$("clear").onclick=function(){txt.value="";recount();txt.focus()};
+$("sample").onclick=function(){txt.value=SAMPLE;recount()};
+$("open").onclick=function(){$("file").click()};
+$("file").onchange=function(e){var f=e.target.files[0];if(f)readFile(f);e.target.value=""};
+function readFile(f){
+  if(f.size>20*1024*1024){statusEl.textContent="That file is over 20 MB. Try a smaller one.";return}
+  if(/\.pdf$/i.test(f.name)||/^(image|audio|video)\//.test(f.type)){statusEl.textContent="This counter reads text files (txt, md, csv, json, code). For a PDF, copy its text and paste it here.";return}
+  var r=new FileReader();r.onload=function(){txt.value=r.result;statusEl.textContent="Opened "+f.name;recount()};r.onerror=function(){statusEl.textContent="Couldn't read that file."};r.readAsText(f);
+}
+["dragenter","dragover"].forEach(function(ev){txt.addEventListener(ev,function(e){e.preventDefault();txt.classList.add("drop")})});
+["dragleave","drop"].forEach(function(ev){txt.addEventListener(ev,function(e){e.preventDefault();txt.classList.remove("drop")})});
+txt.addEventListener("drop",function(e){var f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)readFile(f)});
+$("copycite").onclick=function(){var b=$("citebox");b.select();(navigator.clipboard?navigator.clipboard.writeText(b.value):Promise.reject()).then(function(){$("copycite").textContent="Copied"},function(){document.execCommand&&document.execCommand("copy");$("copycite").textContent="Copied"})};
+
+$("loadx").onclick=function(){
+  var btn=this;btn.disabled=true;btn.textContent="Downloading tokenizers…";
+  Promise.all(Object.keys(EXTRA).map(function(k){
+    return loadScript(VENDOR+EXTRA[k].file).then(function(){extraTok[k]=window.CTTok[k]();var o=document.createElement("option");o.value=k;o.textContent=EXTRA[k].label;$("vizsel").appendChild(o)});
+  })).then(function(){btn.textContent="Llama 3, Qwen 3 and DeepSeek loaded";recount()},function(e){btn.disabled=false;btn.textContent="Try loading again";statusEl.textContent=e.message});
+};
+
+var SAMPLE="You are a helpful assistant for a hardware store. Answer in two sentences or fewer.\n\nCustomer: I'm building a PC for running local AI models like Llama and Qwen. Is 16 GB of VRAM enough, or should I save for a 24 GB card?\n\nfunction estimateCost(tokensIn, tokensOut, priceIn, priceOut) {\n  return (tokensIn * priceIn + tokensOut * priceOut) / 1_000_000;\n}\n\nEmoji and other languages cost more tokens: 🚀 Grüße aus Calgary! こんにちは。";
+
+fetch(MODELS_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
+  if(d&&d.models&&d.models.length){models=d.models.map(function(m){return {id:m.id,name:m.name,lab:m.lab,open:m.open,ctx:m.context,pi:m.priceIn,po:m.priceOut,q:m.bench&&m.bench.aaIndex}});fillCur();priceDate=d.updated||priceDate;renderModels()}
+}).catch(function(){});
+fetch(HIST_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.models){hist=d.models;histFrom=d.firstDate;renderModels()}}).catch(function(){});
+
+statusEl.textContent="Loading tokenizer…";
+loadScript(VENDOR+"o200k.js").then(function(){statusEl.textContent="";if(!txt.value)txt.value=SAMPLE;recount()},function(e){statusEl.textContent=e.message+". Refresh to try again."});
+fillCur();renderCmp();renderModels();
+})();
+</script>
+</body>
+</html>
