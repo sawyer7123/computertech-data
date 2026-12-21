@@ -13,5 +13,5 @@
   {"slug":"digitalocean","brand":"DigitalOcean","network":"awin","url":"https://www.digitalocean.com/","subid_param":"clickref","commission":"10% for 12 months","cookie_days":null,"status":"pending","added":"2026-12-19"},
   {"slug":"symphony","brand":"Symphony","network":"impact","url":"https://www.wix.com/symphony","subid_param":"subId1","commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
   {"slug":"runpod","brand":"RunPod","network":"partnerstack","url":"https://www.runpod.io/","subid_param":"sid","commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
-  {"slug":"higgsfield","brand":"Higgsfield","network":"firstpromoter","url":"https://higgsfield.ai/","subid_param":null,"commission":"20% for 12 months","cookie_days":null,"status":"pending","added":"2026-12-19"}
+  {"slug":"higgsfield","brand":"Higgsfield","network":"firstpromoter","url":"https://higgsfield.ai/?fpr=sawyer-b2a30d","subid_param":null,"commission":"20% for 12 months","cookie_days":null,"status":"live","added":"2026-12-19"}
 ]
