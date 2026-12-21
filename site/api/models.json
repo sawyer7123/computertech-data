@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -17,7 +17,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 65,
+        "aaIndex": 62,
         "gpqa": null,
         "hle": null,
         "swe": null,
@@ -88,7 +88,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 62,
+        "aaIndex": 59,
         "gpqa": 96.3,
         "hle": null,
         "swe": null,
@@ -125,7 +125,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 60,
+        "aaIndex": 55,
         "gpqa": 96.5,
         "hle": null,
         "swe": null,
@@ -160,7 +160,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 59,
+        "aaIndex": 55,
         "gpqa": 94.2,
         "hle": 61.4,
         "swe": null,
@@ -195,7 +195,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 57,
+        "aaIndex": 54,
         "gpqa": 96.0,
         "hle": null,
         "swe": null,
@@ -264,7 +264,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 55,
+        "aaIndex": 52,
         "gpqa": null,
         "hle": 56.9,
         "swe": null,
@@ -300,7 +300,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": null,
+        "aaIndex": 55,
         "gpqa": null,
         "hle": null,
         "swe": null,
@@ -334,7 +334,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 54,
+        "aaIndex": 50,
         "gpqa": 96.8,
         "hle": null,
         "swe": null,
@@ -404,7 +404,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 51,
+        "aaIndex": 47,
         "gpqa": 94.3,
         "hle": 46.2,
         "swe": null,
@@ -565,15 +565,15 @@
       "released": "2026-10-23",
       "context": 1048576,
       "maxOutput": null,
-      "priceIn": 0.207,
-      "priceOut": 8.1,
+      "priceIn": 0.2298,
+      "priceOut": 8.991,
       "modalities": [
         "text",
         "image"
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 47,
+        "aaIndex": 43,
         "gpqa": 94.2,
         "hle": 51.1,
         "swe": null,
@@ -607,7 +607,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 38,
+        "aaIndex": 35,
         "gpqa": null,
         "hle": null,
         "swe": null,
@@ -675,7 +675,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 32,
+        "aaIndex": 38,
         "gpqa": 90.9,
         "hle": 36.8,
         "swe": null,
@@ -702,8 +702,8 @@
       "released": "2026-08-14",
       "context": 1048576,
       "maxOutput": 128000,
-      "priceIn": 0.0697,
-      "priceOut": 1.4,
+      "priceIn": 0.0774,
+      "priceOut": 1.554,
       "modalities": [
         "text"
       ],
@@ -908,8 +908,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.075,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image",
@@ -982,7 +982,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 4,
+        "aaIndex": null,
         "gpqa": 84.3,
         "hle": 19.5,
         "swe": null,
@@ -1015,7 +1015,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 4,
+        "aaIndex": null,
         "gpqa": 80.1,
         "hle": 14.9,
         "swe": 62.4,
@@ -1114,7 +1114,7 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": 43,
+        "aaIndex": 39,
         "gpqa": null,
         "hle": null,
         "swe": null,
@@ -1129,9 +1129,326 @@
         "reasoning",
         "chat"
       ]
+    },
+    {
+      "id": "mimo-v2-6-flash-mopd",
+      "name": "MiMo-V2.6-Flash-MOPD",
+      "lab": "Xiaomi",
+      "open": true,
+      "released": "2026-11-23",
+      "context": 1048576,
+      "maxOutput": 32768,
+      "priceIn": 0.5,
+      "priceOut": 1.0,
+      "modalities": [
+        "text",
+        "image",
+        "video",
+        "audio"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd"
+      ],
+      "openrouter": "xiaomi/mimo-v2.6-flash-mopd",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "glm-5-4",
+      "name": "GLM 5.4",
+      "lab": "Zhipu AI",
+      "open": true,
+      "released": "2026-12-02",
+      "context": 1048576,
+      "maxOutput": 943718,
+      "priceIn": 1.4,
+      "priceOut": 4.4,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": 37,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
+      "sources": [
+        "https://openrouter.ai/z-ai/glm-5.4"
+      ],
+      "openrouter": "z-ai/glm-5.4",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "minimax-m4",
+      "name": "MiniMax M4",
+      "lab": "MiniMax",
+      "open": false,
+      "released": "2026-12-03",
+      "context": 1048576,
+      "maxOutput": 524288,
+      "priceIn": 0.8,
+      "priceOut": 3.1,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": 43,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
+      "sources": [
+        "https://openrouter.ai/minimax/minimax-m4"
+      ],
+      "openrouter": "minimax/minimax-m4",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "lab": "Alibaba",
+      "open": true,
+      "released": "2026-12-04",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "priceIn": 0.02,
+      "priceOut": 0.15,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/qwen/qwen4-35b-a3b"
+      ],
+      "openrouter": "qwen/qwen4-35b-a3b",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "gpt-6-3-astra",
+      "name": "GPT-6.3 Astra",
+      "lab": "OpenAI",
+      "open": false,
+      "released": "2026-12-11",
+      "context": 1050000,
+      "maxOutput": 128000,
+      "priceIn": 8.0,
+      "priceOut": 40.0,
+      "modalities": [
+        "file",
+        "image",
+        "text",
+        "audio"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": 61,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
+      "sources": [
+        "https://openrouter.ai/openai/gpt-6.3-astra"
+      ],
+      "openrouter": "openai/gpt-6.3-astra",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "lab": "Mistral AI",
+      "open": true,
+      "released": "2026-12-17",
+      "context": 1048576,
+      "maxOutput": 262144,
+      "priceIn": 0.084,
+      "priceOut": 0.24,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": 37,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
+      "sources": [
+        "https://openrouter.ai/mistralai/mistral-5-flash"
+      ],
+      "openrouter": "mistralai/mistral-5-flash",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "lab": "Mistral AI",
+      "open": true,
+      "released": "2026-12-17",
+      "context": 1048576,
+      "maxOutput": 262144,
+      "priceIn": 0.042,
+      "priceOut": 0.12,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": 33,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
+      "sources": [
+        "https://openrouter.ai/mistralai/mistral-5-nano"
+      ],
+      "openrouter": "mistralai/mistral-5-nano",
+      "uses": [],
+      "auto": true
     }
   ],
   "news": [
+    {
+      "date": "2026-12-21",
+      "lab": "Moonshot AI",
+      "type": "price",
+      "title": "Kimi K3.1 Pro price increase",
+      "summary": "Input $0.207 -> $0.2298/1M (+11.0%); Output $8.1 -> $8.991/1M (+11.0%)",
+      "model": "kimi-k3-1-pro",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "auto": true
+    },
+    {
+      "date": "2026-12-21",
+      "lab": "Zhipu AI",
+      "type": "price",
+      "title": "GLM-5.3 price increase",
+      "summary": "Input $0.0697 -> $0.0774/1M (+11.0%); Output $1.4 -> $1.554/1M (+11.0%)",
+      "model": "glm-5-3",
+      "url": "https://openrouter.ai/z-ai/glm-5.3",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "Xiaomi",
+      "type": "new_model",
+      "title": "New model: MiMo-V2.6-Flash-MOPD",
+      "summary": "$0.5 in / $1 out per 1M tokens, 1.04858M context",
+      "model": "mimo-v2-6-flash-mopd",
+      "url": "https://openrouter.ai/xiaomi/mimo-v2.6-flash-mopd",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "Zhipu AI",
+      "type": "new_model",
+      "title": "New model: GLM 5.4",
+      "summary": "$1.4 in / $4.4 out per 1M tokens, 1.04858M context",
+      "model": "glm-5-4",
+      "url": "https://openrouter.ai/z-ai/glm-5.4",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "MiniMax",
+      "type": "new_model",
+      "title": "New model: MiniMax M4",
+      "summary": "$0.8 in / $3.1 out per 1M tokens, 1.04858M context",
+      "model": "minimax-m4",
+      "url": "https://openrouter.ai/minimax/minimax-m4",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "Alibaba",
+      "type": "new_model",
+      "title": "New model: Qwen4 35B A3B",
+      "summary": "$0.02 in / $0.15 out per 1M tokens, 1.04858M context",
+      "model": "qwen4-35b-a3b",
+      "url": "https://openrouter.ai/qwen/qwen4-35b-a3b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "OpenAI",
+      "type": "new_model",
+      "title": "New model: GPT-6.3 Astra",
+      "summary": "$8 in / $40 out per 1M tokens, 1.05M context",
+      "model": "gpt-6-3-astra",
+      "url": "https://openrouter.ai/openai/gpt-6.3-astra",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "Mistral AI",
+      "type": "new_model",
+      "title": "New model: Mistral 5 Flash",
+      "summary": "$0.084 in / $0.24 out per 1M tokens, 1.04858M context",
+      "model": "mistral-5-flash",
+      "url": "https://openrouter.ai/mistralai/mistral-5-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-20",
+      "lab": "Mistral AI",
+      "type": "new_model",
+      "title": "New model: Mistral 5 Nano",
+      "summary": "$0.042 in / $0.12 out per 1M tokens, 1.04858M context",
+      "model": "mistral-5-nano",
+      "url": "https://openrouter.ai/mistralai/mistral-5-nano",
+      "auto": true
+    },
     {
       "date": "2026-12-20",
       "lab": "Amazon",
@@ -1431,99 +1748,6 @@
       "model": "mimo-v2-6-pro",
       "url": "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
       "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "Google",
-      "type": "price",
-      "title": "Gemma 4 31B price increase",
-      "summary": "Input $0.09 -> $0.2/1M (+122.2%); Output $0.34 -> $0.4/1M (+17.6%)",
-      "model": "gemma-4-31b",
-      "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "OpenAI",
-      "type": "price",
-      "title": "gpt-oss-120b price increase",
-      "summary": "Output $0.15 -> $0.187/1M (+24.7%)",
-      "model": "gpt-oss-120b",
-      "url": "https://openrouter.ai/openai/gpt-oss-120b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "Meta",
-      "type": "price",
-      "title": "Llama 4 Maverick price increase",
-      "summary": "Input $0.15 -> $0.35/1M (+133.3%); Output $0.6 -> $1/1M (+66.7%)",
-      "model": "llama-4-maverick",
-      "url": "https://openrouter.ai/meta-llama/llama-4-maverick",
-      "auto": true
-    },
-    {
-      "date": "2026-12-01",
-      "lab": "Amazon",
-      "type": "release",
-      "title": "Amazon unveils open-weight frontier coding model Ergo",
-      "summary": "At AWS re:Invent 2026, Amazon launched Ergo, a U.S.-built open-weight frontier model designed for multi-step software engineering, coding, and enterprise agentic workflows.",
-      "model": "Amazon Ergo",
-      "url": "https://www.aboutamazon.com/news/aws"
-    },
-    {
-      "date": "2026-12-01",
-      "lab": "Google",
-      "type": "price",
-      "title": "Gemini 4 Argon and Carbon API prices double",
-      "summary": "Promotional API rates expired after November 30, doubling standard pricing for Gemini 4 Argon and Carbon from $2/$10 to $4/$20 per million input and output tokens.",
-      "model": "Gemini 4 Argon and Carbon",
-      "url": "https://blog.google/technology/ai/"
-    },
-    {
-      "date": "2026-12-01",
-      "lab": "Google",
-      "type": "retirement",
-      "title": "Google ends direct API support for Gemini 2.5",
-      "summary": "Google stopped direct API calls to Gemini 2.5 Pro and Flash. Remaining traffic has to move to Gemini 3.5 or 4 models.",
-      "model": "Gemini 2.5 Pro and Flash",
-      "url": "https://ai.google.dev/docs/deprecations"
-    },
-    {
-      "date": "2026-11-30",
-      "lab": "Anthropic",
-      "type": "retirement",
-      "title": "Anthropic retires Claude Sonnet 4.5 from API",
-      "summary": "Anthropic officially retired claude-sonnet-4-5 on the Messages API, returning 404 errors for legacy calls and directing developers to migrate to Claude 5.5 models.",
-      "model": "Claude Sonnet 4.5",
-      "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations"
-    },
-    {
-      "date": "2026-11-18",
-      "lab": "Google",
-      "type": "release",
-      "title": "Google releases Gemini 4 Neon",
-      "summary": "Google launched Gemini 4 Neon with adjustable thinking levels at $3/$15 per million tokens, aimed at coding, data analysis and science work.",
-      "model": "Gemini 4 Neon",
-      "url": "https://blog.google/technology/ai/"
-    },
-    {
-      "date": "2026-11-17",
-      "lab": "OpenAI",
-      "type": "release",
-      "title": "OpenAI launches GPT-6.2 Astra and Sol with price cut",
-      "summary": "OpenAI released GPT-6.2 Astra and Sol with 1.05M context, cutting Astra to $8/$40 per million tokens from $10/$50.",
-      "model": "GPT-6.2 Astra and Sol",
-      "url": "https://openai.com/news/"
-    },
-    {
-      "date": "2026-11-16",
-      "lab": "Alibaba",
-      "type": "release",
-      "title": "Alibaba launches production flagship model Qwen4-Max",
-      "summary": "Alibaba Cloud launched the production release of its flagship Qwen4-Max foundation model via Model Studio and the QwenCloud API, following its November 11 preview.",
-      "model": "Qwen4-Max",
-      "url": "https://qwenlm.github.io/blog/"
     }
   ],
   "media": {
