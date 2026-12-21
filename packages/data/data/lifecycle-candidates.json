@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T15:27:27.631Z",
+ "updated": "2026-12-21T19:28:07.127Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -40,6 +40,11 @@
    "openrouterId": "google/gemini-3.1-flash-image-preview",
    "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
    "expirationDate": "2026-12-28"
+  },
+  {
+   "openrouterId": "moonshotai/kimi-k2.5",
+   "name": "MoonshotAI: Kimi K2.5",
+   "expirationDate": "2027-01-26"
   },
   {
    "openrouterId": "openai/gpt-audio",
