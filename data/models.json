@@ -667,8 +667,8 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.034,
-      "priceOut": 0.46,
+      "priceIn": 0.15,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image"
@@ -908,8 +908,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.075,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image",
@@ -1444,6 +1444,26 @@
       "date": "2026-12-22",
       "lab": "DeepSeek",
       "type": "price",
+      "title": "DeepSeek V4.1 Flash price increase",
+      "summary": "Input $0.034 -> $0.15/1M (+341.2%); Output $0.46 -> $0.6/1M (+30.4%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "DeepSeek",
+      "type": "price",
       "title": "DeepSeek V4.1 Flash price cut",
       "summary": "Output $0.6 -> $0.46/1M (-23.3%)",
       "model": "deepseek-v4-1-flash",
@@ -1818,26 +1838,6 @@
       "summary": "Input $0.2 -> $0.1/1M (-50.0%); Output $0.4 -> $0.34/1M (-15.0%)",
       "model": "gemma-4-31b",
       "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-07",
-      "lab": "NVIDIA",
-      "type": "price",
-      "title": "Nemotron 3 Ultra price cut",
-      "summary": "Input $0.5 -> $0.25/1M (-50.0%); Output $2.15 -> $2/1M (-7.0%)",
-      "model": "nemotron-3-ultra",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-06",
-      "lab": "Moonshot AI",
-      "type": "price",
-      "title": "Kimi K3.1 Pro price cut",
-      "summary": "Output $8.8 -> $8.1/1M (-8.0%)",
-      "model": "kimi-k3-1-pro",
-      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
       "auto": true
     }
   ],
