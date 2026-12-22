@@ -6,7 +6,7 @@
   {"slug":"veena","brand":"Veena","network":"direct","url":"https://www.veena.studio/","subid_param":null,"commission":"30%, code COMPUTERTECHVDXBZK","cookie_days":null,"status":"live","added":"2026-12-19"},
   {"slug":"collabpals","brand":"CollabPals","network":"direct","url":"https://www.collabpals.com/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
   {"slug":"speechify","brand":"Speechify","network":"direct","url":"https://speechify.com/","subid_param":null,"commission":"30%","cookie_days":null,"status":"pending","added":"2026-12-19"},
-  {"slug":"kreator","brand":"Kreator","network":"direct","url":"https://kreator.ai/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
+  {"slug":"kreator","brand":"Kreator","network":"tolt","url":"https://kreator.ai/?ref=sawyer","subid_param":null,"commission":"25% lifetime recurring","cookie_days":null,"status":"live","added":"2026-12-19"},
   {"slug":"poko","brand":"Poko","network":"rewardful","url":"https://poko.video/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
   {"slug":"strawberry","brand":"Strawberry","network":"direct","url":"https://strawberrybrowser.com/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
   {"slug":"mices","brand":"Mices","network":"direct","url":"https://mices.lol/","subid_param":null,"commission":"Unconfirmed","cookie_days":null,"status":"pending","added":"2026-12-19"},
