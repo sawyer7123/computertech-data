@@ -1,0 +1,77 @@
+<!-- Title: 242 AI Articles, Then Google Dropped Us: Our Recovery Log -->
+<!-- Slug: google-dropped-our-ai-content-site -->
+<!-- Meta description: We published 242 AI-written articles in 9 weeks. Google dropped them on April 15. Our daily Search Console data, and what we changed since. -->
+<!-- Byline: ComputerTech Team | Published Dec 2026 | Category: Behind the scenes -->
+
+<p><strong>Short version:</strong> we launched computertech.co in February 2026 with 242 AI-written articles, 100 of them on the first day. Google showed our pages for about nine weeks and sent us 49 clicks in total. On April 15 our daily Google impressions fell from 111 to 17, and from June on, only one or two of our pages appeared in Google at all. Since December we have been rebuilding the site around things we can measure and test ourselves. This page logs what happened, what we changed, and the numbers so far. We will add to it every month, including if nothing improves.</p>
+
+<h2>What we published, and how fast</h2>
+<p>We set the site up in about a day. Our WordPress records show the pace:</p>
+<ul>
+<li>100 posts published on February 6, 2026, and 115 by the end of February 7.</li>
+<li>242 posts between February 6 and April 7: 138 tool reviews, 45 guides, 22 "best of" lists, 21 comparisons and 16 "alternatives" pages.</li>
+<li>Median length: 3,256 words. Long, formatted and confident. We had not tested most of the tools we reviewed.</li>
+</ul>
+<p>Some reviews made claims we could not back up. Our ElevenLabs review said its voices "fooled 9 out of 10 listeners" and were "89.6% indistinguishable" from people. We never ran that test. Our AI website builder list described hands-on tests that never happened. We removed both in December.</p>
+
+<h2>What Google did, day by day</h2>
+<figure>
+<img src="[CHART_URL]" alt="Line chart of daily Google impressions for computertech.co from Feb 8 to May 31, 2026, on a log scale: a spike to about 11,700 a day on Feb 22, around 100 to 200 a day through March and early April, then a drop from 111 to 17 a day on April 15 and near zero by late May" width="1500" height="690">
+<figcaption>Daily Google impressions, Feb 8 to May 31, 2026, from our Search Console account. Days with zero impressions sit at the bottom of the log scale.</figcaption>
+</figure>
+<p>Search Console tells a different story from the one we expected. We assumed we had built up traffic and then lost it. We never had much to lose.</p>
+<ul>
+<li><strong>Feb 8 to 20:</strong> Google started showing our pages within two days of launch, at 3 to 200 impressions a day, mostly from page two of results or lower.</li>
+<li><strong>Feb 21 to 27:</strong> 50,435 impressions and 43 clicks in one week. One page did 85% of it: our Grok 4.2 review, published while people searched for Grok 4.2 benchmarks. Impressions fell from 10,292 on Feb 26 to 94 on Feb 28 as that search interest faded. February's 51,551 impressions look impressive in a monthly report, but 98% came from that single week.</li>
+<li><strong>March 1 to April 14:</strong> usually around 100 impressions a day (between 32 and 227) across roughly 225 pages, and 4 clicks in six weeks. Google's March spam update (March 24 to 25) and core update (March 27 to April 8) came and went with no clear change in our numbers.</li>
+<li><strong>April 15:</strong> impressions fell from 111 to 17 in one day. In April, 225 of our pages got at least one impression. In May, 7 did. From June to December, one or two pages a month did, mostly the homepage.</li>
+</ul>
+<p>We can show when it happened. We cannot prove why. Around the same time, other site owners reported that Google was dropping pages from its index at a higher rate than usual from early April. Google's John Mueller said on April 30 that he saw nothing exceptional (<a href="https://www.seroundtable.com/google-search-deindexing-urls-41252.html">Search Engine Roundtable</a>). Our best explanation: we gave Google 242 long pages with little first-hand evidence, on a brand-new domain, within nine weeks. After testing them, Google decided it did not need them.</p>
+
+<h2>Bing kept sending visitors</h2>
+<p>Google is not the only search engine, and our analytics showed that early. In the 90 days to December 16, real visitors (after we filtered out bots) arrived from search like this:</p>
+<table>
+<thead><tr><th>Search engine</th><th>Sessions, 90 days</th></tr></thead>
+<tbody>
+<tr><td>Bing</td><td>545</td></tr>
+<tr><td>DuckDuckGo</td><td>249</td></tr>
+<tr><td>Yahoo (all regions)</td><td>about 75</td></tr>
+<tr><td>Ecosia</td><td>22</td></tr>
+<tr><td>Google</td><td>21</td></tr>
+</tbody>
+</table>
+<p>DuckDuckGo and Yahoo draw most of their results from Bing's index, so most of our search traffic came from one engine that still indexes the pages Google dropped. The pages real visitors landed on most were reviews of new and trending tools: Speechify, Adobe Firefly, Midjourney, Notion AI alternatives, Claude computer use.</p>
+<p>One more trap: our raw Google Analytics numbers were about 78% bots. Over the same 90 days, one country alone (Singapore) logged 8,161 sessions with 0.2% engagement. Filter bots out before you judge anything.</p>
+
+<h2>What we changed in December</h2>
+<p>Google's John Mueller has said that rewriting AI content by hand "won't make it authentic" and that a site in this state should be approached "as essentially starting over" (<a href="https://www.searchenginejournal.com/googles-mueller-says-sites-in-a-bad-state-may-need-to-start-over/562109/">Search Engine Journal</a>, Nov 2025). We followed that advice. We did not rewrite 242 posts. We cut most of them from search and built things only we can offer.</p>
+<ol>
+<li><strong>Removed most of the archive from search.</strong> 168 of the 242 posts now carry a noindex tag. They stay online for anyone who has the link, but we no longer ask search engines to rank them. We merged 11 near-duplicates. 74 of the original posts remain indexable, next to our tools and guides, and we are updating each one.</li>
+<li><strong>Deleted claims we cannot prove.</strong> That covers the ElevenLabs listener figures, the website builder "tests", and seven products that have shut down or been retired (LOVO, Resemble, Stencil, Mem, GrowthBar, Continue and Cody) from six lists.</li>
+<li><strong>Built tools that produce our own data.</strong> These are free browser tools at <a href="/tools/">/tools/</a>: a "Can my PC run it?" checker for local AI models, a PC build planner, a model leaderboard, a transcriber, an OCR tool, a background remover, text to speech, and an error-code fixer covering 269 errors. The <a href="/local-ai-lab/">Local AI Lab</a> benchmarks AI models on your own GPU in the browser. Its results come from real runs, and a GPU or model page appears only after 5 runs.</li>
+<li><strong>Fixed the technical debt.</strong> Duplicate FAQ markup on 96 posts, internal links to redirects, 19 pages with no internal links pointing to them, and a Local AI Lab page that blocked the browser for 7 seconds on mobile.</li>
+<li><strong>Published how we work.</strong> Our <a href="/editorial-standards/">editorial standards</a> page explains what we test and how we use AI. Every review we update now has to say whether we tested the tool hands-on or researched it.</li>
+</ol>
+
+<h2>Results so far (December 22)</h2>
+<ul>
+<li>Real visitors, week of Dec 14 to 20: 166 sessions, up 18% from the week before. Most of the gain came from direct visits. Search traffic held flat.</li>
+<li>Google Search Console, Dec 13 to 19: 2 clicks and 6 impressions. Those are our first Google clicks since April.</li>
+<li>Google's URL Inspection on Dec 21, for 11 key pages: 1 indexed (the homepage), 3 "crawled, currently not indexed", 7 "URL is unknown to Google".</li>
+</ul>
+<p>So Google has not come back yet. Expect that to take months, if it happens at all. Our next update will report Google indexing for the same 11 pages, search clicks by engine, and which kinds of pages (reviews, tools, error fixes) earn visits.</p>
+
+<h2>What we would tell anyone about to do the same</h2>
+<ul>
+<li><strong>A spike is not trust.</strong> One timely page can make a monthly report look strong. Check the daily data and the number of pages that get impressions.</li>
+<li><strong>Publishing speed is visible.</strong> 100 posts on day one on a new domain likely told search engines how the content was made, whatever each page said.</li>
+<li><strong>Check Bing before you give up.</strong> Bing, DuckDuckGo and Yahoo together sent us about 40 times as many search visitors as Google over the last 90 days.</li>
+<li><strong>Measure something.</strong> The pages that still get visits either cover something new or contain data the reader cannot get elsewhere.</li>
+</ul>
+
+<h2>Update log</h2>
+<ul>
+<li><strong>Dec 22, 2026:</strong> first version, with data from Feb 6 to Dec 21, 2026.</li>
+</ul>
+
+<p><em>How we made this: all numbers come from our own Google Search Console, Google Analytics 4 (bot-filtered) and WordPress records, pulled Dec 18 to 22, 2026. AI tools helped analyse the data and draft the text, and we checked every number against the source exports. This article contains no affiliate links.</em></p>
