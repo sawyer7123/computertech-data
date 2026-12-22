@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -667,7 +667,7 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.034,
+      "priceIn": 0.15,
       "priceOut": 0.6,
       "modalities": [
         "text",
@@ -1008,8 +1008,8 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.037,
-      "priceOut": 0.17,
+      "priceIn": 0.09,
+      "priceOut": 0.36,
       "modalities": [
         "text"
       ],
@@ -1346,9 +1346,180 @@
       "openrouter": "mistralai/mistral-5-nano",
       "uses": [],
       "auto": true
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "name": "Claude Sonnet 5.6",
+      "lab": "Anthropic",
+      "open": false,
+      "released": "2026-12-21",
+      "context": 1000000,
+      "maxOutput": 128000,
+      "priceIn": 2.0,
+      "priceOut": 10.0,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-22. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/anthropic/claude-sonnet-5.6"
+      ],
+      "openrouter": "anthropic/claude-sonnet-5.6",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "claude-opus-5-6",
+      "name": "Claude Opus 5.6",
+      "lab": "Anthropic",
+      "open": false,
+      "released": "2026-12-21",
+      "context": 1000000,
+      "maxOutput": 128000,
+      "priceIn": 4.0,
+      "priceOut": 20.0,
+      "modalities": [
+        "text",
+        "image",
+        "file"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-22. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/anthropic/claude-opus-5.6"
+      ],
+      "openrouter": "anthropic/claude-opus-5.6",
+      "uses": [],
+      "auto": true
+    },
+    {
+      "id": "gpt-6-2-cyber",
+      "name": "GPT-6.2 Cyber",
+      "lab": "OpenAI",
+      "open": false,
+      "released": "2026-12-21",
+      "context": 1050000,
+      "maxOutput": 128000,
+      "priceIn": 40.0,
+      "priceOut": 200.0,
+      "modalities": [
+        "text"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-22. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/openai/gpt-6.2-cyber"
+      ],
+      "openrouter": "openai/gpt-6.2-cyber",
+      "uses": [],
+      "auto": true
     }
   ],
   "news": [
+    {
+      "date": "2026-12-22",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash price increase",
+      "summary": "Input $0.034 -> $0.15/1M (+341.2%); Output $0.46 -> $0.6/1M (+30.4%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash price cut",
+      "summary": "Output $0.6 -> $0.46/1M (-23.3%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price increase",
+      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price increase",
+      "summary": "Input $0.037 -> $0.09/1M (+143.2%); Output $0.17 -> $0.36/1M (+111.8%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "Anthropic",
+      "type": "new_model",
+      "title": "New model: Claude Sonnet 5.6",
+      "summary": "$2 in / $10 out per 1M tokens, 1M context",
+      "model": "claude-sonnet-5-6",
+      "url": "https://openrouter.ai/anthropic/claude-sonnet-5.6",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "Anthropic",
+      "type": "new_model",
+      "title": "New model: Claude Opus 5.6",
+      "summary": "$4 in / $20 out per 1M tokens, 1M context",
+      "model": "claude-opus-5-6",
+      "url": "https://openrouter.ai/anthropic/claude-opus-5.6",
+      "auto": true
+    },
+    {
+      "date": "2026-12-22",
+      "lab": "OpenAI",
+      "type": "new_model",
+      "title": "New model: GPT-6.2 Cyber",
+      "summary": "$40 in / $200 out per 1M tokens, 1.05M context",
+      "model": "gpt-6-2-cyber",
+      "url": "https://openrouter.ai/openai/gpt-6.2-cyber",
+      "auto": true
+    },
     {
       "date": "2026-12-21",
       "lab": "Moonshot AI",
@@ -1667,86 +1838,6 @@
       "summary": "Input $0.2 -> $0.1/1M (-50.0%); Output $0.4 -> $0.34/1M (-15.0%)",
       "model": "gemma-4-31b",
       "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-07",
-      "lab": "NVIDIA",
-      "type": "price",
-      "title": "Nemotron 3 Ultra price cut",
-      "summary": "Input $0.5 -> $0.25/1M (-50.0%); Output $2.15 -> $2/1M (-7.0%)",
-      "model": "nemotron-3-ultra",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-06",
-      "lab": "Moonshot AI",
-      "type": "price",
-      "title": "Kimi K3.1 Pro price cut",
-      "summary": "Output $8.8 -> $8.1/1M (-8.0%)",
-      "model": "kimi-k3-1-pro",
-      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "auto": true
-    },
-    {
-      "date": "2026-12-05",
-      "lab": "OpenAI",
-      "type": "price",
-      "title": "gpt-oss-120b price increase",
-      "summary": "Input $0.03 -> $0.09/1M (+200.0%); Output $0.187 -> $0.36/1M (+92.5%)",
-      "model": "gpt-oss-120b",
-      "url": "https://openrouter.ai/openai/gpt-oss-120b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "MiniMax",
-      "type": "price",
-      "title": "MiniMax M3.1 Flash price cut",
-      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
-      "model": "minimax-m3-1-flash",
-      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "Moonshot AI",
-      "type": "price",
-      "title": "Kimi K3.1 Pro price cut",
-      "summary": "Input $2 -> $0.253/1M (-87.3%); Output $10 -> $8.8/1M (-12.0%)",
-      "model": "kimi-k3-1-pro",
-      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price cut",
-      "summary": "Input $0.2 -> $0.0505/1M (-74.8%); Output $0.6 -> $0.48/1M (-20.0%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "Zhipu AI",
-      "type": "price",
-      "title": "GLM-5.3 price cut",
-      "summary": "Input $0.9 -> $0.0697/1M (-92.3%); Output $4 -> $1.4/1M (-65.0%)",
-      "model": "glm-5-3",
-      "url": "https://openrouter.ai/z-ai/glm-5.3",
-      "auto": true
-    },
-    {
-      "date": "2026-12-04",
-      "lab": "Xiaomi",
-      "type": "price",
-      "title": "MiMo-V2.6-Pro price increase",
-      "summary": "Input $0.39 -> $0.435/1M (+11.5%); Output $0.78 -> $0.87/1M (+11.5%)",
-      "model": "mimo-v2-6-pro",
-      "url": "https://openrouter.ai/xiaomi/mimo-v2.6-pro",
       "auto": true
     }
   ],
