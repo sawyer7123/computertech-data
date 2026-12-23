@@ -39,8 +39,9 @@ function ct_money_link_slug($link) {
     return is_string($slug) && preg_match('/^[a-z0-9-]{1,60}$/D', $slug) ? $slug : '';
 }
 
-function ct_money_track_redirect($link, $redirect_url, $redirect_type) {
+function ct_money_track_redirect($link, $redirect_url, $redirect_type, $query = null) {
     try {
+        $query = is_array($query) ? $query : $_GET;
         $slug = ct_money_link_slug($link);
         if (!$slug) {
             return;
@@ -51,16 +52,16 @@ function ct_money_track_redirect($link, $redirect_url, $redirect_type) {
         $bot = trim($ua) === '' ||
             preg_match('/bot|crawl|spider|slurp|bing|preview|fetch|curl|wget|python|headless|lighthouse|^WordPress\//i', $ua) ||
             ($remote !== '' && ($remote === $server || $remote === '127.0.0.1' || $remote === '::1'));
-        $verified = !$bot && isset($_GET['ctv']) && $_GET['ctv'] === '1';
+        $verified = !$bot && isset($query['ctv']) && $query['ctv'] === '1';
         $page = ct_money_referrer_path();
-        if ($verified && isset($_GET['from']) && is_string($_GET['from'])) {
-            $from = wp_unslash($_GET['from']);
+        if ($verified && isset($query['from']) && is_string($query['from'])) {
+            $from = wp_unslash($query['from']);
             if (preg_match('~^/[A-Za-z0-9/_.%-]{0,199}$~D', $from)) {
                 $page = $from;
             }
         }
-        $placement = isset($_GET['p']) && is_string($_GET['p'])
-            ? substr(sanitize_key(wp_unslash($_GET['p'])), 0, 80) : '';
+        $placement = isset($query['p']) && is_string($query['p'])
+            ? substr(sanitize_key(wp_unslash($query['p'])), 0, 80) : '';
         $country = $_SERVER['HTTP_CF_IPCOUNTRY'] ?? null;
         if (!is_string($country) || !preg_match('/^[A-Z]{2}$/D', $country)) {
             $country = null;
@@ -88,6 +89,17 @@ function ct_money_track_redirect($link, $redirect_url, $redirect_type) {
     }
 }
 add_action('ta_before_link_redirect', 'ct_money_track_redirect', 10, 3);
+
+/* ThirstyAffiliates' JavaScript redirect resolves reader clicks through admin-ajax.php and never requests /go/,
+ * so those clicks fire this hook instead. The clicked link's query string arrives in the qs field. */
+function ct_money_track_redirect_ajax($link, $redirect_url, $redirect_type) {
+    $query = array();
+    if (isset($_POST['qs']) && is_string($_POST['qs'])) {
+        parse_str(wp_unslash($_POST['qs']), $query);
+    }
+    ct_money_track_redirect($link, $redirect_url, $redirect_type, $query);
+}
+add_action('ta_before_link_redirect_ajax', 'ct_money_track_redirect_ajax', 10, 3);
 
 function ct_money_registry() {
     $key = 'ct_money_links_v1';
