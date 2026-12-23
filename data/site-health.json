@@ -1,14 +1,14 @@
 {
- "updated": "2026-12-23T03:19:09Z",
+ "updated": "2026-12-23T12:17:52Z",
  "status": "ok",
  "problems": [],
  "warnings": [],
  "home": {
   "code": 200,
-  "ms": 523
+  "ms": 650
  },
  "certDaysLeft": 84,
- "pagesChecked": 56,
+ "pagesChecked": 58,
  "sitemapUrls": 129,
  "goLinks": {
   "/go/byword/": {
@@ -130,6 +130,15 @@
    "homeMs": 523,
    "problems": 0,
    "pagesChecked": 56,
+   "goChecked": 0
+  },
+  {
+   "t": "2026-12-23T12:17:52Z",
+   "ok": true,
+   "homeCode": 200,
+   "homeMs": 650,
+   "problems": 0,
+   "pagesChecked": 58,
    "goChecked": 0
   }
  ]
