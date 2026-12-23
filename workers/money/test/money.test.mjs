@@ -199,3 +199,23 @@ test("link checker rejects an unrelated redirect without attribution", async t =
   const result = await checkLink({ url: "https://brand.test/?via=abc" });
   assert.equal(result.ok, 0);
 });
+
+test("own-page clicks are counted apart from clicks with no site referrer", async () => {
+  const env = setup();
+  const click = r => request(env, "/v1/click", r, env.CLICK_KEY);
+  await click({ slug: "pictory", page: "/pictory-ai-review/" });
+  await click({ slug: "pictory", page: "/(external)" });
+  await click({ slug: "pictory", page: "/(external)" });
+  await click({ slug: "byword", page: "/(external)", bot: 1 });
+  const s = await summary(env.DB, now);
+  assert.equal(s.clicks.d30, 3);
+  assert.equal(s.clicks.own_d30, 1);
+  assert.equal(s.clicks.own_today, 1);
+  assert.equal(s.clicks.own_d7, 1);
+  assert.equal(s.clicks.unknown_d30, 2);
+  assert.equal(s.clicks.bots_filtered_30d, 1);
+  assert.deepEqual(s.by_page.map(p => p.page), ["/pictory-ai-review/"]);
+  const pictory = s.by_program.find(p => p.program === "Pictory");
+  assert.equal(pictory.clicks_30d, 3);
+  assert.equal(pictory.clicks_own_30d, 1);
+});

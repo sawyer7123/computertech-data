@@ -1,6 +1,8 @@
 import links from "../links.json" with { type: "json" };
 
 const DAY = 86400;
+// Page recorded when a click has no computertech.co referrer (see wp/ct-money.php).
+export const EXTERNAL = "/(external)";
 const zone = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/Edmonton", year: "numeric", month: "2-digit",
   day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit",
@@ -52,8 +54,13 @@ export async function summary(db, now = Date.now()) {
     count(CASE WHEN bot=0 AND ts>=? THEN 1 END) today,
     count(CASE WHEN bot=0 AND ts>=? THEN 1 END) d7,
     count(CASE WHEN bot=0 THEN 1 END) d30,
+    count(CASE WHEN bot=0 AND page!=? AND ts>=? THEN 1 END) own_today,
+    count(CASE WHEN bot=0 AND page!=? AND ts>=? THEN 1 END) own_d7,
+    count(CASE WHEN bot=0 AND page!=? THEN 1 END) own_d30,
+    count(CASE WHEN bot=0 AND page=? THEN 1 END) unknown_d30,
     count(CASE WHEN bot=1 THEN 1 END) bots_filtered_30d
-    FROM clicks WHERE ts BETWEEN ? AND ?`, today, ts - 7 * DAY, ts - 30 * DAY, ts);
+    FROM clicks WHERE ts BETWEEN ? AND ?`, today, ts - 7 * DAY,
+    EXTERNAL, today, EXTERNAL, ts - 7 * DAY, EXTERNAL, EXTERNAL, ts - 30 * DAY, ts);
 
   const programs = new Map(), pages = new Map();
   function program(name, network) {
@@ -62,7 +69,7 @@ export async function summary(db, now = Date.now()) {
     const key = `${network}:${slug}`;
     if (!programs.has(key)) programs.set(key, {
       program: link?.brand ?? name, network, month_cad: 0, ytd_cad: 0,
-      pending_cad: 0, clicks_30d: 0, earnings_count: 0
+      pending_cad: 0, clicks_30d: 0, clicks_own_30d: 0, earnings_count: 0
     });
     return programs.get(key);
   }
@@ -80,8 +87,9 @@ export async function summary(db, now = Date.now()) {
     WHERE bot=0 AND ts BETWEEN ? AND ? GROUP BY slug,page`, ts - 30 * DAY, ts)) {
     const l = links.find(l => l.slug === c.slug);
     active.add(c.slug);
-    program(c.slug, l?.network ?? "direct").clicks_30d += c.n;
-    page(c.page).clicks_30d += c.n;
+    const p = program(c.slug, l?.network ?? "direct");
+    p.clicks_30d += c.n;
+    if (c.page !== EXTERNAL) { p.clicks_own_30d += c.n; page(c.page).clicks_30d += c.n; }
   }
 
   for (const r of await all(`SELECT program,network,count(*) n,
@@ -127,7 +135,7 @@ export async function summary(db, now = Date.now()) {
 
   return {
     updated: new Date(now).toISOString(), currency: "CAD", totals, clicks, monthly,
-    by_program: [...programs.values()].sort((a, b) => b.month_cad - a.month_cad),
+    by_program: [...programs.values()].sort((a, b) => b.month_cad - a.month_cad || b.clicks_own_30d - a.clicks_own_30d),
     by_page: [...pages.values()].sort((a, b) =>
       b.clicks_30d - a.clicks_30d || b.earnings_cad_90d - a.earnings_cad_90d).slice(0, 25),
     idle_links: live.filter(slug => !active.has(slug)),

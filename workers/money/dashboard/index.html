@@ -86,6 +86,8 @@ footer{padding:0 0 30px}
   .telemetry b{display:block;margin:3px 0 0}.main-value{font-size:clamp(42px,13vw,68px)}
   .verdict{font-size:22px}.page-name{font-size:12px}.data{font-size:12px}
 }
+.hero .note{grid-column:1/-1;display:block;margin-top:-6px}
+.muted{color:var(--muted);margin-left:6px}
 </style>
 </head>
 <body>
@@ -189,15 +191,20 @@ function render(data,sample=false){
     el(box,"div","label",label);el(box,"div","value",cad(value));
   }
   const telemetry=el(hero,"div","telemetry");
-  for(const [label,value]of [["Clicks today",num(c.today)],["7 days",num(c.d7)],["30 days",num(c.d30)],
+  /* Lead with clicks from our own pages; clicks with no computertech.co referrer are shown apart. */
+  const split=c.own_d30!=null;
+  for(const [label,value]of [[split?"Clicks from our pages · today":"Clicks today",num(split?c.own_today:c.today)],
+    ["7 days",num(split?c.own_d7:c.d7)],["30 days",num(split?c.own_d30:c.d30)],
+    ...(split?[["Unknown source · 30d",num(c.unknown_d30)]]:[]),
     ["Bots filtered · 30d",num(c.bots_filtered_30d)],["All time",cad(t.all_time_cad)]]){
     const item=el(telemetry,"div","label",label);el(item,"b","",value);
   }
+  if(split)el(hero,"small","note","Unknown source = a /go/ visit that didn't come from a page on our site (no referrer): saved links, link previews, apps or unflagged bots. Not counted as reader clicks.");
   const by=panel("By program","wide");
   const scroll=el(by,"div","scroll");scroll.tabIndex=0;
   scroll.setAttribute("aria-label","Program earnings table");
   const table=el(scroll,"table"),head=el(el(table,"thead"),"tr");
-  for(const name of ["Program","Network","This month","YTD","Pending","Clicks · 30d"])
+  for(const name of ["Program","Network","This month","YTD","Pending","Clicks from our pages · 30d"])
     el(head,"th","",name).scope="col";
   const body=el(table,"tbody");
   const max=Math.max(0,...programs.map(p=>p.month_cad));
@@ -206,7 +213,9 @@ function render(data,sample=false){
     el(tr,"td","",p.program);el(tr,"td","",p.network);
     const cell=el(tr,"td","",cad(p.month_cad));bar(cell,p.month_cad,max);
     el(tr,"td","",cad(p.ytd_cad));el(tr,"td","",cad(p.pending_cad));
-    el(tr,"td","",num(p.clicks_30d));
+    const cc=el(tr,"td","",num(p.clicks_own_30d??p.clicks_30d));
+    const extra=(p.clicks_30d||0)-(p.clicks_own_30d??p.clicks_30d??0);
+    if(extra>0)el(cc,"small","muted"," +"+num(extra)+" unknown");
   }
   if(!programs.length)el(by,"small","","No program activity");
   trend(data.monthly||[]);
@@ -247,7 +256,7 @@ const demo={
   updated:"2026-07-14T18:00:00Z",currency:"CAD",
   totals:{month_cad:1248.65,last_month_cad:1016.2,ytd_cad:6382.4,pending_cad:315.5,
     paid_cad:4820.9,all_time_cad:8104.75},
-  clicks:{today:34,d7:238,d30:1064,bots_filtered_30d:72},
+  clicks:{today:34,d7:238,d30:1064,own_today:29,own_d7:201,own_d30:902,unknown_d30:162,bots_filtered_30d:72},
   by_program:[
     {program:"Pictory",network:"direct",month_cad:628.4,ytd_cad:3024.4,pending_cad:155,clicks_30d:514,earnings_count:32},
     {program:"Synthesia",network:"rewardful",month_cad:420.25,ytd_cad:2318,pending_cad:100.5,clicks_30d:368,earnings_count:21},
