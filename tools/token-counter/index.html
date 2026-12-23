@@ -59,6 +59,7 @@ body{margin:0;background:var(--void);color:var(--ink);font:16px/1.55 'Schibsted 
 .ctt .num{text-align:right;font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums}
 .ctt .tag{font:500 11px 'IBM Plex Mono',monospace;border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--mut)}
 .ctt .tag.x{color:var(--cyan);border-color:var(--deep)}
+.ctt .tag.warn{color:#fbbf24;border-color:#78350f;cursor:help}
 .ctt .note{color:var(--mut);font-size:13px;margin-top:10px}
 .ctt .viz{margin-top:24px}
 .ctt .tokens{background:var(--void);border:1px solid var(--line);border-radius:4px;padding:12px;font:400 14px/1.9 'IBM Plex Mono',monospace;white-space:pre-wrap;word-break:break-word;max-height:340px;overflow:auto}
@@ -259,7 +260,7 @@ function renderModels(){
   var h=rows.map(function(r){var m=r.m, used=m.ctx?(r.t.n+out)/m.ctx:0, pct=Math.min(1,used), tr=r.tr;
     var cls=[];if(r.c===minC&&counts.o200k>0)cls.push("cheap");if(m.id===cur)cls.push("curr");
     var trs=tr?'<span class="trend '+(tr.ch<0?'dn':'up')+'" title="Change in list price since '+esc(niceDate(histFrom))+' (input plus 3 times output)">'+(tr.ch<0?'▼ ':'▲ ')+Math.abs(tr.ch).toFixed(0)+'% '+esc(niceDate(tr.date))+'</span>':(hist&&hist[m.id]?'<span class="trend flat">steady</span>':'');
-    return '<tr'+(cls.length?' class="'+cls.join(" ")+'"':'')+'><td>'+esc(m.name)+' <span class="tag'+(m.open?' x':'')+'">'+esc(m.lab)+(m.open?' · open':'')+'</span></td>'+
+    return '<tr'+(cls.length?' class="'+cls.join(" ")+'"':'')+'><td>'+esc(m.name)+' <span class="tag'+(m.open?' x':'')+'">'+esc(m.lab)+(m.open?' · open':'')+'</span>'+(m.w?' <span class="tag warn" title="'+esc(m.w)+'">30-day retention</span>':'')+'</td>'+
     '<td class="num">'+(m.q!=null?m.q:'—')+'</td>'+
     '<td class="num">'+(r.t.ex?'':'≈ ')+fmt(r.t.n)+'</td>'+
     '<td><span class="fit'+(used>1?' over':'')+'"><i style="width:'+(Math.max(2,pct*90)).toFixed(0)+'px"></i><span class="mono" style="text-transform:none">'+(used>1?'too big':(used*100<0.1&&used>0?'<0.1':(used*100).toFixed(used<0.1?1:0))+'%')+(m.ctx?' of '+short(m.ctx):'')+'</span></span></td>'+
@@ -358,7 +359,7 @@ $("loadx").onclick=function(){
 var SAMPLE="You are a helpful assistant for a hardware store. Answer in two sentences or fewer.\n\nCustomer: I'm building a PC for running local AI models like Llama and Qwen. Is 16 GB of VRAM enough, or should I save for a 24 GB card?\n\nfunction estimateCost(tokensIn, tokensOut, priceIn, priceOut) {\n  return (tokensIn * priceIn + tokensOut * priceOut) / 1_000_000;\n}\n\nEmoji and other languages cost more tokens: 🚀 Grüße aus Calgary! こんにちは。";
 
 fetch(MODELS_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){
-  if(d&&d.models&&d.models.length){models=d.models.map(function(m){return {id:m.id,name:m.name,lab:m.lab,open:m.open,ctx:m.context,pi:m.priceIn,po:m.priceOut,q:m.bench&&m.bench.aaIndex}});fillCur();priceDate=d.updated||priceDate;renderModels()}
+  if(d&&d.models&&d.models.length){models=d.models.map(function(m){return {id:m.id,name:m.name,lab:m.lab,open:m.open,ctx:m.context,pi:m.priceIn,po:m.priceOut,q:m.bench&&m.bench.aaIndex,w:m.warning}});fillCur();priceDate=d.updated||priceDate;renderModels()}
 }).catch(function(){});
 fetch(HIST_URL,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(d&&d.models){hist=d.models;histFrom=d.firstDate;renderModels()}}).catch(function(){});
 
