@@ -2,6 +2,9 @@
 /**
  * Plugin Name: ComputerTech Affiliate Money
  * Description: Records anonymous ThirstyAffiliates clicks and adds supported page tags.
+ * A tiny footer script marks real clicks: on a trusted click on a /go/ link it adds ctv=1 and from=<page path>
+ * to the link, so the hub can tell reader clicks (verified) from raw hits by bots, previews, link checks
+ * and WordPress itself (pingbacks). Raw hits are still logged, as verified=0.
  * Rollback: Delete this file from wp-content/mu-plugins/.
  */
 
@@ -43,8 +46,19 @@ function ct_money_track_redirect($link, $redirect_url, $redirect_type) {
             return;
         }
         $ua = is_string($_SERVER['HTTP_USER_AGENT'] ?? null) ? $_SERVER['HTTP_USER_AGENT'] : '';
+        $remote = is_string($_SERVER['REMOTE_ADDR'] ?? null) ? $_SERVER['REMOTE_ADDR'] : '';
+        $server = is_string($_SERVER['SERVER_ADDR'] ?? null) ? $_SERVER['SERVER_ADDR'] : '';
         $bot = trim($ua) === '' ||
-            preg_match('/bot|crawl|spider|slurp|bing|preview|fetch|curl|wget|python|headless|lighthouse/i', $ua);
+            preg_match('/bot|crawl|spider|slurp|bing|preview|fetch|curl|wget|python|headless|lighthouse|^WordPress\//i', $ua) ||
+            ($remote !== '' && ($remote === $server || $remote === '127.0.0.1' || $remote === '::1'));
+        $verified = !$bot && isset($_GET['ctv']) && $_GET['ctv'] === '1';
+        $page = ct_money_referrer_path();
+        if ($verified && isset($_GET['from']) && is_string($_GET['from'])) {
+            $from = wp_unslash($_GET['from']);
+            if (preg_match('~^/[A-Za-z0-9/_.%-]{0,199}$~D', $from)) {
+                $page = $from;
+            }
+        }
         $placement = isset($_GET['p']) && is_string($_GET['p'])
             ? substr(sanitize_key(wp_unslash($_GET['p'])), 0, 80) : '';
         $country = $_SERVER['HTTP_CF_IPCOUNTRY'] ?? null;
@@ -53,9 +67,10 @@ function ct_money_track_redirect($link, $redirect_url, $redirect_type) {
         }
         $body = wp_json_encode(array(
             'slug' => $slug,
-            'page' => ct_money_referrer_path(),
+            'page' => $page,
             'placement' => $placement === '' ? null : $placement,
             'bot' => $bot ? 1 : 0,
+            'verified' => $verified ? 1 : 0,
             'country' => $country,
         ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
         if (!$body) {
@@ -107,6 +122,9 @@ function ct_money_registry() {
 
 function ct_money_tag_redirect($url, $link) {
     try {
+        if (is_string($url)) {
+            $url = remove_query_arg(array('ctv', 'from'), $url);
+        }
         $slug = ct_money_link_slug($link);
         if (!$slug || !is_string($url)) {
             return $url;
@@ -132,3 +150,12 @@ function ct_money_tag_redirect($url, $link) {
     }
 }
 add_filter('ta_filter_redirect_url', 'ct_money_tag_redirect', 10, 2);
+
+/* Marks real clicks: a trusted click (left, middle or keyboard) on a /go/ link on this site gets ctv=1 and the page path. */
+function ct_money_click_script() {
+    if (is_admin()) {
+        return;
+    }
+    echo "<script>(function(){function m(e){if(!e.isTrusted)return;var p=e.composedPath?e.composedPath():[e.target];for(var i=0;i<p.length;i++){var a=p[i];if(a&&a.tagName==='A'&&a.href){try{var u=new URL(a.href,location.href);if(u.hostname.replace(/^www\\./,'')!=='computertech.co'||!/^\\/go\\//.test(u.pathname))return;u.searchParams.set('ctv','1');u.searchParams.set('from',location.pathname.slice(0,199));a.href=u.href;}catch(x){}return;}}}document.addEventListener('click',m,true);document.addEventListener('auxclick',m,true);})();</script>\n";
+}
+add_action('wp_footer', 'ct_money_click_script', 99);

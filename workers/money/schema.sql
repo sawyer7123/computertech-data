@@ -5,7 +5,9 @@ CREATE TABLE IF NOT EXISTS clicks (
   page TEXT NOT NULL CHECK(length(page) <= 200 AND substr(page,1,1) = '/'),
   placement TEXT,
   bot INTEGER NOT NULL DEFAULT 0 CHECK(bot IN (0,1)),
-  country TEXT
+  country TEXT,
+  -- 1 = a script on our page saw a real (trusted) click before the visit; 0 = raw hit (bots, previews, link checks, scripts)
+  verified INTEGER NOT NULL DEFAULT 0 CHECK(verified IN (0,1))
 );
 CREATE INDEX IF NOT EXISTS clicks_ts ON clicks(ts);
 CREATE INDEX IF NOT EXISTS clicks_slug_ts ON clicks(slug,ts);
