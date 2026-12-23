@@ -1,0 +1,355 @@
+{
+ "note": "Round 2. Live block numbers. Same op format. Where a value starts with RULE:, follow it as an instruction. Policy: we have no test records, so every claim of hands-on testing, test durations or interviews comes out (Sawyer's rule: never claim tests we didn't run). Change 'tested' to 'compared' in titles, SEO titles, SEO descriptions and excerpts.",
+ "5022": [
+  [
+   12,
+   "p",
+   "set",
+   "How we compared them: we looked at each chatbot's current plans, models and features across four categories (writing, research, coding and everyday tasks), using each company's own documentation and published benchmarks. Free tiers were judged separately from paid plans."
+  ],
+  [
+   "heading",
+   "*",
+   "RULE:",
+   "Any heading 'How We Tested' becomes 'How We Compared'."
+  ]
+ ],
+ "2222": [
+  [
+   5,
+   "p",
+   "RULE:",
+   "Rewrite only the sentence containing 'only our testing does' so it makes no testing claim (e.g. '...only a side-by-side look at real plans and features does.'); keep the rest."
+  ],
+  [
+   "h2 How We Tested",
+   "h2",
+   "heading",
+   "How We Compared"
+  ],
+  [
+   221,
+   "p",
+   "sub",
+   [
+    "tools we’ve personally tested",
+    "tools we’ve researched"
+   ]
+  ],
+  [
+   "excerpt",
+   "*",
+   "set",
+   "Our current picks for AI writing in 2026: Jasper for marketing teams, Claude Pro for long-form writing, Copy.ai for small teams and Sudowrite for fiction, with prices checked December 23, 2026."
+  ],
+  [
+   "seo_title",
+   "*",
+   "RULE:",
+   "Replace '(15 Tested and Ranked)' with '(15 Compared)'."
+  ]
+ ],
+ "2370": [
+  [
+   2,
+   "p",
+   "del",
+   null
+  ],
+  [
+   1,
+   "p",
+   "sub",
+   [
+    "After testing 14 AI-powered solutions for six months",
+    "After comparing 14 AI-powered tools"
+   ]
+  ],
+  [
+   "excerpt+seo",
+   "*",
+   "RULE:",
+   "Excerpt: drop the '50+' testing claim and say 'We compared 14 AI tools for scheduling, writing, meetings and automation, with prices checked December 23, 2026.' SEO title '(14 Tested)' -> '(14 Compared)'. SEO description: 'tested' -> 'compared'."
+  ]
+ ],
+ "2385": [
+  [
+   1,
+   "p",
+   "sub",
+   [
+    "After testing 40+ AI tools",
+    "After comparing 40+ AI tools"
+   ]
+  ],
+  [
+   43,
+   "li",
+   "RULE:",
+   "Delete the 'Every tool on this list was personally tested' bullet and the next bullet ('We interviewed active YouTubers...'). In block 47 remove any testing/interview claim sentence; print me what you removed."
+  ],
+  [
+   "div box",
+   "*",
+   "RULE:",
+   "Delete the 'Updated March 2026: We've re-tested all 40+ tools...' box entirely."
+  ],
+  [
+   "screenshots",
+   "*",
+   "RULE:",
+   "Remove the 4 Feb 2026 pricing screenshots (vidiq-pricing.jpg x2, tubebuddy-pricing.jpg x2) and their figcaptions (61, 63, 105, 471)."
+  ],
+  [
+   "seo",
+   "*",
+   "RULE:",
+   "SEO description: 'tested' -> 'compared'."
+  ]
+ ],
+ "2374": [
+  [
+   1,
+   "p",
+   "sub",
+   [
+    "After testing 20 budget-friendly AI platforms in real small business scenarios",
+    "After comparing 20 budget-friendly AI platforms"
+   ]
+  ],
+  [
+   1,
+   "p",
+   "RULE:",
+   "Fix the mangled sentence 'Enterprise AI costs 0+/month per tool, but you need solutions under that actually move the needle.' to: 'Enterprise AI software can cost hundreds of dollars a month per tool, but you need affordable options that actually move the needle.'"
+  ],
+  [
+   "clerk",
+   "*",
+   "RULE:",
+   "Drop Clerk.io entirely (its heading, pricing list, why-great block, any table row, any TOC/jump link). The list becomes 19: update the title ('19 Affordable Solutions'), the SEO title, any '20 tools' mention in the text, and the numbering of later headings if numbered. Also the 'After comparing 20' sub above becomes 'After comparing 19'."
+  ],
+  [
+   "excerpt",
+   "*",
+   "set",
+   "Plans and prices checked December 23, 2026."
+  ],
+  [
+   "seo",
+   "*",
+   "RULE:",
+   "SEO description: 'tested' -> 'compared'."
+  ]
+ ],
+ "2307": [
+  [
+   3,
+   "p",
+   "sub",
+   [
+    "After testing over a dozen AI chatbots extensively",
+    "After comparing over a dozen AI chatbots"
+   ]
+  ],
+  [
+   13,
+   "tr",
+   "set",
+   "Local models (Gemma 4, Qwen4) | Privacy-focused users | Free (local) | Runs on your own device"
+  ],
+  [
+   172,
+   "p",
+   "set",
+   "Pricing: Free for everyday use / Meta One Core $7.99/month or Premium $19.99/month for higher limits"
+  ],
+  [
+   178,
+   "li",
+   "set",
+   "Image generation – Create and edit images with Muse Image"
+  ],
+  [
+   180,
+   "li",
+   "set",
+   "Muse Spark powered – Meta's newest model, which replaced Llama in Meta AI in April 2026"
+  ],
+  [
+   185,
+   "li",
+   "set",
+   "Free for everyday use – Paid Meta One plans only raise the limits"
+  ],
+  [
+   196,
+   "h2",
+   "heading",
+   "8. Local AI Options (Gemma 4, Qwen4, gpt-oss)"
+  ],
+  [
+   202,
+   "tr",
+   "set",
+   "Gemma 4 31B (Google) | 31B parameters | Strong all-rounder; fits a 24 GB GPU at 4-bit"
+  ],
+  [
+   203,
+   "tr",
+   "set",
+   "Qwen4 35B A3B (Alibaba) | 35B total, 3B active | Fast answers and long context on about 24 GB of memory"
+  ],
+  [
+   204,
+   "tr",
+   "set",
+   "gpt-oss-120b (OpenAI) | 117B total, 5.1B active | The most capable of these, if you have 64 GB or more of memory"
+  ],
+  [
+   205,
+   "tr",
+   "del",
+   null
+  ],
+  [
+   207,
+   "li",
+   "set",
+   "Install Ollama (ollama.com) or LM Studio"
+  ],
+  [
+   208,
+   "li",
+   "set",
+   "Download a model from inside the app (check first that it fits your hardware with our Can My PC Run It checker)"
+  ],
+  [
+   "seo_title",
+   "*",
+   "RULE:",
+   "Remove '(We Tested Them)' from the SEO title; SEO description 'tested' -> 'compared'."
+  ]
+ ],
+ "3359": [
+  [
+   2,
+   "p",
+   "sub",
+   [
+    "With an 80.9% accuracy score on SWE-bench Verified (the current record), it’s the most capable AI coding tool available by the benchmarks.",
+    "Its default model, Opus 5.6, scores 73.0% on Terminal-Bench 4.1, which puts it among the strongest AI coding tools available."
+   ]
+  ],
+  [
+   55,
+   "li",
+   "set",
+   "Strong benchmark results: Opus 5.6, the default model, scores 73.0% on Terminal-Bench 4.1 (Anthropic's figure)."
+  ],
+  [
+   104,
+   "p",
+   "sub",
+   [
+    "(80.9% vs Copilot’s multi-model approach)",
+    "(Opus 5.6, while Copilot's newest Claude model is Opus 5.5)"
+   ]
+  ],
+  [
+   "h2 Performance: The SWE-bench Numbers",
+   "h2",
+   "heading",
+   "Performance: The Benchmark Numbers"
+  ],
+  [
+   110,
+   "p",
+   "sub",
+   [
+    "the most capable AI coding agent available by the benchmarks",
+    "one of the most capable AI coding agents available"
+   ]
+  ],
+  [
+   "toppick",
+   "*",
+   "set",
+   "Opus 5.6 by default on the $20 Pro plan, with strong agentic coding in the terminal, IDE and web"
+  ],
+  [
+   8,
+   "p",
+   "sub",
+   [
+    "tools like Cursor or Windsurf",
+    "tools like Grok Build (formerly Cursor) or Devin Desktop (formerly Windsurf)"
+   ]
+  ],
+  [
+   70,
+   "p",
+   "sub",
+   [
+    "Cursor’s tight IDE integration",
+    "Grok Build's tight editor integration"
+   ]
+  ],
+  [
+   71,
+   "p",
+   "sub",
+   [
+    "Cursor’s advantage is",
+    "Grok Build's advantage is"
+   ]
+  ],
+  [
+   72,
+   "p",
+   "sub",
+   [
+    "Choose Cursor if:",
+    "Choose Grok Build if:"
+   ]
+  ],
+  [
+   "7,16,17,18,56,95,106,125",
+   "*",
+   "RULE:",
+   "Where these blocks name Cursor as an editor that runs the Claude Code extension, write 'Grok Build (formerly Cursor)' at the first mention and 'Grok Build' after. Keep the /cursor-review/ link targets and the b115/b118 link titles as they are."
+  ],
+  [
+   "seo_title",
+   "*",
+   "RULE:",
+   "Remove '(We Tested It)' from the SEO title; set the 'Researched review' label at publish time (needs Sawyer's OK for the plugin edit)."
+  ]
+ ],
+ "5061": [
+  [
+   1,
+   "p",
+   "sub",
+   [
+    "After hands-on testing against ChatGPT, Claude, and Gemini, the honest answer is more complicated than Meta would like.",
+    "Compared with ChatGPT, Claude and Gemini, the honest answer is more complicated than Meta would like."
+   ]
+  ],
+  [
+   "FAQ Is Llama 4 actually open source?",
+   "h3",
+   "heading",
+   "Is Meta's AI actually open source?"
+  ],
+  [
+   90,
+   "p",
+   "sub",
+   [
+    "Meta regularly calls Llama open source",
+    "Meta long called Llama open source"
+   ]
+  ]
+ ]
+}
