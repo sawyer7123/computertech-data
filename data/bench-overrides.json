@@ -1,6 +1,6 @@
 {
   "note": "Quality scores applied on every daily refresh, keyed by model id. Source of aaIndex: Artificial Analysis Intelligence Index (v5.1 since Dec 18 2026; scores fell ~3 points vs v5.0). Kept current by the daily quality-score routine.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "scores": {
     "claude-fable-5-2": {
       "aaIndex": 62,
@@ -105,6 +105,18 @@
       "aaIndex": 39,
       "source": "https://artificialanalysis.ai/ja/models/comparisons/mistral-5-0-nano-vs-qwen4-max",
       "index": "v5.1"
+    },
+    "claude-opus-5-6": {
+      "aaIndex": 65,
+      "source": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "index": "v5.1",
+      "setting": "max"
+    },
+    "claude-sonnet-5-6": {
+      "aaIndex": 59,
+      "source": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
+      "index": "v5.1",
+      "setting": "max"
     }
   }
 }
