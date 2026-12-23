@@ -1,0 +1,2418 @@
+{
+ "5022": {
+  "slug": "best-ai-chatbots",
+  "sha": "c6294758d7",
+  "title": "Best AI Chatbots 2026: Our Top 5 Picks Compared",
+  "toppick": {
+   "verdict": "Best all-rounder: GPT-6 models, image generation and the biggest add-on ecosystem",
+   "price": "Free plan; Plus $20/mo"
+  },
+  "ops": [
+   [
+    1,
+    "p",
+    "set",
+    "Five AI chatbots lead the market: ChatGPT, Claude, Gemini, Perplexity and Grok. Each is built for a different main job, and picking the wrong one costs you in output quality, accuracy or money. We compared all five across writing, research, coding and everyday tasks, using each company's current plans and models, so you can see which one fits your work."
+   ],
+   [
+    1,
+    "p",
+    "ins_after",
+    "Plans, prices and models on this page were checked on each company's own site on December 23, 2026."
+   ],
+   [
+    4,
+    "tr",
+    "set",
+    "ChatGPT | General use, image gen, agents | Yes (GPT-6 Luna, limited) | $20/month (Plus) | 9.0/10"
+   ],
+   [
+    5,
+    "tr",
+    "set",
+    "Claude | Long documents, writing quality | Yes (Sonnet 5.6, limited) | $20/month (Pro) | 8.8/10"
+   ],
+   [
+    7,
+    "tr",
+    "set",
+    "Gemini | Google Workspace integration | Yes (limited) | $19.99/month (Google AI Pro) | 8.3/10"
+   ],
+   [
+    8,
+    "tr",
+    "set",
+    "Grok | Real-time X data | Yes (limited) | $8/month (Plus) to $30/month (Premium) | 7.8/10"
+   ],
+   [
+    13,
+    "p",
+    "set",
+    "ChatGPT is the most capable general-purpose chatbot for most people. Free and Go users get OpenAI's GPT-6 Luna model. Plus ($20/month) adds GPT-6 Sol and limited use of GPT-6.3 Astra, OpenAI's newest model (December 2026). It handles text, images, voice and file uploads in one place, and custom GPTs let you extend it for almost any workflow without switching tools. It also writes code well enough for most everyday tasks."
+   ],
+   [
+    14,
+    "p",
+    "set",
+    "The real limitation is usage caps. Free users run into message limits quickly, and the cheaper Go plan ($8/month) raises limits but stays on the same Luna model and may show ads. Plus is the sweet spot for daily use. Heavy users who keep hitting Plus limits are the audience for Pro, which starts at $100/month. For most people most of the time, ChatGPT still does the job better than any single alternative."
+   ],
+   [
+    17,
+    "p",
+    "set",
+    "Free tier: Yes (GPT-6 Luna, with limits)"
+   ],
+   [
+    22,
+    "p",
+    "set",
+    "The weakness is the ecosystem. Claude doesn't generate images, and its range of add-ons is smaller than ChatGPT's. If you need a chatbot that creates images or plugs into dozens of consumer tools, ChatGPT is the better fit. But if you're moving text (editing, drafting, summarizing, analyzing), Claude Pro at $20/month ($17/month billed yearly) is worth it over ChatGPT Plus. Pro includes Opus 5.6, Anthropic's newest top model, and Claude Code."
+   ],
+   [
+    25,
+    "p",
+    "set",
+    "Free tier: Yes (Sonnet 5.6, limited messages)"
+   ],
+   [
+    26,
+    "p",
+    "set",
+    "Paid from: $20/month (Claude Pro; $17/month billed yearly)"
+   ],
+   [
+    30,
+    "p",
+    "set",
+    "The free tier is genuinely useful: basic web search is unlimited, and you get a few Pro searches a day. Pro ($20/month, or $17/month billed yearly) unlocks more Pro searches, file uploads and a choice of outside AI models. In late 2026 the Pro model list included GPT-6.2 Sol, Gemini 4 Neon, Claude Sonnet and Grok 4.7, and it changes often, so check the model picker. The weakness is that Perplexity is a research tool, not a general assistant. It doesn't handle creative writing or complex coding as well as ChatGPT or Claude. Use it for any question where accuracy matters."
+   ],
+   [
+    34,
+    "p",
+    "set",
+    "Paid from: $20/month (Perplexity Pro; $17/month billed yearly)"
+   ],
+   [
+    37,
+    "p",
+    "set",
+    "Gemini is Google's chatbot, and its strongest selling point is tight integration with Google's apps. If you live in Gmail, Docs, Sheets or Drive, Gemini can summarize email, draft documents, analyze spreadsheets and pull context from your Drive files. Google AI Pro ($19.99/month) gives you Gemini Neon in the Gemini app, and Google AI Plus ($4.99/month) is a cheaper step up with the lighter Gemini Helium model."
+   ],
+   [
+    38,
+    "p",
+    "set",
+    "Outside Google's apps, Gemini is a solid chatbot but not a reason on its own to switch from ChatGPT. Google AI Ultra (from $99.99/month) adds Gemini Carbon, Google's model for coding and complex work, plus higher limits. Video generation comes with the paid plans (limited on AI Plus). Choose Gemini if you're a Google Workspace power user. Otherwise, ChatGPT or Claude will serve you better."
+   ],
+   [
+    41,
+    "p",
+    "set",
+    "Free tier: Yes (limited)"
+   ],
+   [
+    42,
+    "p",
+    "set",
+    "Paid from: $4.99/month (Google AI Plus); $19.99/month for Google AI Pro"
+   ],
+   [
+    45,
+    "p",
+    "sub",
+    [
+     "xAI’s Grok 3, released in early 2026, is also a meaningfully capable model — it performs well on math and reasoning benchmarks and handles coding tasks competently.",
+     "xAI's newest model, Grok 4.7 (September 2026), is capable and especially aimed at coding."
+    ]
+   ],
+   [
+    46,
+    "p",
+    "set",
+    "The catch is cost. Grok's paid plans are now sold as the X Subscription: Plus at $8/month, Premium at $30/month (which includes the X Premium+ perks and four times Plus usage) and Super at $100/month. The older SuperGrok plan no longer takes new subscribers. If you're not already paying for X and don't need X data, there's little reason to pick Grok over ChatGPT or Perplexity. For X power users, journalists and social media managers, it's a different story."
+   ],
+   [
+    50,
+    "p",
+    "set",
+    "Paid from: $8/month (Plus); $30/month (Premium)"
+   ],
+   [
+    53,
+    "p",
+    "set",
+    "Meta AI now runs on Meta's Muse Spark model, which replaced Llama in April 2026, and it's built into WhatsApp, Instagram, Facebook and Messenger. Basic use is free with no separate account. Meta One Core ($7.99/month) and Premium ($19.99/month) raise the limits on image and video creation. It works well for quick questions inside those apps, but it isn't built for serious work like long documents or coding. It's not in our main rankings because most people use it inside apps they already have, not as a chatbot they pick on purpose."
+   ],
+   [
+    57,
+    "li",
+    "set",
+    "Best for coding → ChatGPT or Claude. ChatGPT Plus includes OpenAI's Codex coding agent and covers the widest range of languages and tools. Claude Pro includes Claude Code, which runs Opus 5.6 by default and is especially strong at code review and large codebases."
+   ],
+   [
+    58,
+    "li",
+    "set",
+    "Best for free users → Perplexity AI for research (unlimited basic search) and ChatGPT for general use (GPT-6 Luna, with limits). Gemini's free tier is also solid for Google users."
+   ],
+   [
+    64,
+    "p",
+    "set",
+    "4. Cost-to-value ratio. The main paid tiers cost about $20/month: ChatGPT Plus, Claude Pro, Perplexity Pro and Google AI Pro ($19.99). Grok's Premium plan is $30/month, though its Plus plan is $8. Cheaper steps exist too: ChatGPT Go at $8 and Google AI Plus at $4.99. The question isn't which is cheapest but which pays off in your own workflow. Occasional users are fine on the free tiers of ChatGPT or Perplexity. Daily power users usually earn back the $20 quickly."
+   ],
+   [
+    67,
+    "p",
+    "set",
+    "ChatGPT is the best overall AI chatbot for most users in 2026, thanks to its range of features, its large add-on ecosystem and a solid free tier. Claude is better for writing and long documents, Perplexity is better for research, and Gemini is better if you use Google Workspace heavily."
+   ],
+   [
+    71,
+    "p",
+    "set",
+    "Perplexity AI offers the best free tier for research (unlimited basic web search with citations). ChatGPT's free tier gives you GPT-6 Luna with daily limits and is still the best free general-purpose chatbot. Gemini's free tier is strong for Google users."
+   ],
+   [
+    75,
+    "p",
+    "set",
+    "ChatGPT and Claude are the two best AI chatbots for coding in 2026. ChatGPT Plus includes OpenAI's Codex agent and covers the widest range of languages and tools. Claude Pro includes Claude Code, which runs Opus 5.6 by default, and is especially strong on code review and large codebases."
+   ],
+   [
+    83,
+    "p",
+    "set",
+    "Most paid AI chatbot plans cost about $20/month: ChatGPT Plus ($20), Claude Pro ($20, or $17/month yearly), Perplexity Pro ($20) and Google AI Pro ($19.99). Grok's plans run from $8 (Plus) to $30 (Premium). Cheaper options are ChatGPT Go ($8) and Google AI Plus ($4.99). All five chatbots have free tiers with varying limits."
+   ],
+   [
+    85,
+    "p",
+    "set",
+    "Both cost $20/month. ChatGPT Plus gives you GPT-6 Sol, limited GPT-6.3 Astra, image generation, web browsing and custom GPTs. Claude Pro gives you Opus 5.6, Sonnet 5.6 and Haiku 5.5, Claude Code and higher usage limits for long documents. Choose ChatGPT Plus for breadth and ecosystem; choose Claude Pro if writing quality and document-heavy work come first."
+   ],
+   [
+    88,
+    "p",
+    "set",
+    "If you only use one AI chatbot in 2026, use ChatGPT. It's the most capable all-rounder for writing, coding, research, image generation and everyday tasks without juggling several tools. The free tier is functional; Plus at $20/month is worth it if you use it daily."
+   ]
+  ]
+ },
+ "2222": {
+  "slug": "best-ai-writing-tools",
+  "sha": "0c78afe09d",
+  "rankmath_description": "Compare the best AI writing tools of 2026, including Jasper, Claude, Copy.ai and Sudowrite, with plans and prices checked in December 2026.",
+  "notes": "Ranking change: Copy.ai lost its free plan, Writesonic and Rytr moved away from cheap writing plans. Rating cells for Writesonic and Rytr set to Not rated.",
+  "ops": [
+   [
+    2,
+    "p",
+    "set",
+    "Staring at a blank page while your content calendar shows 23 overdue articles isn't a creative process. It's a productivity problem. Your team needs emails, blog posts, social copy and ad campaigns, and every AI writing tool claims to be the only one you need. In reality each is good at different jobs, and the market shifted a lot in 2026: Writesonic turned into an AI search visibility platform, Rytr refocused on relationship follow-ups, and Copy.ai no longer lists a free plan. Our current picks are Jasper (best for marketing teams), Claude Pro (best for long-form writing), Copy.ai (best for small teams that want several AI models in one chat) and Sudowrite (best for fiction). Skip to the comparison table or the full reviews below. (See our best Jasper alternatives for more options.)"
+   ],
+   [
+    4,
+    "p",
+    "set",
+    "We compare these tools on their real plans, prices and features, rechecked on each vendor's own pricing page, and we update this guide when a tool changes its plans. Prices below were last checked on December 23, 2026."
+   ],
+   [
+    8,
+    "tr",
+    "cells",
+    {
+     "2": "$69/mo ($59/mo yearly)"
+    }
+   ],
+   [
+    9,
+    "tr",
+    "cells",
+    {
+     "1": "Team chat across AI models",
+     "2": "$29/mo ($24/mo yearly), 5 seats",
+     "3": "No free plan listed"
+    }
+   ],
+   [
+    10,
+    "tr",
+    "cells",
+    {
+     "1": "AI search visibility (no longer a budget writer)",
+     "2": "$99/mo ($79/mo yearly)",
+     "3": "7-day trial",
+     "4": "Not rated (product changed)"
+    }
+   ],
+   [
+    11,
+    "tr",
+    "cells",
+    {
+     "1": "Relationship follow-ups (writing caps removed)",
+     "2": "$19/mo ($15/mo yearly)",
+     "3": "Free plan, no writing allowance listed",
+     "4": "Not rated (product changed)"
+    }
+   ],
+   [
+    12,
+    "tr",
+    "cells",
+    {
+     "2": "$10/mo",
+     "3": "Free trial"
+    }
+   ],
+   [
+    13,
+    "tr",
+    "cells",
+    {
+     "2": "$49/mo ($39/mo yearly)",
+     "3": "7-day trial (2,500 words)"
+    }
+   ],
+   [
+    14,
+    "tr",
+    "cells",
+    {
+     "3": "Free tier (GPT-6 Luna)"
+    }
+   ],
+   [
+    15,
+    "tr",
+    "cells",
+    {
+     "2": "$20/mo ($17/mo yearly)",
+     "3": "Free tier (Sonnet 5.6)"
+    }
+   ],
+   [
+    37,
+    "li",
+    "set",
+    "Pricing — Pro is $69/month per seat ($59/month billed yearly); Business is custom-priced. Not budget-friendly."
+   ],
+   [
+    42,
+    "tr",
+    "set",
+    "Pro | $69/mo ($59/mo yearly) | 1 seat, brand voice, 7-day free trial"
+   ],
+   [
+    43,
+    "tr",
+    "set",
+    "Business | Custom pricing | For teams; contact sales"
+   ],
+   [
+    44,
+    "tr",
+    "del",
+    null
+   ],
+   [
+    50,
+    "p",
+    "set",
+    "The Verdict: Copy.ai has moved upmarket. Its Chat plan ($29/month, or $24/month yearly) gives 5 seats unlimited chat with OpenAI, Anthropic and Gemini models, which is good value for a small team. Its bigger plans start at $1,000/month and are built for sales and marketing workflows. It no longer lists a free plan."
+   ],
+   [
+    52,
+    "li",
+    "set",
+    "Several AI models in one place — the Chat plan includes OpenAI, Anthropic and Gemini models."
+   ],
+   [
+    63,
+    "tr",
+    "set",
+    "Chat | $29/mo ($24/mo yearly) | Unlimited chat words, 5 seats, several AI models"
+   ],
+   [
+    64,
+    "tr",
+    "set",
+    "Growth | $1,000/mo | 75 seats, unlimited chat, 20K workflow credits/mo"
+   ],
+   [
+    71,
+    "p",
+    "set",
+    "The Verdict: Writesonic is no longer the budget writing tool it was. In 2026 it repositioned as an AI search visibility platform that tracks how AI assistants describe your brand. Self-serve plans start at $99/month ($79/month billed yearly), and the cheap writing plans are gone. If you want an affordable AI writer, look at Claude Pro, ChatGPT Plus or Copy.ai's Chat plan instead."
+   ],
+   [
+    73,
+    "li",
+    "set",
+    "Price — Plans now start at $79/month billed yearly, aimed at brands tracking AI search visibility, not solo writers."
+   ],
+   [
+    84,
+    "tr",
+    "set",
+    "Essentials | $79/mo yearly ($99 monthly) | AI search visibility tracking"
+   ],
+   [
+    85,
+    "tr",
+    "set",
+    "Pro | $199/mo yearly | Higher limits"
+   ],
+   [
+    86,
+    "tr",
+    "set",
+    "Scale | $399/mo yearly | Highest self-serve limits; 7-day trial on self-serve plans"
+   ],
+   [
+    93,
+    "p",
+    "set",
+    "The Verdict: Rytr was the budget pick for basic drafts, but in December 2026 it removed its $9 Lite plan and the free plan's writing allowance. Its pricing now centers on relationship follow-up features. Rytr still calls itself an AI writing assistant, but if cheap drafting is what you want, it's no longer the obvious choice."
+   ],
+   [
+    95,
+    "li",
+    "set",
+    "Price — Personal is $19/month ($15/month yearly); the old $9 plan is gone."
+   ],
+   [
+    106,
+    "tr",
+    "set",
+    "Free | $0 | Relationship features; no writing allowance listed"
+   ],
+   [
+    107,
+    "tr",
+    "set",
+    "Personal | $19/mo ($15/mo yearly) | Full personal plan"
+   ],
+   [
+    108,
+    "tr",
+    "set",
+    "Pro | $49/mo | Higher limits"
+   ],
+   [
+    123,
+    "li",
+    "set",
+    "Credits system — every plan runs on monthly credits, so heavy users should check how far each tier goes."
+   ],
+   [
+    127,
+    "tr",
+    "set",
+    "Hobby & Student | $10/mo | 300,000 credits/mo"
+   ],
+   [
+    128,
+    "tr",
+    "set",
+    "Professional | $22/mo | 1,500,000 credits/mo; editing and beta-read tools; credits roll over for 6 months"
+   ],
+   [
+    129,
+    "tr",
+    "set",
+    "Max | $75/mo | 6,000,000 credits/mo; credits roll over for 12 months"
+   ],
+   [
+    143,
+    "li",
+    "set",
+    "Price — Starter is $49/month ($39/month yearly); audience targeting needs Data-Driven at $99/month."
+   ],
+   [
+    148,
+    "tr",
+    "set",
+    "Starter | $49/mo ($39/mo yearly) | 1 seat, predictive scoring"
+   ],
+   [
+    149,
+    "tr",
+    "set",
+    "Data-Driven | $99/mo ($79/mo yearly) | 3 seats, audience targeting"
+   ],
+   [
+    156,
+    "p",
+    "set",
+    "The Verdict: ChatGPT Plus isn't a writing tool as such. It's a general AI assistant that happens to write well. For $20/month you get GPT-6 Sol, limited use of GPT-6.3 Astra, image generation, file analysis and web browsing. If you want one AI subscription for everything, this is it."
+   ],
+   [
+    158,
+    "li",
+    "set",
+    "Current OpenAI models — GPT-6 Sol plus limited GPT-6.3 Astra, OpenAI's newest model."
+   ],
+   [
+    169,
+    "tr",
+    "set",
+    "Free | $0 | GPT-6 Luna, limited use"
+   ],
+   [
+    170,
+    "tr",
+    "set",
+    "Plus | $20/mo | GPT-6 Sol, limited GPT-6.3 Astra, image generation"
+   ],
+   [
+    171,
+    "tr",
+    "set",
+    "Business | $25/user/mo ($20 yearly) | Workspace and admin tools"
+   ],
+   [
+    191,
+    "tr",
+    "set",
+    "Free | $0 | Sonnet 5.6 and Haiku, limited"
+   ],
+   [
+    192,
+    "tr",
+    "set",
+    "Pro | $20/mo ($17/mo yearly) | Opus 5.6 and Sonnet 5.6, Claude Code, higher limits"
+   ],
+   [
+    193,
+    "tr",
+    "set",
+    "Team | $25/user/mo ($20 yearly) | Higher limits, admin"
+   ],
+   [
+    212,
+    "p",
+    "set",
+    "Free options have shrunk. ChatGPT and Claude both have free tiers that handle short writing jobs, Sudowrite and Jasper offer free trials, and Anyword has a 7-day trial capped at 2,500 words. Copy.ai no longer lists a free plan, and Rytr's free plan no longer includes a writing allowance."
+   ],
+   [
+    218,
+    "p",
+    "set",
+    "For most people, start with the free tier of ChatGPT or Claude to see if AI writing fits your workflow. If you need more, Claude Pro is the best value for long-form writing, Jasper suits marketing teams that need brand voice controls, and Copy.ai's Chat plan works for small teams. Fiction writers should try Sudowrite."
+   ],
+   [
+    220,
+    "p",
+    "set",
+    "Prices and plans last checked: December 23, 2026."
+   ],
+   [
+    "222-end-of-metadata",
+    "*",
+    "del_section",
+    "Delete the 'Article Metadata (for internal use)' h2 (block 222) and every metadata block under it (Primary Keyword, Meta Description, etc.), stopping before the next real content block (the Related links / FAQ)."
+   ],
+   [
+    242,
+    "p",
+    "set",
+    "Our current picks are Jasper for marketing teams, Claude Pro for long-form writing, Copy.ai's Chat plan for small teams that want several AI models, and Sudowrite for fiction writers."
+   ],
+   [
+    246,
+    "p",
+    "set",
+    "Copy.ai no longer lists a free plan. For free AI writing, the free tiers of ChatGPT and Claude are the best starting points, and Jasper, Sudowrite and Anyword offer free trials."
+   ],
+   [
+    250,
+    "p",
+    "set",
+    "We update the guide when a tool changes its plans or prices. Prices were last checked on December 23, 2026."
+   ]
+  ]
+ },
+ "2370": {
+  "slug": "best-ai-productivity-tools",
+  "sha": "40607157f0",
+  "extra": "Strip the raw '{#anchor}' codes from headings (h2 27,55,83,112,141,169,197,224,250,266; h3 282,284,286,288) and turn each into an id attribute on that heading so the jump links still work.",
+  "ops": [
+   [
+    8,
+    "tr",
+    "cells",
+    {
+     "2": "Included in Business ($20/mo)"
+    }
+   ],
+   [
+    9,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $10/mo"
+    }
+   ],
+   [
+    10,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $19.99/mo"
+    }
+   ],
+   [
+    15,
+    "tr",
+    "cells",
+    {
+     "2": "In Superhuman Business ($33/mo)"
+    }
+   ],
+   [
+    17,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $14/mo"
+    }
+   ],
+   [
+    18,
+    "tr",
+    "cells",
+    {
+     "2": "From $30/mo"
+    }
+   ],
+   [
+    57,
+    "p",
+    "set",
+    "ChatGPT needs no introduction. Free users get OpenAI's GPT-6 Luna, and Plus adds GPT-6 Sol plus limited use of GPT-6.3 Astra, OpenAI's newest model (December 2026). It remains the benchmark for AI assistants: writing, coding, research and analysis all in one place."
+   ],
+   [
+    63,
+    "li",
+    "set",
+    "Image generation: built in, with higher limits on paid plans"
+   ],
+   [
+    68,
+    "tr",
+    "set",
+    "Free | $0 | GPT-6 Luna, limited usage"
+   ],
+   [
+    69,
+    "tr",
+    "set",
+    "Plus | $20/mo | GPT-6 Sol, limited GPT-6.3 Astra, image generation"
+   ],
+   [
+    70,
+    "tr",
+    "set",
+    "Pro | From $100/mo | Much higher limits, OpenAI's most capable Pro model"
+   ],
+   [
+    71,
+    "tr",
+    "set",
+    "Business | $25/user/mo ($20 yearly) | Workspace features, admin controls"
+   ],
+   [
+    97,
+    "tr",
+    "set",
+    "Free | $0 | Sonnet 5.6 and Haiku, limited"
+   ],
+   [
+    98,
+    "tr",
+    "set",
+    "Pro | $20/mo ($17/mo yearly) | Opus 5.6, projects, artifacts, Claude Code"
+   ],
+   [
+    99,
+    "tr",
+    "set",
+    "Team | $25/user/mo ($20 yearly) | Workspace collaboration"
+   ],
+   [
+    109,
+    "li",
+    "set",
+    "No image generation, so you'll need another tool for visuals"
+   ],
+   [
+    113,
+    "p",
+    "sub",
+    [
+     "$10/mo add-on",
+     "AI included in Business ($20/mo)"
+    ]
+   ],
+   [
+    "124",
+    "tr",
+    "set",
+    "Plan | Price | Notion AI"
+   ],
+   [
+    125,
+    "tr",
+    "set",
+    "Free | $0 | Limited AI trial"
+   ],
+   [
+    126,
+    "tr",
+    "set",
+    "Plus | $10/member/mo | AI trial only"
+   ],
+   [
+    127,
+    "tr",
+    "set",
+    "Business | $20/member/mo | AI included (monthly credits)"
+   ],
+   [
+    128,
+    "tr",
+    "set",
+    "Enterprise | Custom | AI included, plus extra admin and agent features"
+   ],
+   [
+    155,
+    "tr",
+    "set",
+    "Starter | $10/seat/mo yearly ($12 monthly) | Up to 10 seats"
+   ],
+   [
+    156,
+    "tr",
+    "set",
+    "Business | $15/seat/mo yearly ($18 monthly) | Up to 100 seats"
+   ],
+   [
+    163,
+    "li",
+    "set",
+    "Free Lite plan for one user"
+   ],
+   [
+    170,
+    "p",
+    "sub",
+    [
+     "$29.99/mo",
+     "$19.99/mo"
+    ]
+   ],
+   [
+    183,
+    "tr",
+    "set",
+    "Professional | From $19.99/mo (yearly) | 750 tasks"
+   ],
+   [
+    184,
+    "tr",
+    "set",
+    "Team | From $69/mo (yearly) | 2,000 tasks"
+   ],
+   [
+    185,
+    "tr",
+    "del",
+    null
+   ],
+   [
+    211,
+    "tr",
+    "set",
+    "Pro | $20/mo ($17 yearly) | More Pro Search, file uploads, choice of AI models"
+   ],
+   [
+    235,
+    "tr",
+    "set",
+    "Free | $0 | Spelling, grammar, 100 AI prompts/mo"
+   ],
+   [
+    236,
+    "tr",
+    "set",
+    "Pro | $12/mo | Tone changes, full-sentence rewrites, plagiarism checks"
+   ],
+   [
+    237,
+    "tr",
+    "set",
+    "Enterprise | Contact sales | Team features, now sold through Superhuman"
+   ],
+   [
+    260,
+    "tr",
+    "set",
+    "Plan | Price | Notes"
+   ],
+   [
+    261,
+    "tr",
+    "set",
+    "Free | $0 | Limited AI summaries, 400 minutes of storage per team"
+   ],
+   [
+    262,
+    "tr",
+    "set",
+    "Pro | $10/seat/mo yearly ($18 monthly) | Full AI summaries"
+   ],
+   [
+    263,
+    "tr",
+    "set",
+    "Business | $19/seat/mo yearly ($29 monthly) | More AI features and admin"
+   ],
+   [
+    277,
+    "li",
+    "set",
+    "Core: $9/user/mo (yearly)"
+   ],
+   [
+    278,
+    "li",
+    "set",
+    "Business: $17/user/mo (yearly); AI credits cost $10 per 10K"
+   ],
+   [
+    282,
+    "h3",
+    "heading",
+    "Superhuman (Business plan $33/mo yearly)"
+   ],
+   [
+    286,
+    "h3",
+    "heading",
+    "Granola (Free / $14/mo)"
+   ],
+   [
+    288,
+    "h3",
+    "heading",
+    "Shortwave (from $30/mo)"
+   ],
+   [
+    309,
+    "p",
+    "set",
+    "ChatGPT Free offers the best value at no cost. You get GPT-6 Luna with usage limits. Pair it with Grammarly Free and Perplexity Free for a solid no-cost productivity stack."
+   ],
+   [
+    313,
+    "p",
+    "set",
+    "If you value your time at $25/hour, a $20/month ChatGPT Plus subscription that saves one hour a week (about four hours a month) returns roughly $100 of time, about five times its cost."
+   ],
+   [
+    315,
+    "p",
+    "set",
+    "ChatGPT is strongest on breadth: coding, math, images and general knowledge. Claude stands out for nuanced writing, document analysis and interactive artifacts, and its Pro plan includes Claude Code. Many power users subscribe to both."
+   ]
+  ]
+ },
+ "2385": {
+  "slug": "best-ai-tools-for-youtubers",
+  "sha": "ad523f4068",
+  "title": "Best AI Tools for YouTubers 2026: The Complete Creator Toolkit",
+  "extra": "Remove the stray literal 'n' characters left by broken newlines throughout this post (only the artifacts, e.g. '>n<', ' n ' at block ends, trailing ' n' in 738), and fix the broken link markup in headings 527 (HeyGen -> /heygen-review/ if that post exists) and 531 (Synthesia -> /synthesia-review/). Check the heading of the stack that contains blocks 671-679 still fits a ~$198/mo total.",
+  "ops": [
+   [
+    9,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $19/mo"
+    }
+   ],
+   [
+    11,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $24/mo"
+    }
+   ],
+   [
+    13,
+    "tr",
+    "cells",
+    {
+     "2": "From $20/mo"
+    }
+   ],
+   [
+    15,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $15/mo"
+    }
+   ],
+   [
+    17,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $18/mo"
+    }
+   ],
+   [
+    19,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $6/mo"
+    }
+   ],
+   [
+    23,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $12/mo"
+    }
+   ],
+   [
+    135,
+    "tr",
+    "set",
+    "Boost | $19 | $16.58 | Full keyword research, AI Coach, clipping credits"
+   ],
+   [
+    137,
+    "tr",
+    "set",
+    "Max | $49 | $39 | Everything in Boost with higher AI limits"
+   ],
+   [
+    191,
+    "tr",
+    "set",
+    "Hobbyist | $24 | $16 | 10 hrs/mo | 400/mo"
+   ],
+   [
+    193,
+    "tr",
+    "set",
+    "Creator | $35 | $24 | 30 hrs/mo | 800/mo"
+   ],
+   [
+    195,
+    "tr",
+    "set",
+    "Business | $65 | $50 | 40 hrs/mo | 1,500/mo"
+   ],
+   [
+    239,
+    "tr",
+    "set",
+    "Plan | Monthly | Annual (per month) | Credits per seat"
+   ],
+   [
+    241,
+    "tr",
+    "set",
+    "Starter | $20 | $10 | 400 credits/mo"
+   ],
+   [
+    243,
+    "tr",
+    "set",
+    "Plus | $60 | $30 | 2,000 credits/mo"
+   ],
+   [
+    245,
+    "tr",
+    "set",
+    "Max | $150 | $75 | 5,000 credits/mo"
+   ],
+   [
+    289,
+    "tr",
+    "set",
+    "Plan | Monthly | Annual (per month) | Credits"
+   ],
+   [
+    291,
+    "tr",
+    "set",
+    "Free | $0 | $0 | 60 credits/mo"
+   ],
+   [
+    293,
+    "tr",
+    "set",
+    "Starter | $15 | Monthly only | 150 credits/mo"
+   ],
+   [
+    295,
+    "tr",
+    "set",
+    "Pro | $29 | $14.50 | 3,600 credits/yr on the annual plan"
+   ],
+   [
+    297,
+    "tr",
+    "set",
+    "Business | Custom | Custom | Custom credit packs"
+   ],
+   [
+    347,
+    "tr",
+    "set",
+    "Pro | $18 | $15 | AI tools, Brand Kit, more storage"
+   ],
+   [
+    349,
+    "tr",
+    "set",
+    "Business | $25 per person | About $21 per person | Team features, admin controls"
+   ],
+   [
+    393,
+    "tr",
+    "set",
+    "Plan | Monthly | Credits | Custom voices"
+   ],
+   [
+    395,
+    "tr",
+    "set",
+    "Free | $0 | 10K credits/mo | Limited"
+   ],
+   [
+    397,
+    "tr",
+    "set",
+    "Starter | $6 ($1 first month) | 30K credits/mo | 10"
+   ],
+   [
+    399,
+    "tr",
+    "set",
+    "Creator | $22 ($11 first month) | 121K credits/mo | 30"
+   ],
+   [
+    401,
+    "tr",
+    "set",
+    "Pro | $99 | 600K credits/mo | 160"
+   ],
+   [
+    419,
+    "p",
+    "set",
+    "ChatGPT is the most versatile AI writing tool for YouTube scripts. Free users get GPT-6 Luna, and Plus adds GPT-6 Sol and limited GPT-6.3 Astra. Brainstorm video ideas, write full scripts, generate titles and descriptions, and draft hooks: it handles every text-based job in your workflow."
+   ],
+   [
+    447,
+    "tr",
+    "set",
+    "Free | $0 | GPT-6 Luna, limited usage"
+   ],
+   [
+    449,
+    "tr",
+    "set",
+    "Plus | $20 | GPT-6 Sol, limited GPT-6.3 Astra, custom GPTs"
+   ],
+   [
+    451,
+    "tr",
+    "set",
+    "Pro | From $100 | Much higher limits, OpenAI's most capable Pro model"
+   ],
+   [
+    501,
+    "tr",
+    "set",
+    "Pro | Not listed | $12 | Full keyword explorer, bulk processing"
+   ],
+   [
+    503,
+    "tr",
+    "set",
+    "Legend | Not listed | $26.39 | A/B testing, advanced analytics"
+   ],
+   [
+    519,
+    "h3",
+    "heading",
+    "Pictory ($29/mo, or $25/mo yearly)"
+   ],
+   [
+    523,
+    "h3",
+    "heading",
+    "Riverside ($29/mo, or $24/mo yearly)"
+   ],
+   [
+    527,
+    "h3",
+    "heading",
+    "HeyGen ($29/mo)"
+   ],
+   [
+    531,
+    "h3",
+    "heading",
+    "Synthesia ($19/mo, or $14/mo yearly)"
+   ],
+   [
+    545,
+    "tr",
+    "cells",
+    {
+     "4": "$16.58/mo"
+    }
+   ],
+   [
+    547,
+    "tr",
+    "cells",
+    {
+     "4": "$16/mo"
+    }
+   ],
+   [
+    549,
+    "tr",
+    "cells",
+    {
+     "3": "No free plan listed",
+     "4": "$10/mo"
+    }
+   ],
+   [
+    551,
+    "tr",
+    "cells",
+    {
+     "4": "$14.50/mo"
+    }
+   ],
+   [
+    553,
+    "tr",
+    "cells",
+    {
+     "4": "$15/mo"
+    }
+   ],
+   [
+    559,
+    "tr",
+    "cells",
+    {
+     "4": "$12/mo"
+    }
+   ],
+   [
+    589,
+    "tr",
+    "cells",
+    {
+     "2": "$6-22"
+    }
+   ],
+   [
+    591,
+    "tr",
+    "cells",
+    {
+     "2": "$15"
+    }
+   ],
+   [
+    593,
+    "tr",
+    "cells",
+    {
+     "2": "$16"
+    }
+   ],
+   [
+    595,
+    "tr",
+    "cells",
+    {
+     "2": "$14.50"
+    }
+   ],
+   [
+    597,
+    "tr",
+    "cells",
+    {
+     "2": "$12"
+    }
+   ],
+   [
+    599,
+    "tr",
+    "cells",
+    {
+     "2": "$100-116/mo"
+    }
+   ],
+   [
+    611,
+    "h3",
+    "heading",
+    "Runway (Gen-4.5) — AI Video Generation ($15/mo, or $12/mo yearly)"
+   ],
+   [
+    639,
+    "li",
+    "set",
+    "vidIQ Boost — Full optimization suite ($19/mo)"
+   ],
+   [
+    643,
+    "li",
+    "set",
+    "Canva Pro — AI design features ($18/mo)"
+   ],
+   [
+    645,
+    "li",
+    "set",
+    "Descript Hobbyist — Fast editing ($24/mo)"
+   ],
+   [
+    647,
+    "li",
+    "set",
+    "Total: ~$81/mo"
+   ],
+   [
+    653,
+    "li",
+    "set",
+    "vidIQ Max — Higher AI limits ($49/mo)"
+   ],
+   [
+    655,
+    "li",
+    "set",
+    "Descript Creator — Full editing suite ($35/mo)"
+   ],
+   [
+    657,
+    "li",
+    "set",
+    "OpusClip Pro — Automated shorts ($29/mo)"
+   ],
+   [
+    661,
+    "li",
+    "set",
+    "Canva Pro — Graphics ($18/mo)"
+   ],
+   [
+    671,
+    "li",
+    "set",
+    "InVideo AI Plus — Video generation ($60/mo)"
+   ],
+   [
+    677,
+    "li",
+    "set",
+    "vidIQ Boost — Optimization ($19/mo)"
+   ],
+   [
+    679,
+    "li",
+    "set",
+    "Total: ~$198/mo"
+   ]
+  ]
+ },
+ "2374": {
+  "slug": "best-ai-tools-for-small-business",
+  "sha": "388d2142d8",
+  "extra": "Fix broken link markup in heading 154 ('9. Notion AI — Best Knowledge Management', link to /notion-ai-review/ if it exists). Rename the Grammarly Business section heading to 'Grammarly'. Clerk.io now starts at about EUR 1,000/month: flag in the report (Sawyer may want it dropped from an 'affordable' list); print me its 'why it's great' block.",
+  "ops": [
+   [
+    5,
+    "tr",
+    "cells",
+    {
+     "2": "$69/mo ($59 yearly)"
+    }
+   ],
+   [
+    6,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $19.99/mo"
+    }
+   ],
+   [
+    7,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $33/mo"
+    }
+   ],
+   [
+    9,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $18/mo"
+    }
+   ],
+   [
+    12,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $10/mo"
+    }
+   ],
+   [
+    13,
+    "tr",
+    "set",
+    "Grammarly Pro | Writing | Free / $12/mo | Writing and tone help"
+   ],
+   [
+    22,
+    "li",
+    "set",
+    "Typical cost of a tool on this list: $10-40/month"
+   ],
+   [
+    24,
+    "li",
+    "set",
+    "If your time is worth $50/hour, a tool that saves you 5 hours a month returns $250 of time"
+   ],
+   [
+    37,
+    "li",
+    "set",
+    "Free: 50 human conversations/month, plus a one-time 50 Lyro AI conversations"
+   ],
+   [
+    38,
+    "li",
+    "set",
+    "Starter: $33/month (50 conversations)"
+   ],
+   [
+    39,
+    "li",
+    "set",
+    "Growth: from $63/month (100 to 1,000 conversations)"
+   ],
+   [
+    40,
+    "li",
+    "set",
+    "Plus: from $300/month plus usage"
+   ],
+   [
+    41,
+    "p",
+    "set",
+    "Why it's great for small business: The free plan lets you try live chat and Lyro AI before paying, and paid plans start with a 7-day trial. Lyro learns from your FAQ and product pages, so setup is quick."
+   ],
+   [
+    52,
+    "li",
+    "set",
+    "Essential: $29/seat/month (new customers were offered $19 at the time of writing)"
+   ],
+   [
+    53,
+    "li",
+    "set",
+    "Advanced: $85/seat/month; Expert: $132/seat/month. The Fin AI agent costs from $0.99 per outcome."
+   ],
+   [
+    69,
+    "li",
+    "set",
+    "Starter: $20/month per seat (1,000 marketing contacts)"
+   ],
+   [
+    70,
+    "li",
+    "set",
+    "Professional: from $800/month (3 seats), plus a $3,000 one-time onboarding fee"
+   ],
+   [
+    71,
+    "li",
+    "set",
+    "Enterprise: from $3,600/month, plus a $7,000 one-time onboarding fee"
+   ],
+   [
+    84,
+    "li",
+    "set",
+    "Pro: $69/month per seat, or $59/month billed yearly"
+   ],
+   [
+    85,
+    "li",
+    "set",
+    "Business: custom pricing for teams"
+   ],
+   [
+    87,
+    "p",
+    "set",
+    "Why it's great for small business: A single blog post from a freelancer costs $100-500. Jasper Pro gives one person brand-voice drafting for $59-69/month. Even if you edit heavily, it can pay for itself quickly."
+   ],
+   [
+    99,
+    "li",
+    "set",
+    "Free: 250 contacts, up to 500 sends/month"
+   ],
+   [
+    100,
+    "li",
+    "set",
+    "Essentials: from $13/month"
+   ],
+   [
+    101,
+    "li",
+    "set",
+    "Standard: from $20/month"
+   ],
+   [
+    102,
+    "li",
+    "set",
+    "Premium: from $350/month"
+   ],
+   [
+    116,
+    "li",
+    "set",
+    "Pro: $18/month or $180/year (one person)"
+   ],
+   [
+    117,
+    "li",
+    "set",
+    "Business: $25/person/month, or $250/year per person"
+   ],
+   [
+    119,
+    "p",
+    "sub",
+    [
+     "Canva Pro at $12.99/month",
+     "Canva Pro at $15/month billed yearly"
+    ]
+   ],
+   [
+    133,
+    "li",
+    "set",
+    "Professional: from $19.99/month billed yearly (750 tasks)"
+   ],
+   [
+    134,
+    "li",
+    "set",
+    "Team: from $69/month billed yearly (2,000 tasks)"
+   ],
+   [
+    135,
+    "li",
+    "del",
+    null
+   ],
+   [
+    148,
+    "li",
+    "set",
+    "Free: 1,000 credits/month"
+   ],
+   [
+    149,
+    "li",
+    "set",
+    "Core: $9/month billed yearly ($10.59 monthly)"
+   ],
+   [
+    150,
+    "li",
+    "set",
+    "Pro: $16/month billed yearly ($18.82 monthly)"
+   ],
+   [
+    151,
+    "li",
+    "set",
+    "Teams: $29/month billed yearly ($34.12 monthly)"
+   ],
+   [
+    166,
+    "li",
+    "set",
+    "Business: $20/member/month (includes Notion AI)"
+   ],
+   [
+    167,
+    "li",
+    "set",
+    "Free and Plus include only an AI trial; full Notion AI comes with Business"
+   ],
+   [
+    197,
+    "li",
+    "set",
+    "Basic: $49/user/month billed yearly"
+   ],
+   [
+    198,
+    "li",
+    "set",
+    "Professional: $79/user/month billed yearly"
+   ],
+   [
+    199,
+    "li",
+    "set",
+    "Organization: $119/user/month billed yearly (3-user minimum)"
+   ],
+   [
+    214,
+    "li",
+    "set",
+    "Essentials: $85/month"
+   ],
+   [
+    215,
+    "li",
+    "set",
+    "Plus: $140/month"
+   ],
+   [
+    216,
+    "li",
+    "set",
+    "Advanced: $340/month"
+   ],
+   [
+    229,
+    "li",
+    "set",
+    "Bookkeeping Essentials: from $99/month (up to $100,000 in monthly expenses)"
+   ],
+   [
+    230,
+    "li",
+    "set",
+    "Larger plans: contact Pilot for a quote"
+   ],
+   [
+    245,
+    "li",
+    "set",
+    "Free: Basic plan with limited minutes"
+   ],
+   [
+    246,
+    "li",
+    "set",
+    "Pro: $16.99/month, or $8.33/month billed yearly"
+   ],
+   [
+    247,
+    "li",
+    "set",
+    "Business: $30/user/month, or $19.99 billed yearly"
+   ],
+   [
+    262,
+    "li",
+    "set",
+    "Standard: $10/seat/month"
+   ],
+   [
+    263,
+    "li",
+    "set",
+    "Teams: $16/seat/month"
+   ],
+   [
+    278,
+    "li",
+    "set",
+    "Business: $18/user/month; Business + AI: $24/user/month"
+   ],
+   [
+    294,
+    "li",
+    "set",
+    "Pro: $12/month"
+   ],
+   [
+    295,
+    "li",
+    "set",
+    "Enterprise: contact sales (Grammarly is now part of Superhuman)"
+   ],
+   [
+    310,
+    "li",
+    "set",
+    "Pro: $10/seat/month billed yearly ($18 monthly)"
+   ],
+   [
+    311,
+    "li",
+    "set",
+    "Business: $19/seat/month billed yearly ($29 monthly)"
+   ],
+   [
+    327,
+    "li",
+    "set",
+    "Basic: $39/month, or $29/month billed yearly"
+   ],
+   [
+    328,
+    "li",
+    "set",
+    "Grow: $105/month, or $79/month billed yearly"
+   ],
+   [
+    329,
+    "li",
+    "set",
+    "Advanced: $399/month, or $299/month billed yearly"
+   ],
+   [
+    342,
+    "li",
+    "set",
+    "Clerk.io Unlimited: from €1,000/month, priced by your store's yearly revenue"
+   ],
+   [
+    343,
+    "li",
+    "del",
+    null
+   ],
+   [
+    344,
+    "li",
+    "del",
+    null
+   ],
+   [
+    356,
+    "p",
+    "set",
+    "Nearly every tool on this list offers a free plan or trial. Test before committing:"
+   ],
+   [
+    372,
+    "li",
+    "set",
+    "Calendly — Schedule meetings ($10/mo)"
+   ],
+   [
+    374,
+    "li",
+    "set",
+    "Canva — Create proposals and decks ($18/mo)"
+   ],
+   [
+    375,
+    "p",
+    "set",
+    "Total: ~$45/month"
+   ],
+   [
+    377,
+    "li",
+    "set",
+    "Shopify with Magic — Store platform + AI ($29/mo billed yearly)"
+   ],
+   [
+    378,
+    "li",
+    "set",
+    "Tidio — Customer support chatbot ($33/mo)"
+   ],
+   [
+    380,
+    "li",
+    "set",
+    "Canva — Product images and ads ($18/mo)"
+   ],
+   [
+    381,
+    "p",
+    "set",
+    "Total: ~$93/month"
+   ],
+   [
+    383,
+    "li",
+    "set",
+    "Jasper AI — Content creation ($59/mo billed yearly)"
+   ],
+   [
+    384,
+    "li",
+    "set",
+    "Canva — Design ($18/mo)"
+   ],
+   [
+    387,
+    "p",
+    "set",
+    "Total: ~$106/month"
+   ],
+   [
+    392,
+    "li",
+    "set",
+    "Calendly — Scheduling ($10/mo)"
+   ],
+   [
+    393,
+    "p",
+    "set",
+    "Total: ~$69/month"
+   ],
+   [
+    398,
+    "p",
+    "set",
+    "Absolutely. If a tool saves you 5 hours a month and your time is worth $50/hour, that's $250 of time for a $20-40 subscription, roughly a 6-12x return. Even a tool that saves 2 hours a month usually pays for itself."
+   ],
+   [
+    402,
+    "p",
+    "sub",
+    [
+     "ChatGPT Free offers GPT-4o access at no cost.",
+     "ChatGPT Free offers OpenAI's GPT-6 Luna model at no cost."
+    ]
+   ]
+  ]
+ },
+ "3359": {
+  "slug": "claude-code-review",
+  "sha": "685f89745d",
+  "extra": "After applying, scan every block of this post (including the trimmed parts and headings) for any remaining 'Opus 4.5', 'Sonnet 4.5', '80.9', '77.2', 'Max 5x', 'Max 20x', 'Claude 3.5', 'Claude 3.7' or 'Cursor' (as a current product) and print them to me rather than guessing. Rename headings that say 'Claude Code vs Cursor' to 'Claude Code vs Grok Build (formerly Cursor)'. Two FAQ sections exist (h2 at 96 and 121): if the second only repeats the first, delete it and keep one FAQ JSON-LD. Label: 'Researched review' (this page is based on public information, see block 119).",
+  "ops": [
+   [
+    3,
+    "p",
+    "sub",
+    [
+     "But capability comes at a cost: you’ll need the $100-200/month Max plan to access that top-tier Opus 4.5 model. The $20/month Pro plan gets you Sonnet 4.5, which is still strong at 77.2% — but it’s not the headline number.",
+     "The good news is that you no longer need the top plan for the top model. Since September 2026 the $20/month Pro plan starts Claude Code on Opus, and today that means Opus 5.6 (released December 21, 2026). The $100 Max and $200 Ultra plans mainly buy you more usage."
+    ]
+   ],
+   [
+    3,
+    "p",
+    "sub",
+    [
+     "Cursor ,",
+     "Grok Build (formerly Cursor),"
+    ]
+   ],
+   [
+    7,
+    "p",
+    "sub",
+    [
+     "specifically Sonnet 4.5 on the Pro plan and Opus 4.5 on the Max plan.",
+     "by default Opus 5.6 on the Pro, Max, Ultra and Team plans, with Sonnet 5.6, Haiku 5.5 and, where your plan allows, Fable 5.2 available through the /model command."
+    ]
+   ],
+   [
+    10,
+    "p",
+    "sub",
+    [
+     "The latest release, Claude Code 2.1.0 (January 7, 2026), brought",
+     "Claude Code ships updates almost every week. An early 2026 release, version 2.1.0 (January 7, 2026), brought"
+    ]
+   ],
+   [
+    38,
+    "tr",
+    "cells",
+    {
+     "3": "Terminal-Bench 4.1"
+    }
+   ],
+   [
+    39,
+    "tr",
+    "set",
+    "Claude Pro | $20/month ($17 yearly) | Opus 5.6 (default) | 73.0% | Most developers"
+   ],
+   [
+    40,
+    "tr",
+    "set",
+    "Claude Max | $100/month | Opus 5.6, plus Fable 5.2 | 73.0% | Professional developers (5x Pro usage)"
+   ],
+   [
+    41,
+    "tr",
+    "set",
+    "Claude Ultra | $200/month | Opus 5.6, plus Fable 5.2 | 73.0% | Heavy daily use (10x Pro weekly usage)"
+   ],
+   [
+    43,
+    "p",
+    "sub",
+    [
+     "The critical distinction here is between Sonnet 4.5 and Opus 4.5. Sonnet is fast and capable — 77.2% on SWE-bench is still strong. But Opus 4.5 is where Claude Code truly differentiates itself, hitting 80.9% and holding the benchmark record.",
+     "The plan no longer decides the model. Pro, Max and Ultra all start Claude Code on Opus 5.6, which Anthropic reports at 73.0% on Terminal-Bench 4.1 (Sonnet 5.6 scores 67.9%). What you pay more for is usage: Max gives five times Pro's usage, Ultra ten times Pro's weekly usage, and both include Fable 5.2 within limits."
+    ]
+   ],
+   [
+    45,
+    "p",
+    "sub",
+    [
+     "At $20/month, Claude Pro with Sonnet 4.5 is competitive with Cursor’s pricing and delivers strong results for everyday coding tasks. The $100-200/month Max plans are harder to justify unless you’re a professional developer whose time savings directly translate to revenue.",
+     "At $20/month (or $17/month yearly), Claude Pro now gives you Anthropic's top everyday model and is the best value in AI coding for most people. The $100 Max and $200 Ultra plans are worth it only if you regularly hit Pro's usage limits."
+    ]
+   ],
+   [
+    48,
+    "p",
+    "set",
+    "Anthropic's figures for Opus 5.6 (December 21, 2026) are 73.0% on Terminal-Bench 4.1 and 57.6% on FrontierCode 2.0 at the highest effort setting. Sonnet 5.6 scores 67.9% and 52.1% on the same tests. Earlier versions of this review quoted Opus 4.5's 80.9% on SWE-bench Verified; Anthropic's Opus 5.6 announcement doesn't report that benchmark, so the numbers aren't directly comparable. To put the new scores in context:"
+   ],
+   [
+    49,
+    "li",
+    "set",
+    "Claude Code (Opus 5.6): 73.0% on Terminal-Bench 4.1"
+   ],
+   [
+    50,
+    "li",
+    "set",
+    "Claude Code (Sonnet 5.6): 67.9% on Terminal-Bench 4.1"
+   ],
+   [
+    52,
+    "p",
+    "sub",
+    [
+     "What does 80.9% actually mean in practice?",
+     "What do these scores mean in practice?"
+    ]
+   ],
+   [
+    63,
+    "li",
+    "set",
+    "Heavy use costs more: Pro includes Opus 5.6, but its usage limits are tight for all-day coding, and more usage means the $100 Max or $200 Ultra plan."
+   ],
+   [
+    66,
+    "li",
+    "set",
+    "Google Antigravity competition: Google's coding tool has a free tier (Gemini models only) and offers Claude Sonnet and Opus 5.5 on its $19.99/month Google AI Pro plan."
+   ],
+   [
+    70,
+    "p",
+    "sub",
+    [
+     "Cursor is a dedicated AI code editor built as a VS Code fork. At $20/month, it matches Claude Pro’s price point",
+     "Grok Build (formerly Cursor) is a dedicated AI code editor. Its plans run from free to $8/month (Plus) and $30/month (Premium), which undercuts Claude Pro on price"
+    ]
+   ],
+   [
+    71,
+    "p",
+    "sub",
+    [
+     "(Opus 4.5 at 80.9% vs Cursor’s multi-model approach)",
+     "(Opus 5.6 by default vs Grok Build's Grok-first, multi-model approach)"
+    ]
+   ],
+   [
+    74,
+    "p",
+    "sub",
+    [
+     "GitHub Copilot Pro+ at $39/month offers 1,500 premium requests per month with access to multiple models, including Claude 3.5 and 3.7.",
+     "GitHub Copilot Pro+ costs $39/month and includes $70 of monthly AI credits, with a long model list that includes Claude Opus 5.5, Sonnet 5.5 and Fable models alongside OpenAI, Google and xAI models. Copilot Pro is $10/month with $15 of credits."
+    ]
+   ],
+   [
+    75,
+    "p",
+    "sub",
+    [
+     "(Opus 4.5 vs the Claude models available in Copilot)",
+     "(Opus 5.6, while Copilot's newest Claude Opus is 5.5)"
+    ]
+   ],
+   [
+    78,
+    "p",
+    "set",
+    "Google Antigravity is the wildcard. Its free tier now covers only Google's lighter Gemini models, but the $19.99/month Google AI Pro plan adds Gemini Neon and Carbon plus Claude Sonnet and Opus 5.5. That's a strong deal if you already pay for Google AI Pro, though it runs one Opus version behind Claude Code."
+   ],
+   [
+    80,
+    "p",
+    "set",
+    "Choose Antigravity if: You already pay for Google AI Pro and want Gemini and Claude models in one editor. Choose Claude Code if: You want Anthropic's newest models first and reliable, production-ready tooling across terminal, IDE, desktop and web."
+   ],
+   [
+    88,
+    "p",
+    "sub",
+    [
+     "or anyone unwilling to pay $100+/month for the top-tier Opus 4.5 model.",
+     "or anyone who wants AI coding for free (Claude Code needs at least the $20/month Pro plan)."
+    ]
+   ],
+   [
+    98,
+    "p",
+    "set",
+    "No. Claude Code needs a paid Claude plan or API credits. Pro costs $20/month ($17/month billed yearly) and runs Opus 5.6 by default. Max ($100/month) and Ultra ($200/month) add more usage and Fable 5.2. You can also pay per use through the Claude API."
+   ],
+   [
+    99,
+    "h3",
+    "heading",
+    "What’s the difference between Sonnet 5.6 and Opus 5.6 in Claude Code?"
+   ],
+   [
+    100,
+    "p",
+    "set",
+    "Opus 5.6 is the default on the Pro, Max, Ultra and Team plans and is the stronger model (73.0% on Terminal-Bench 4.1). Sonnet 5.6 scores 67.9% and is faster. You can switch between them at any time with the /model command."
+   ],
+   [
+    110,
+    "p",
+    "sub",
+    [
+     "The 80.9% SWE-bench Verified score with Opus 4.5 isn’t just a number",
+     "Opus 5.6's 73.0% on Terminal-Bench 4.1 isn't just a number"
+    ]
+   ],
+   [
+    111,
+    "p",
+    "set",
+    "The barrier used to be price, and it's much lower now. Pro at $20/month runs Opus 5.6 by default, the same model as the $100 and $200 plans; you pay more only for more usage. Grok Build is cheaper at $8-30/month and GitHub Copilot Pro+ costs $39/month, but neither gives you Anthropic's newest model first."
+   ],
+   [
+    112,
+    "p",
+    "sub",
+    [
+     "Google Antigravity offering free Opus 4.5 access during preview is a direct challenge to Claude Code’s value proposition at the Max tier.",
+     "Google Antigravity bundles Claude Opus 5.5 into its $19.99/month Google AI Pro plan, a direct challenge to Claude Code's value."
+    ]
+   ],
+   [
+    113,
+    "p",
+    "sub",
+    [
+     "Claude Code on the Max plan is the best AI coding tool you can buy right now. If you’re budget-conscious, start with Pro at $20/month and upgrade if you find yourself hitting its limits",
+     "Claude Code is the best AI coding tool you can buy right now. Start with Pro at $20/month, and move to Max only if you keep hitting its limits"
+    ]
+   ],
+   [
+    127,
+    "p",
+    "set",
+    "Claude Code costs $20/month on the Pro plan ($17/month billed yearly), which runs Opus 5.6 by default. Max ($100/month) and Ultra ($200/month) add more usage and Fable 5.2. That puts its entry price in line with other AI coding tools, with the top plans aimed at heavy daily users."
+   ],
+   [
+    129,
+    "p",
+    "set",
+    "Anthropic reports 73.0% on Terminal-Bench 4.1 for Opus 5.6, the default model in Claude Code, and 67.9% for Sonnet 5.6. That puts it among the strongest AI coding tools available."
+   ]
+  ]
+ },
+ "5061": {
+  "slug": "meta-ai-review",
+  "sha": "4d5be56ca2",
+  "extra": "Rename the heading 'The Llama 4 Story' (and its jump link in block 3) to 'From Llama to Muse'. Block 1 claims hands-on testing: print it to me before changing. Label: 'Researched review'. Regenerate FAQ JSON-LD from the updated FAQ text.",
+  "ops": [
+   [
+    3,
+    "p",
+    "sub",
+    [
+     "The Llama 4 Story",
+     "From Llama to Muse"
+    ]
+   ],
+   [
+    7,
+    "p",
+    "sub",
+    [
+     "As of early 2026,",
+     "As of late 2026,"
+    ]
+   ],
+   [
+    7,
+    "p",
+    "sub",
+    [
+     "ChatGPT has roughly 200 million weekly active users. Meta AI has theoretical access to more than 3 billion accounts across its platforms.",
+     "Meta AI has potential access to more than 3 billion accounts across its platforms."
+    ]
+   ],
+   [
+    14,
+    "li",
+    "set",
+    "Llama 4 Maverick — 17 billion active parameters, 128 experts, 400 billion total parameters and a 1 million token context window. It powered meta.ai until Meta switched the assistant to Muse Spark in April 2026."
+   ],
+   [
+    17,
+    "p",
+    "set",
+    "The practical takeaway: Llama 4 Maverick was a strong model for its time, but Meta's launch-day benchmark claims were misleading, and the version on meta.ai was not the tuned experimental version that topped the leaderboard. That credibility hit is part of why Meta reset its AI strategy and moved Meta AI to the new Muse family."
+   ],
+   [
+    "20-28",
+    "*",
+    "del_range_then_insert",
+    "Meta hasn't published a like-for-like benchmark table for Muse Spark against the newest ChatGPT, Claude and Gemini models. Our earlier table compared Llama 4 Maverick with models that have since been replaced, so we've removed it rather than leave outdated scores up. The practical picture in December 2026: Meta AI is a capable free assistant for everyday questions inside Meta's apps, while ChatGPT (GPT-6 models), Claude (Opus and Sonnet 5.6) and Gemini 4 are still the stronger picks for coding, long documents and complex reasoning."
+   ],
+   [
+    33,
+    "tr",
+    "set",
+    "ChatGPT | $0 (limited) | $8/mo (Go), $20/mo (Plus), $100-500/mo (Pro) | GPT-6 Luna with message limits; GPT-6 Sol and GPT-6.3 Astra need Plus or Pro"
+   ],
+   [
+    34,
+    "tr",
+    "set",
+    "Claude | $0 (limited) | $20/mo (Pro), $100/mo (Max), $200/mo (Ultra) | Sonnet 5.6 with usage limits; Opus 5.6 needs Pro"
+   ],
+   [
+    35,
+    "tr",
+    "set",
+    "Gemini | $0 (limited) | $4.99/mo (AI Plus), $19.99/mo (AI Pro), from $99.99/mo (Ultra) | Limited free use; Gemini Neon needs AI Pro"
+   ],
+   [
+    36,
+    "tr",
+    "set",
+    "Perplexity | $0 (limited) | $20/mo (Pro), $200/mo (Max) | Limited Pro searches; Pro adds a choice of models such as GPT-6.2 Sol and Gemini 4 Neon"
+   ],
+   [
+    37,
+    "p",
+    "set",
+    "Pricing checked December 23, 2026. Yearly billing lowers the monthly price on several of these plans."
+   ],
+   [
+    43,
+    "p",
+    "sub",
+    [
+     "better than DALL-E 2, not as nuanced as DALL-E 3 or Midjourney",
+     "fine for quick social images, though dedicated tools like Midjourney give you more control"
+    ]
+   ],
+   [
+    47,
+    "p",
+    "sub",
+    [
+     "The Llama 4 architecture is natively multimodal, so this isn’t a bolted-on feature",
+     "Muse Spark is natively multimodal, so this isn't a bolted-on feature"
+    ]
+   ],
+   [
+    47,
+    "p",
+    "sub",
+    [
+     "areas where GPT-5.4 with vision still has a meaningful edge",
+     "areas where ChatGPT's GPT-6 models still have an edge"
+    ]
+   ],
+   [
+    50,
+    "h3",
+    "heading",
+    "6. Meta Model API — Developer Access"
+   ],
+   [
+    51,
+    "p",
+    "sub",
+    [
+     "Developers can also download Llama 4 model weights directly from llama.com and run them locally.",
+     "Developers who want to run a model themselves can download Muse Spark Open, released as open weights in October 2026 (816 billion total parameters, 42 billion active, under Meta's own Muse Model License), from Hugging Face."
+    ]
+   ],
+   [
+    59,
+    "li",
+    "set",
+    "Are a developer who wants open weights — Muse Spark Open is downloadable from Hugging Face, though at 816 billion parameters it needs serious hardware"
+   ],
+   [
+    61,
+    "li",
+    "set",
+    "Need serious coding help — ChatGPT and Claude, with their Codex and Claude Code tools, are far better suited to real-world debugging"
+   ],
+   [
+    68,
+    "tr",
+    "set",
+    "Main model (Dec 2026) | Muse Spark | GPT-6 Luna (free) / GPT-6 Sol (Plus) | Sonnet 5.6 (free) / Opus 5.6 (Pro) | Gemini Neon (AI Pro)"
+   ],
+   [
+    69,
+    "tr",
+    "set",
+    "Free tier quality | Muse Spark, with usage limits | GPT-6 Luna (message-limited) | Sonnet 5.6 (limited) | Limited free use"
+   ],
+   [
+    70,
+    "tr",
+    "set",
+    "Paid tier | $7.99/mo (Meta One Core), $19.99/mo (Premium) | $8/mo (Go), $20/mo (Plus), $100-500/mo (Pro) | $20/mo (Pro) | $19.99/mo (AI Pro)"
+   ],
+   [
+    72,
+    "tr",
+    "set",
+    "Image generation | Yes (Muse Image; higher limits on Meta One) | Yes | No | Yes"
+   ],
+   [
+    76,
+    "tr",
+    "set",
+    "Open source / weights | Yes (Muse Spark Open weights) | No | No | No (Google's open Gemma models are separate)"
+   ],
+   [
+    88,
+    "p",
+    "sub",
+    [
+     "Here’s something other reviews won’t have yet: as of March 5, 2026 — the day before this article published — Meta was hit",
+     "On March 5, 2026, Meta was hit"
+    ]
+   ],
+   [
+    101,
+    "li",
+    "set",
+    "Free for everyday use — Muse Spark chat, image generation and web search at no cost, with higher limits available through Meta One"
+   ],
+   [
+    103,
+    "li",
+    "set",
+    "Free image generation — Muse Image creates and edits images at no cost, within usage limits"
+   ],
+   [
+    105,
+    "li",
+    "del",
+    null
+   ],
+   [
+    106,
+    "li",
+    "set",
+    "Open weights — Muse Spark Open can be downloaded, fine-tuned and run privately"
+   ],
+   [
+    108,
+    "li",
+    "set",
+    "Developer API is live — the Meta Model API offers Muse Spark and Muse Wonder"
+   ],
+   [
+    110,
+    "li",
+    "set",
+    "Weaker on coding and complex reasoning — trails ChatGPT and Claude on technical work"
+   ],
+   [
+    126,
+    "p",
+    "sub",
+    [
+     "It has a 1 million token context window and is natively multimodal (text and image input). Meta also announced Llama 4 Behemoth — a 2 trillion parameter model — but it was not released publicly as of early 2026.",
+     "It is natively multimodal (text and image input). In October 2026 Meta also released an open-weight version, Muse Spark Open, and launched Muse Wonder, its model for agent tasks, for developers."
+    ]
+   ],
+   [
+    128,
+    "p",
+    "set",
+    "Yes, for everyday use. Meta AI is free across meta.ai, WhatsApp, Instagram, Facebook and Messenger, with Muse Spark chat, image generation and web search. Some features, especially image and video creation, have usage limits. Meta One Core ($7.99/month) and Premium ($19.99/month) raise those limits."
+   ],
+   [
+    132,
+    "p",
+    "sub",
+    [
+     "ChatGPT (especially GPT-5.4 on Plus/Pro)",
+     "ChatGPT (especially GPT-6 Sol and GPT-6.3 Astra on Plus and Pro)"
+    ]
+   ],
+   [
+    134,
+    "p",
+    "set",
+    "Meta hasn't published a context window figure for the Muse Spark model inside the Meta AI app. Its open-weight sibling, Muse Spark Open, supports 1 million tokens. Llama 4 Maverick, which powered Meta AI until April 2026, also had a 1 million token window."
+   ],
+   [
+    138,
+    "p",
+    "sub",
+    [
+     "called Imagine",
+     "now powered by Muse Image"
+    ]
+   ],
+   [
+    138,
+    "p",
+    "sub",
+    [
+     "better than older DALL-E 2 outputs but not as versatile or artistically nuanced as Midjourney or DALL-E 3",
+     "good for quick social images but not as versatile as Midjourney"
+    ]
+   ],
+   [
+    140,
+    "p",
+    "set",
+    "Llama 4 Behemoth was a roughly 2 trillion parameter Llama model that Meta announced in 2025 but never released publicly. Meta's newer releases are all Muse models."
+   ],
+   [
+    142,
+    "p",
+    "sub",
+    [
+     "closed models like GPT-5.4 or Claude",
+     "closed models like ChatGPT or Claude"
+    ]
+   ],
+   [
+    146,
+    "p",
+    "set",
+    "Yes. The Meta Model API is live and gives developers access to Muse models, including Muse Spark and Muse Wonder. It follows the Llama API preview that Meta announced at its first LlamaCon in April 2025."
+   ],
+   [
+    149,
+    "p",
+    "sub",
+    [
+     "Llama 4 Maverick trails GPT-5.4 and Claude 3.7 Sonnet",
+     "Meta AI trails ChatGPT and Claude"
+    ]
+   ]
+  ]
+ },
+ "2307": {
+  "slug": "chatgpt-alternatives",
+  "sha": "ec3b907fff",
+  "extra": "PENDING: print me blocks 170-216 in full (Meta AI section and the local models table/section) so I can send replacements for Llama 3.3, Gemma 2, Llama 3 and the local model rows. Microsoft Copilot Pro is no longer sold: rename its heading to 'Microsoft Copilot'. If Mistral's section calls the app 'Le Chat', keep it but add '(now called Vibe)' once.",
+  "ops": [
+   [
+    7,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $19.99/mo (Google AI Pro)"
+    }
+   ],
+   [
+    9,
+    "tr",
+    "cells",
+    {
+     "2": "Free / Microsoft 365 from $9.99/mo"
+    }
+   ],
+   [
+    11,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $8-30/mo"
+    }
+   ],
+   [
+    14,
+    "tr",
+    "cells",
+    {
+     "2": "Free / $14.99/mo Pro"
+    }
+   ],
+   [
+    26,
+    "p",
+    "set",
+    "Pricing: Free tier / Claude Pro at $20/month ($17/month billed yearly)"
+   ],
+   [
+    50,
+    "p",
+    "set",
+    "Pricing: Free tier / Google AI Plus at $4.99/month / Google AI Pro at $19.99/month"
+   ],
+   [
+    58,
+    "li",
+    "set",
+    "Gemini Neon – Google's main model on the AI Pro plan, with Gemini Carbon for coding and complex work on Ultra"
+   ],
+   [
+    74,
+    "p",
+    "set",
+    "Pricing: Free tier / Perplexity Pro at $20/month ($17/month billed yearly)"
+   ],
+   [
+    80,
+    "li",
+    "set",
+    "Multiple AI models – Pro's model list changes often; in late 2026 it included GPT-6.2 Sol, Gemini 4 Neon, Claude Sonnet and Grok 4.7"
+   ],
+   [
+    98,
+    "p",
+    "set",
+    "Pricing: Free tier / Microsoft 365 Personal ($9.99/month) or Premium ($19.99/month) for more Copilot use. Microsoft stopped selling the separate Copilot Pro plan in October 2025."
+   ],
+   [
+    104,
+    "li",
+    "set",
+    "Built into Windows, Edge and the Office apps"
+   ],
+   [
+    105,
+    "li",
+    "set",
+    "Image generation – Create images right in the chat"
+   ],
+   [
+    119,
+    "li",
+    "set",
+    "Users who already pay for Microsoft 365 and want AI inside Word, Excel and Outlook"
+   ],
+   [
+    124,
+    "p",
+    "set",
+    "DeepSeek caused shockwaves in early 2025 when its R1 reasoning model rivaled OpenAI's best at no cost. Its current models, DeepSeek V4 Pro and V4 Flash (April 2026), keep that approach: the chat app at chat.deepseek.com offers an Expert mode for harder reasoning and an Instant mode for quick answers."
+   ],
+   [
+    126,
+    "li",
+    "set",
+    "DeepSeek V4 Pro – The flagship model, used in Expert mode for reasoning-heavy tasks"
+   ],
+   [
+    127,
+    "li",
+    "set",
+    "DeepSeek V4 Flash – A faster, lighter model for everyday tasks (Instant mode)"
+   ],
+   [
+    130,
+    "li",
+    "set",
+    "API access – Low per-token prices for developers"
+   ],
+   [
+    132,
+    "li",
+    "set",
+    "Price – Strong reasoning at $0/month in the chat app"
+   ],
+   [
+    135,
+    "li",
+    "set",
+    "Reasoning quality – Competitive with paid models on many coding and math tasks"
+   ],
+   [
+    147,
+    "p",
+    "set",
+    "Pricing: Free tier / X Subscription Plus at $8/month or Premium at $30/month (the older SuperGrok plan no longer takes new subscribers)"
+   ],
+   [
+    153,
+    "li",
+    "set",
+    "Grok 4.7 – xAI's newest model (September 2026), especially strong at coding"
+   ],
+   [
+    242,
+    "p",
+    "set",
+    "DeepSeek offers the most powerful free option, with V4 Pro reasoning in its free chat app. Meta AI and Gemini also have generous free tiers. For research, Perplexity's free tier is excellent."
+   ],
+   [
+    248,
+    "p",
+    "set",
+    "Claude excels at code explanation and long codebases, and Claude Pro includes the Claude Code agent. GitHub Copilot (not covered here) is purpose-built for code completion. DeepSeek V4 Pro also does well on coding tasks."
+   ]
+  ]
+ }
+}
