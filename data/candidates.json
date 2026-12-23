@@ -1,5 +1,25 @@
 [
   {
+    "slug": "anthropic/claude-opus-5.6:batch",
+    "name": "Anthropic: Claude Opus 5.6 (batch)",
+    "created": "2026-12-21",
+    "context": 1000000,
+    "prices": {
+      "in": 2.0,
+      "out": 10.0
+    }
+  },
+  {
+    "slug": "anthropic/claude-sonnet-5.6:batch",
+    "name": "Anthropic: Claude Sonnet 5.6 (batch)",
+    "created": "2026-12-21",
+    "context": 1000000,
+    "prices": {
+      "in": 1.0,
+      "out": 5.0
+    }
+  },
+  {
     "slug": "google/gemini-helium:batch",
     "name": "Google: Gemini Helium (batch)",
     "created": "2026-12-18",
@@ -25,8 +45,8 @@
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.045,
-      "out": 0.162
+      "in": 0.024,
+      "out": 0.091
     }
   },
   {
@@ -47,16 +67,6 @@
     "prices": {
       "in": 4.0,
       "out": 20.0
-    }
-  },
-  {
-    "slug": "google/gemini-nano-banana-3",
-    "name": "Google: Nano Banana 3",
-    "created": "2026-12-08",
-    "context": 131072,
-    "prices": {
-      "in": 1.5,
-      "out": 7.5
     }
   }
 ]

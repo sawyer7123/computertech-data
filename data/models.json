@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-23",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -565,8 +565,8 @@
       "released": "2026-10-23",
       "context": 1048576,
       "maxOutput": null,
-      "priceIn": 0.2298,
-      "priceOut": 8.991,
+      "priceIn": 0.3,
+      "priceOut": 8.0,
       "modalities": [
         "text",
         "image"
@@ -667,8 +667,8 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.02,
+      "priceOut": 0.1,
       "modalities": [
         "text",
         "image"
@@ -1445,6 +1445,26 @@
   ],
   "news": [
     {
+      "date": "2026-12-23",
+      "lab": "Moonshot AI",
+      "type": "price",
+      "title": "Kimi K3.1 Pro pricing updated",
+      "summary": "Input $0.2298 -> $0.3/1M (+30.5%); Output $8.991 -> $8/1M (-11.0%)",
+      "model": "kimi-k3-1-pro",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
+      "auto": true
+    },
+    {
+      "date": "2026-12-23",
+      "lab": "DeepSeek",
+      "type": "price",
+      "title": "DeepSeek V4.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.02/1M (-86.7%); Output $0.6 -> $0.1/1M (-83.3%)",
+      "model": "deepseek-v4-1-flash",
+      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
+      "auto": true
+    },
+    {
       "date": "2026-12-22",
       "lab": "DeepSeek",
       "type": "price",
@@ -1822,26 +1842,6 @@
       "summary": "Input $0.05 -> $0.12/1M (+140.0%)",
       "model": "deepseek-v4-1-flash",
       "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "lab": "NVIDIA",
-      "type": "price",
-      "title": "Nemotron 3 Ultra pricing updated",
-      "summary": "Input $0.25 -> $0.3/1M (+20.0%); Output $2 -> $1.2/1M (-40.0%)",
-      "model": "nemotron-3-ultra",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "lab": "Google",
-      "type": "price",
-      "title": "Gemma 4 31B price cut",
-      "summary": "Input $0.2 -> $0.1/1M (-50.0%); Output $0.4 -> $0.34/1M (-15.0%)",
-      "model": "gemma-4-31b",
-      "url": "https://openrouter.ai/google/gemma-4-31b-it",
       "auto": true
     }
   ],
