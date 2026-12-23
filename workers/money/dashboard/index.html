@@ -86,6 +86,8 @@ footer{padding:0 0 30px}
   .telemetry b{display:block;margin:3px 0 0}.main-value{font-size:clamp(42px,13vw,68px)}
   .verdict{font-size:22px}.page-name{font-size:12px}.data{font-size:12px}
 }
+.hero .note{grid-column:1/-1;display:block;margin-top:-6px}
+.muted{color:var(--muted);margin-left:6px}
 </style>
 </head>
 <body>
@@ -94,7 +96,7 @@ footer{padding:0 0 30px}
   <div class="row"><span id="sample" class="badge" hidden>Sample data</span><time id="updated"></time></div>
 </header>
 <main id="dashboard" aria-live="polite"></main>
-<footer>Amounts in CAD at Bank of Canada daily rates. Bots excluded.</footer>
+<footer>Amounts in CAD at Bank of Canada daily rates. Clicks count only real reader clicks; bots and raw hits are shown apart.</footer>
 <script>
 "use strict";
 const root=document.getElementById("dashboard");
@@ -189,15 +191,20 @@ function render(data,sample=false){
     el(box,"div","label",label);el(box,"div","value",cad(value));
   }
   const telemetry=el(hero,"div","telemetry");
-  for(const [label,value]of [["Clicks today",num(c.today)],["7 days",num(c.d7)],["30 days",num(c.d30)],
+  /* Lead with verified reader clicks (a script on our page saw the click). Raw /go/ hits are shown apart. */
+  const split=c.raw_d30!=null;
+  for(const [label,value]of [[split?"Real clicks · today":"Clicks today",num(c.today)],
+    ["7 days",num(c.d7)],["30 days",num(c.d30)],
+    ...(split?[["Raw hits, unverified · 30d",num(c.raw_d30)]]:[]),
     ["Bots filtered · 30d",num(c.bots_filtered_30d)],["All time",cad(t.all_time_cad)]]){
     const item=el(telemetry,"div","label",label);el(item,"b","",value);
   }
+  if(split)el(hero,"small","note","Real clicks = a reader clicked a /go/ button on one of our pages (seen by the page itself). Raw hits = /go/ visits nobody was seen clicking: crawlers, link previews, scripts, WordPress checks. Partner dashboards stay the source of truth for sales.");
   const by=panel("By program","wide");
   const scroll=el(by,"div","scroll");scroll.tabIndex=0;
   scroll.setAttribute("aria-label","Program earnings table");
   const table=el(scroll,"table"),head=el(el(table,"thead"),"tr");
-  for(const name of ["Program","Network","This month","YTD","Pending","Clicks · 30d"])
+  for(const name of ["Program","Network","This month","YTD","Pending","Real clicks · 30d"])
     el(head,"th","",name).scope="col";
   const body=el(table,"tbody");
   const max=Math.max(0,...programs.map(p=>p.month_cad));
@@ -206,7 +213,8 @@ function render(data,sample=false){
     el(tr,"td","",p.program);el(tr,"td","",p.network);
     const cell=el(tr,"td","",cad(p.month_cad));bar(cell,p.month_cad,max);
     el(tr,"td","",cad(p.ytd_cad));el(tr,"td","",cad(p.pending_cad));
-    el(tr,"td","",num(p.clicks_30d));
+    const cc=el(tr,"td","",num(p.clicks_30d));
+    if(p.raw_30d>0)el(cc,"small","muted"," +"+num(p.raw_30d)+" raw");
   }
   if(!programs.length)el(by,"small","","No program activity");
   trend(data.monthly||[]);
@@ -230,7 +238,7 @@ function render(data,sample=false){
   }
   for(const b of data.broken_links||[])
     issue(b.slug+" · "+(b.status_code||"Unreachable"),[b.note,b.final_url].filter(Boolean).join(" · "),true);
-  for(const slug of data.idle_links||[])issue(slug,"No human clicks in 30 days");
+  for(const slug of data.idle_links||[])issue(slug,"No real clicks in 30 days");
   for(const run of data.last_runs||[])
     if(!run.ok||/^skipped/i.test(run.detail))issue(run.job,run.detail);
   if(!issues)el(attention,"small","","No issues reported");
@@ -247,7 +255,7 @@ const demo={
   updated:"2026-07-14T18:00:00Z",currency:"CAD",
   totals:{month_cad:1248.65,last_month_cad:1016.2,ytd_cad:6382.4,pending_cad:315.5,
     paid_cad:4820.9,all_time_cad:8104.75},
-  clicks:{today:34,d7:238,d30:1064,bots_filtered_30d:72},
+  clicks:{today:29,d7:201,d30:902,raw_d30:162,bots_filtered_30d:72},
   by_program:[
     {program:"Pictory",network:"direct",month_cad:628.4,ytd_cad:3024.4,pending_cad:155,clicks_30d:514,earnings_count:32},
     {program:"Synthesia",network:"rewardful",month_cad:420.25,ytd_cad:2318,pending_cad:100.5,clicks_30d:368,earnings_count:21},

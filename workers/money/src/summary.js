@@ -48,10 +48,12 @@ export async function summary(db, now = Date.now()) {
     current, previous, current, january, ts);
   for (const k in totals) totals[k] = money(totals[k]);
 
+  // Verified = a script on our page saw a real click (wp/ct-money.php adds ctv=1). Raw = every other non-bot /go/ hit.
   const clicks = await first(`SELECT
-    count(CASE WHEN bot=0 AND ts>=? THEN 1 END) today,
-    count(CASE WHEN bot=0 AND ts>=? THEN 1 END) d7,
-    count(CASE WHEN bot=0 THEN 1 END) d30,
+    count(CASE WHEN bot=0 AND verified=1 AND ts>=? THEN 1 END) today,
+    count(CASE WHEN bot=0 AND verified=1 AND ts>=? THEN 1 END) d7,
+    count(CASE WHEN bot=0 AND verified=1 THEN 1 END) d30,
+    count(CASE WHEN bot=0 AND verified=0 THEN 1 END) raw_d30,
     count(CASE WHEN bot=1 THEN 1 END) bots_filtered_30d
     FROM clicks WHERE ts BETWEEN ? AND ?`, today, ts - 7 * DAY, ts - 30 * DAY, ts);
 
@@ -62,7 +64,7 @@ export async function summary(db, now = Date.now()) {
     const key = `${network}:${slug}`;
     if (!programs.has(key)) programs.set(key, {
       program: link?.brand ?? name, network, month_cad: 0, ytd_cad: 0,
-      pending_cad: 0, clicks_30d: 0, earnings_count: 0
+      pending_cad: 0, clicks_30d: 0, raw_30d: 0, earnings_count: 0
     });
     return programs.get(key);
   }
@@ -76,11 +78,13 @@ export async function summary(db, now = Date.now()) {
 
   const active = new Set();
   for (const l of links.filter(l => l.status === "live")) program(l.brand, l.network);
-  for (const c of await all(`SELECT slug,page,count(*) n FROM clicks
-    WHERE bot=0 AND ts BETWEEN ? AND ? GROUP BY slug,page`, ts - 30 * DAY, ts)) {
+  for (const c of await all(`SELECT slug,page,verified,count(*) n FROM clicks
+    WHERE bot=0 AND ts BETWEEN ? AND ? GROUP BY slug,page,verified`, ts - 30 * DAY, ts)) {
     const l = links.find(l => l.slug === c.slug);
+    const p = program(c.slug, l?.network ?? "direct");
+    if (!c.verified) { p.raw_30d += c.n; continue; }
     active.add(c.slug);
-    program(c.slug, l?.network ?? "direct").clicks_30d += c.n;
+    p.clicks_30d += c.n;
     page(c.page).clicks_30d += c.n;
   }
 
@@ -127,7 +131,7 @@ export async function summary(db, now = Date.now()) {
 
   return {
     updated: new Date(now).toISOString(), currency: "CAD", totals, clicks, monthly,
-    by_program: [...programs.values()].sort((a, b) => b.month_cad - a.month_cad),
+    by_program: [...programs.values()].sort((a, b) => b.month_cad - a.month_cad || b.clicks_30d - a.clicks_30d),
     by_page: [...pages.values()].sort((a, b) =>
       b.clicks_30d - a.clicks_30d || b.earnings_cad_90d - a.earnings_cad_90d).slice(0, 25),
     idle_links: live.filter(slug => !active.has(slug)),

@@ -119,10 +119,11 @@ export async function handle(req, env, now = Date.now()) {
           typeof r.page !== "string" || !r.page.startsWith("/") ||
           (r.placement != null && !validText(r.placement, 80)) ||
           (r.bot != null && ![0, 1, true, false].includes(r.bot)) ||
+          (r.verified != null && ![0, 1, true, false].includes(r.verified)) ||
           (r.country != null && (typeof r.country !== "string" || !/^[A-Z]{2}$/.test(r.country)))) throw 400;
       const page = r.page.split(/[?#]/, 1)[0].slice(0, 200);
-      await db.prepare(`INSERT INTO clicks(ts,slug,page,placement,bot,country) VALUES(?,?,?,?,?,?)`)
-        .bind(ts, r.slug, page, r.placement ?? null, Number(!!r.bot), r.country ?? null).run();
+      await db.prepare(`INSERT INTO clicks(ts,slug,page,placement,bot,country,verified) VALUES(?,?,?,?,?,?,?)`)
+        .bind(ts, r.slug, page, r.placement ?? null, Number(!!r.bot), r.country ?? null, Number(!!r.verified && !r.bot)).run();
       return new Response(null, { status: 204 });
     }
 

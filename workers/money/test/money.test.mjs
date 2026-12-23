@@ -47,7 +47,7 @@ function stub(t, fn) {
 test("click authentication, validation, privacy and bot counts", async () => {
   const env = setup();
   const click = (r, key = env.CLICK_KEY) => request(env, "/v1/click", r, key);
-  const data = { slug: "pictory", page: "/review/?secret=1#fragment" };
+  const data = { slug: "pictory", page: "/review/?secret=1#fragment", verified: 1 };
   assert.equal((await click(data, "bad")).status, 401);
   assert.equal((await click({ ...data, slug: "INVALID" })).status, 400);
   assert.equal((await click({ ...data, page: "https://elsewhere.test" })).status, 400);
@@ -163,7 +163,7 @@ test("Edmonton summer and winter boundaries, reversals and page tags", async () 
     sale("e", "2026-01-01T07:00:00Z", 5, "pending")
   ];
   await request(env, "/admin/earning", rows, env.ADMIN_TOKEN);
-  await request(env, "/v1/click", { slug: "pictory", page: "/ai-review/" }, env.CLICK_KEY);
+  await request(env, "/v1/click", { slug: "pictory", page: "/ai-review/", verified: 1 }, env.CLICK_KEY);
   const s = await summary(env.DB, now);
   assert.deepEqual({ ...s.totals }, { month_cad: 20, last_month_cad: 10,
     ytd_cad: 35, pending_cad: 5, paid_cad: 20, all_time_cad: 75 });
@@ -198,4 +198,24 @@ test("link checker rejects an unrelated redirect without attribution", async t =
   stub(t, async () => ({ status: 200, url: "https://unrelated.test/" }));
   const result = await checkLink({ url: "https://brand.test/?via=abc" });
   assert.equal(result.ok, 0);
+});
+
+test("verified clicks lead; raw hits and bots are counted apart", async () => {
+  const env = setup();
+  const click = r => request(env, "/v1/click", r, env.CLICK_KEY);
+  await click({ slug: "pictory", page: "/pictory-ai-review/", verified: 1 });
+  await click({ slug: "pictory", page: "/(external)" });
+  await click({ slug: "pictory", page: "/fake-page/" });
+  await click({ slug: "byword", page: "/(external)", bot: 1, verified: 1 });
+  assert.equal((await click({ slug: "byword", page: "/x/", verified: "yes" })).status, 400);
+  const s = await summary(env.DB, now);
+  assert.deepEqual([s.clicks.today, s.clicks.d7, s.clicks.d30], [1, 1, 1]);
+  assert.equal(s.clicks.raw_d30, 2);
+  assert.equal(s.clicks.bots_filtered_30d, 1);
+  assert.equal(env.DB._db.prepare("SELECT verified FROM clicks WHERE bot=1").get().verified, 0);
+  assert.deepEqual(s.by_page.map(p => p.page), ["/pictory-ai-review/"]);
+  const pictory = s.by_program.find(p => p.program === "Pictory");
+  assert.equal(pictory.clicks_30d, 1);
+  assert.equal(pictory.raw_30d, 2);
+  assert.ok(s.idle_links.includes("byword"));
 });
