@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T16:52:31.509Z",
+ "updated": "2026-12-24T16:52:08.593Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -25,11 +25,6 @@
    "openrouterId": "qwen/qwen3.8-2.4t-a95b",
    "name": "Qwen: Qwen3.8 2.4T A95B",
    "expirationDate": "2027-01-19"
-  },
-  {
-   "openrouterId": "thinkingmachines/inkling-small",
-   "name": "Thinking Machines: Inkling Small",
-   "expirationDate": "2026-12-24"
   },
   {
    "openrouterId": "google/gemini-3.6-flash",
