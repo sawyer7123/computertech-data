@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -1441,9 +1441,49 @@
       "openrouter": "openai/gpt-6.2-cyber",
       "uses": [],
       "auto": true
+    },
+    {
+      "id": "hy4-1-flash",
+      "name": "Hy4.1 flash",
+      "lab": "Tencent",
+      "open": true,
+      "released": "2026-12-24",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "priceIn": 0.035,
+      "priceOut": 0.1405,
+      "modalities": [
+        "text",
+        "image"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-24. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/tencent/hy4.1-flash"
+      ],
+      "openrouter": "tencent/hy4.1-flash",
+      "uses": [],
+      "auto": true
     }
   ],
   "news": [
+    {
+      "date": "2026-12-24",
+      "lab": "Tencent",
+      "type": "new_model",
+      "title": "New model: Hy4.1 flash",
+      "summary": "$0.035 in / $0.1405 out per 1M tokens, 1.04858M context",
+      "model": "hy4-1-flash",
+      "url": "https://openrouter.ai/tencent/hy4.1-flash",
+      "auto": true
+    },
     {
       "date": "2026-12-23",
       "lab": "Moonshot AI",
@@ -1832,16 +1872,6 @@
       "summary": "Input $0.1 -> $0.2/1M (+100.0%); Output $0.34 -> $0.4/1M (+17.6%)",
       "model": "gemma-4-31b",
       "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-09",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price increase",
-      "summary": "Input $0.05 -> $0.12/1M (+140.0%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
       "auto": true
     }
   ],
