@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -34,7 +34,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gpt-6-2-astra",
@@ -68,7 +69,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gemini-4-neon",
@@ -78,8 +80,8 @@
       "released": "2026-11-18",
       "context": 1048576,
       "maxOutput": 65536,
-      "priceIn": 3.0,
-      "priceOut": 15.0,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
       "modalities": [
         "text",
         "image",
@@ -105,7 +107,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gemini-4-carbon",
@@ -115,8 +118,8 @@
       "released": "2026-11-10",
       "context": 1048576,
       "maxOutput": 65536,
-      "priceIn": 4.0,
-      "priceOut": 20.0,
+      "priceIn": 2.0,
+      "priceOut": 10.0,
       "modalities": [
         "text",
         "image",
@@ -142,7 +145,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "claude-opus-5-5",
@@ -177,7 +181,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gpt-6-2-sol",
@@ -212,7 +217,8 @@
         "coding",
         "reasoning",
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gpt-6-astra",
@@ -222,8 +228,8 @@
       "released": "2026-09-03",
       "context": 1050000,
       "maxOutput": 128000,
-      "priceIn": 10.0,
-      "priceOut": 50.0,
+      "priceIn": 5.0,
+      "priceOut": 25.0,
       "modalities": [
         "text",
         "image"
@@ -246,7 +252,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "claude-sonnet-5-5",
@@ -280,7 +287,8 @@
       "uses": [
         "coding",
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gemini-helium",
@@ -290,8 +298,8 @@
       "released": "2026-12-18",
       "context": 1048576,
       "maxOutput": 65536,
-      "priceIn": 1.5,
-      "priceOut": 7.5,
+      "priceIn": 0.75,
+      "priceOut": 3.75,
       "modalities": [
         "text",
         "image",
@@ -314,7 +322,8 @@
       "openrouter": "google/gemini-helium",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gemini-4-hydrogen",
@@ -324,8 +333,8 @@
       "released": "2026-11-12",
       "context": 1048576,
       "maxOutput": 65536,
-      "priceIn": 1.5,
-      "priceOut": 7.5,
+      "priceIn": 0.75,
+      "priceOut": 3.75,
       "modalities": [
         "text",
         "image",
@@ -349,7 +358,8 @@
       "openrouter": "google/gemini-4-hydrogen",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "muse-wonder",
@@ -386,7 +396,8 @@
       "uses": [
         "reasoning",
         "chat"
-      ]
+      ],
+      "priceSource": "median"
     },
     {
       "id": "gpt-6-1-terra",
@@ -396,8 +407,8 @@
       "released": "2026-10-26",
       "context": 1050000,
       "maxOutput": 128000,
-      "priceIn": 1.0,
-      "priceOut": 5.0,
+      "priceIn": 0.5,
+      "priceOut": 2.5,
       "modalities": [
         "text",
         "image"
@@ -420,7 +431,8 @@
       "uses": [
         "coding",
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "grok-4-7",
@@ -453,7 +465,8 @@
       "uses": [
         "coding",
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "claude-haiku-5-5",
@@ -486,7 +499,8 @@
       "openrouter": "anthropic/claude-haiku-5.5",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gemini-3-5-flash-lite",
@@ -496,8 +510,8 @@
       "released": "2026-07-21",
       "context": 1048576,
       "maxOutput": 65536,
-      "priceIn": 0.3,
-      "priceOut": 2.5,
+      "priceIn": 0.15,
+      "priceOut": 1.25,
       "modalities": [
         "text",
         "image",
@@ -520,7 +534,8 @@
       "openrouter": "google/gemini-3.5-flash-lite",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "gpt-6-luna",
@@ -530,8 +545,8 @@
       "released": "2026-09-22",
       "context": 1050000,
       "maxOutput": 128000,
-      "priceIn": 0.1,
-      "priceOut": 0.5,
+      "priceIn": 0.05,
+      "priceOut": 0.25,
       "modalities": [
         "text",
         "image"
@@ -553,7 +568,8 @@
       "openrouter": "openai/gpt-6-luna",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "kimi-k3-1-pro",
@@ -565,8 +581,8 @@
       "released": "2026-10-23",
       "context": 1048576,
       "maxOutput": null,
-      "priceIn": 0.3,
-      "priceOut": 8.0,
+      "priceIn": 2.0,
+      "priceOut": 10.0,
       "modalities": [
         "text",
         "image"
@@ -588,7 +604,8 @@
       "uses": [
         "coding",
         "reasoning"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "amazon-ergo",
@@ -621,7 +638,8 @@
       "openrouter": "amazon/ergo-1.0",
       "uses": [
         "coding"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "tencent-hy4",
@@ -667,8 +685,8 @@
       "released": "2026-10-17",
       "context": 1048576,
       "maxOutput": 384000,
-      "priceIn": 0.02,
-      "priceOut": 0.1,
+      "priceIn": 0.15,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image"
@@ -690,7 +708,8 @@
       "openrouter": "deepseek/deepseek-v4.1-flash-1214",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "glm-5-3",
@@ -702,8 +721,8 @@
       "released": "2026-08-14",
       "context": 1048576,
       "maxOutput": 128000,
-      "priceIn": 0.0774,
-      "priceOut": 1.554,
+      "priceIn": 1.4,
+      "priceOut": 4.4,
       "modalities": [
         "text"
       ],
@@ -723,7 +742,8 @@
       "openrouter": "z-ai/glm-5.3",
       "uses": [
         "coding"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "mimo-v2-6-pro",
@@ -759,7 +779,8 @@
       "openrouter": "xiaomi/mimo-v2.6-pro",
       "uses": [
         "coding"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "mistral-large-4",
@@ -793,7 +814,8 @@
       "openrouter": "mistralai/mistral-large-4-0",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "muse-spark-open",
@@ -829,7 +851,8 @@
       "openrouter": "meta/muse-spark-open",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "median"
     },
     {
       "id": "deepseek-v4-pro",
@@ -896,7 +919,8 @@
       "openrouter": "qwen/qwen3.8-2.4t-a95b",
       "uses": [
         "coding"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "minimax-m3-1-flash",
@@ -931,7 +955,8 @@
       "openrouter": "minimax/minimax-m3.1-flash",
       "uses": [
         "coding"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "nemotron-3-ultra",
@@ -943,8 +968,8 @@
       "released": "2026-06-04",
       "context": 262144,
       "maxOutput": null,
-      "priceIn": 0.3,
-      "priceOut": 1.2,
+      "priceIn": 0.5,
+      "priceOut": 2.2,
       "modalities": [
         "text"
       ],
@@ -962,7 +987,8 @@
         "https://artificialanalysis.ai/leaderboards/models"
       ],
       "openrouter": "nvidia/nemotron-3-ultra-550b-a55b",
-      "uses": []
+      "uses": [],
+      "priceSource": "median"
     },
     {
       "id": "gemma-4-31b",
@@ -974,8 +1000,8 @@
       "released": "2026-04-02",
       "context": 262144,
       "maxOutput": 32768,
-      "priceIn": 0.2,
-      "priceOut": 0.4,
+      "priceIn": 0.14,
+      "priceOut": 0.34,
       "modalities": [
         "text",
         "image"
@@ -996,7 +1022,8 @@
       "openrouter": "google/gemma-4-31b-it",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "median"
     },
     {
       "id": "gpt-oss-120b",
@@ -1009,7 +1036,7 @@
       "context": 131072,
       "maxOutput": 131072,
       "priceIn": 0.09,
-      "priceOut": 0.36,
+      "priceOut": 0.385,
       "modalities": [
         "text"
       ],
@@ -1027,7 +1054,8 @@
         "https://artificialanalysis.ai/leaderboards/models"
       ],
       "openrouter": "openai/gpt-oss-120b",
-      "uses": []
+      "uses": [],
+      "priceSource": "median"
     },
     {
       "id": "llama-4-maverick",
@@ -1061,7 +1089,8 @@
       "openrouter": "meta-llama/llama-4-maverick",
       "uses": [
         "chat"
-      ]
+      ],
+      "priceSource": "median"
     },
     {
       "id": "gemini-4-argon",
@@ -1096,7 +1125,8 @@
       "uses": [
         "reasoning",
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "qwen4-max",
@@ -1128,7 +1158,8 @@
       "uses": [
         "reasoning",
         "chat"
-      ]
+      ],
+      "priceSource": "first-party"
     },
     {
       "id": "mimo-v2-6-flash-mopd",
@@ -1160,7 +1191,8 @@
       ],
       "openrouter": "xiaomi/mimo-v2.6-flash-mopd",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "median"
     },
     {
       "id": "glm-5-4",
@@ -1191,7 +1223,8 @@
       ],
       "openrouter": "z-ai/glm-5.4",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "first-party"
     },
     {
       "id": "minimax-m4",
@@ -1222,7 +1255,8 @@
       ],
       "openrouter": "minimax/minimax-m4",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "first-party"
     },
     {
       "id": "qwen4-35b-a3b",
@@ -1232,8 +1266,8 @@
       "released": "2026-12-04",
       "context": 1048576,
       "maxOutput": 65536,
-      "priceIn": 0.02,
-      "priceOut": 0.15,
+      "priceIn": 0.06,
+      "priceOut": 0.36,
       "modalities": [
         "text",
         "image",
@@ -1253,7 +1287,8 @@
       ],
       "openrouter": "qwen/qwen4-35b-a3b",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "first-party"
     },
     {
       "id": "gpt-6-3-astra",
@@ -1285,7 +1320,8 @@
       ],
       "openrouter": "openai/gpt-6.3-astra",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "first-party"
     },
     {
       "id": "mistral-5-flash",
@@ -1315,7 +1351,8 @@
       ],
       "openrouter": "mistralai/mistral-5-flash",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "first-party"
     },
     {
       "id": "mistral-5-nano",
@@ -1345,7 +1382,8 @@
       ],
       "openrouter": "mistralai/mistral-5-nano",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "first-party"
     },
     {
       "id": "claude-sonnet-5-6",
@@ -1378,7 +1416,8 @@
       "openrouter": "anthropic/claude-sonnet-5.6",
       "uses": [],
       "auto": true,
-      "warning": "Keeps API prompts for 30 days by default; requests can fail under Zero Data Retention."
+      "warning": "Keeps API prompts for 30 days by default; requests can fail under Zero Data Retention.",
+      "priceSource": "first-party"
     },
     {
       "id": "claude-opus-5-6",
@@ -1411,7 +1450,8 @@
       "openrouter": "anthropic/claude-opus-5.6",
       "uses": [],
       "auto": true,
-      "warning": "Keeps API prompts for 30 days by default; requests can fail under Zero Data Retention."
+      "warning": "Keeps API prompts for 30 days by default; requests can fail under Zero Data Retention.",
+      "priceSource": "first-party"
     },
     {
       "id": "gpt-6-2-cyber",
@@ -1440,7 +1480,8 @@
       ],
       "openrouter": "openai/gpt-6.2-cyber",
       "uses": [],
-      "auto": true
+      "auto": true,
+      "priceSource": "openrouter"
     },
     {
       "id": "hy4-1-flash",
@@ -1470,10 +1511,92 @@
       ],
       "openrouter": "tencent/hy4.1-flash",
       "uses": [],
+      "auto": true,
+      "priceSource": "first-party"
+    },
+    {
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "lab": "Moonshot AI",
+      "open": false,
+      "released": "2026-12-25",
+      "context": 1048576,
+      "maxOutput": 943718,
+      "priceIn": 0.3,
+      "priceOut": 1.2,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-25. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+      ],
+      "openrouter": "moonshotai/kimi-k3.2-flash",
+      "uses": [],
       "auto": true
     }
   ],
   "news": [
+    {
+      "date": "2026-12-25",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price cut",
+      "summary": "Input $0.6 -> $0.5/1M (-16.7%); Output $2.4 -> $2.2/1M (-8.3%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Output $0.37 -> $0.34/1M (-8.1%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price cut",
+      "summary": "Input $0.1 -> $0.09/1M (-10.0%); Output $0.42 -> $0.385/1M (-8.3%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "Moonshot AI",
+      "type": "new_model",
+      "title": "New model: Kimi K3.2 Flash",
+      "summary": "$0.3 in / $1.2 out per 1M tokens, 1.04858M context",
+      "model": "kimi-k3-2-flash",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "auto": true
+    },
     {
       "date": "2026-12-24",
       "lab": "Tencent",
@@ -1495,26 +1618,6 @@
       "auto": true
     },
     {
-      "date": "2026-12-23",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price cut",
-      "summary": "Input $0.15 -> $0.02/1M (-86.7%); Output $0.6 -> $0.1/1M (-83.3%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-      "auto": true
-    },
-    {
-      "date": "2026-12-22",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price increase",
-      "summary": "Input $0.034 -> $0.15/1M (+341.2%); Output $0.46 -> $0.6/1M (+30.4%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-      "auto": true
-    },
-    {
       "date": "2026-12-22",
       "lab": "MiniMax",
       "type": "price",
@@ -1522,16 +1625,6 @@
       "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
       "model": "minimax-m3-1-flash",
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-22",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price cut",
-      "summary": "Output $0.6 -> $0.46/1M (-23.3%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
       "auto": true
     },
     {
@@ -1695,16 +1788,6 @@
       "auto": true
     },
     {
-      "date": "2026-12-20",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash pricing updated",
-      "summary": "Input $0.05 -> $0.034/1M (-32.0%); Output $0.48 -> $0.6/1M (+25.0%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214",
-      "auto": true
-    },
-    {
       "date": "2026-12-19",
       "lab": "MiniMax",
       "type": "price",
@@ -1796,32 +1879,12 @@
     },
     {
       "date": "2026-12-15",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price increase",
-      "summary": "Output $0.1992 -> $0.48/1M (+141.0%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-15",
       "lab": "MiniMax",
       "type": "price",
       "title": "MiniMax M3.1 Flash price increase",
       "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
       "model": "minimax-m3-1-flash",
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-14",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price cut",
-      "summary": "Output $0.48 -> $0.1992/1M (-58.5%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
       "auto": true
     },
     {
@@ -1832,26 +1895,6 @@
       "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
       "model": "minimax-m3-1-flash",
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-12",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price increase",
-      "summary": "Output $0.1992 -> $0.48/1M (+141.0%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-11",
-      "lab": "DeepSeek",
-      "type": "price",
-      "title": "DeepSeek V4.1 Flash price cut",
-      "summary": "Input $0.12 -> $0.0498/1M (-58.5%); Output $0.48 -> $0.1992/1M (-58.5%)",
-      "model": "deepseek-v4-1-flash",
-      "url": "https://openrouter.ai/deepseek/deepseek-v4.1-flash",
       "auto": true
     },
     {
