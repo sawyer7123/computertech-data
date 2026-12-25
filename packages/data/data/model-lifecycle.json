@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:52:08.593Z",
+ "updated": "2026-12-25T16:51:51.867Z",
  "note": "Curated deprecation list. Entries were seeded from provider deprecation pages as remembered by the build; each has a source URL and confidence. Refreshed daily against OpenRouter; new announced retirements land in lifecycle-candidates.json for review.",
  "models": [
   {

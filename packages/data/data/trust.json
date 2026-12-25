@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T16:52:22.552Z",
+ "updated": "2026-12-25T16:52:03.582Z",
  "entries": {
   "github-mcp": {
    "npmPackage": null,
@@ -7,13 +7,13 @@
    "npm": null,
    "github": {
     "found": true,
-    "stars": 35515,
+    "stars": 35540,
     "license": "MIT",
     "lastCommit": "2026-12-24T16:24:22Z",
     "archived": false,
     "owner": "github",
     "ownerType": "Organization",
-    "openIssues": 552,
+    "openIssues": 554,
     "created": "2025-03-04T16:42:04Z"
    },
    "risk": {
@@ -23,7 +23,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:09.165Z",
+   "checkedAt": "2026-12-25T16:51:52.366Z",
    "permissions": "Repo, issues, PRs, Actions per token scopes; use a least-privilege token",
    "publisher": "vendor"
   },
@@ -43,7 +43,7 @@
     ],
     "lastPublish": "2026-12-18T16:14:33.384Z",
     "firstPublish": "2025-04-03T20:21:35.010Z",
-    "weeklyDownloads": 454625,
+    "weeklyDownloads": 455163,
     "installScripts": [],
     "dependencies": 11,
     "advisories": [],
@@ -67,7 +67,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:10.023Z",
+   "checkedAt": "2026-12-25T16:51:53.053Z",
    "permissions": "Reads/writes pages shared with the integration",
    "publisher": "vendor"
   },
@@ -84,7 +84,7 @@
     ],
     "lastPublish": "2026-12-18T22:52:00.280Z",
     "firstPublish": "2025-04-24T16:11:28.178Z",
-    "weeklyDownloads": 243312,
+    "weeklyDownloads": 232137,
     "installScripts": [],
     "dependencies": 0,
     "advisories": [],
@@ -92,13 +92,13 @@
    },
    "github": {
     "found": true,
-    "stars": 1008,
+    "stars": 1010,
     "license": "NOASSERTION",
-    "lastCommit": "2026-12-24T16:38:27Z",
+    "lastCommit": "2026-12-25T16:35:46Z",
     "archived": false,
     "owner": "getsentry",
     "ownerType": "Organization",
-    "openIssues": 494,
+    "openIssues": 489,
     "created": "2025-03-29T22:23:13Z"
    },
    "risk": {
@@ -108,7 +108,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:10.799Z",
+   "checkedAt": "2026-12-25T16:51:53.691Z",
    "permissions": "Read issues/events; OAuth scopes",
    "publisher": "vendor"
   },
@@ -194,7 +194,7 @@
     ],
     "lastPublish": "2026-11-04T16:46:57.194Z",
     "firstPublish": "2025-02-19T19:28:20.086Z",
-    "weeklyDownloads": 16340,
+    "weeklyDownloads": 19912,
     "installScripts": [],
     "dependencies": 2,
     "advisories": [],
@@ -202,9 +202,9 @@
    },
    "github": {
     "found": true,
-    "stars": 2164,
+    "stars": 2166,
     "license": "MIT",
-    "lastCommit": "2026-12-23T19:10:29Z",
+    "lastCommit": "2026-12-24T20:11:38Z",
     "archived": false,
     "owner": "stripe",
     "ownerType": "Organization",
@@ -219,7 +219,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:11.687Z",
+   "checkedAt": "2026-12-25T16:51:54.482Z",
    "permissions": "Payments API; use a restricted key. Can move money if scopes allow",
    "publisher": "vendor"
   },
@@ -245,7 +245,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:11.983Z",
+   "checkedAt": "2026-12-25T16:51:54.707Z",
    "permissions": "Docs search only, no account access",
    "publisher": "vendor"
   },
@@ -254,7 +254,7 @@
    "repo": "upstash/context7",
    "npm": {
     "found": true,
-    "latest": "4.9.19",
+    "latest": "4.9.20",
     "license": "MIT",
     "deprecated": null,
     "maintainers": [
@@ -267,9 +267,9 @@
      "burak-ups",
      "shannonr"
     ],
-    "lastPublish": "2026-12-22T14:24:51.756Z",
+    "lastPublish": "2026-12-25T11:03:32.549Z",
     "firstPublish": "2025-04-08T11:06:33.196Z",
-    "weeklyDownloads": 1547873,
+    "weeklyDownloads": 1315617,
     "installScripts": [],
     "dependencies": 15,
     "advisories": [],
@@ -277,13 +277,13 @@
    },
    "github": {
     "found": true,
-    "stars": 66908,
+    "stars": 66950,
     "license": "MIT",
-    "lastCommit": "2026-12-24T16:02:38Z",
+    "lastCommit": "2026-12-25T16:15:26Z",
     "archived": false,
     "owner": "upstash",
     "ownerType": "Organization",
-    "openIssues": 99,
+    "openIssues": 98,
     "created": "2025-03-26T23:40:39Z"
    },
    "risk": {
@@ -291,7 +291,7 @@
     "grade": "A",
     "reasons": []
    },
-   "checkedAt": "2026-12-24T16:52:12.709Z",
+   "checkedAt": "2026-12-25T16:51:55.187Z",
    "permissions": "None; fetches public library docs",
    "publisher": "community"
   },
@@ -309,7 +309,7 @@
     ],
     "lastPublish": "2026-12-23T13:20:51.188Z",
     "firstPublish": "2025-03-28T21:14:29.543Z",
-    "weeklyDownloads": 190487,
+    "weeklyDownloads": 192834,
     "installScripts": [],
     "dependencies": 7,
     "advisories": [],
@@ -317,13 +317,13 @@
    },
    "github": {
     "found": true,
-    "stars": 3071,
+    "stars": 3072,
     "license": "Apache-2.0",
     "lastCommit": "2026-12-24T06:03:36Z",
     "archived": false,
     "owner": "supabase",
     "ownerType": "Organization",
-    "openIssues": 133,
+    "openIssues": 134,
     "created": "2024-12-20T23:52:42Z"
    },
    "risk": {
@@ -333,7 +333,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:13.491Z",
+   "checkedAt": "2026-12-25T16:51:55.889Z",
    "permissions": "Database and project management; use read-only mode on production data",
    "publisher": "vendor"
   },
@@ -354,7 +354,7 @@
     ],
     "lastPublish": "2026-12-17T23:32:35.159Z",
     "firstPublish": "2025-03-13T00:36:23.518Z",
-    "weeklyDownloads": 13019245,
+    "weeklyDownloads": 12184424,
     "installScripts": [],
     "dependencies": 2,
     "advisories": [],
@@ -362,13 +362,13 @@
    },
    "github": {
     "found": true,
-    "stars": 41418,
+    "stars": 41455,
     "license": "Apache-2.0",
     "lastCommit": "2026-12-23T16:55:22Z",
     "archived": false,
     "owner": "microsoft",
     "ownerType": "Organization",
-    "openIssues": 1,
+    "openIssues": 2,
     "created": "2025-03-21T17:48:36Z"
    },
    "risk": {
@@ -378,7 +378,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:14.107Z",
+   "checkedAt": "2026-12-25T16:51:56.352Z",
    "permissions": "Controls a browser: can open pages, click, run scripts",
    "publisher": "vendor"
   },
@@ -400,7 +400,7 @@
     ],
     "lastPublish": "2026-12-18T07:22:37.743Z",
     "firstPublish": "2024-11-21T19:14:54.330Z",
-    "weeklyDownloads": 1256231,
+    "weeklyDownloads": 1259140,
     "installScripts": [],
     "dependencies": 5,
     "advisories": [],
@@ -408,13 +408,13 @@
    },
    "github": {
     "found": true,
-    "stars": 93146,
+    "stars": 93175,
     "license": "NOASSERTION",
     "lastCommit": "2026-12-21T03:41:25Z",
     "archived": false,
     "owner": "modelcontextprotocol",
     "ownerType": "Organization",
-    "openIssues": 14,
+    "openIssues": 15,
     "created": "2024-11-19T01:10:17Z"
    },
    "risk": {
@@ -422,7 +422,7 @@
     "grade": "A",
     "reasons": []
    },
-   "checkedAt": "2026-12-24T16:52:14.680Z",
+   "checkedAt": "2026-12-25T16:51:56.785Z",
    "permissions": "Reads/writes files in the directories you pass it",
    "publisher": "reference"
   },
@@ -439,7 +439,7 @@
     ],
     "lastPublish": "2026-12-03T05:19:58.995Z",
     "firstPublish": "2026-12-03T05:18:43.682Z",
-    "weeklyDownloads": 93,
+    "weeklyDownloads": 108,
     "installScripts": [],
     "dependencies": 3,
     "advisories": [],
@@ -449,7 +449,7 @@
     "found": true,
     "stars": 0,
     "license": null,
-    "lastCommit": "2026-12-24T16:46:15Z",
+    "lastCommit": "2026-12-25T16:47:06Z",
     "archived": false,
     "owner": "sawyer7123",
     "ownerType": "User",
@@ -457,16 +457,15 @@
     "created": "2026-12-03T04:05:19Z"
    },
    "risk": {
-    "score": 80,
-    "grade": "B",
+    "score": 90,
+    "grade": "A",
     "reasons": [
-     "very few weekly downloads",
      "package is under 30 days old",
      "fewer than 10 stars",
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:15.327Z",
+   "checkedAt": "2026-12-25T16:51:57.351Z",
    "permissions": "None; read-only public data over network",
    "publisher": "vendor"
   },
@@ -488,7 +487,7 @@
     ],
     "lastPublish": "2026-12-18T07:21:35.732Z",
     "firstPublish": "2024-11-21T19:15:20.357Z",
-    "weeklyDownloads": 203371,
+    "weeklyDownloads": 210429,
     "installScripts": [],
     "dependencies": 3,
     "advisories": [],
@@ -496,13 +495,13 @@
    },
    "github": {
     "found": true,
-    "stars": 93146,
+    "stars": 93175,
     "license": "NOASSERTION",
     "lastCommit": "2026-12-21T03:41:25Z",
     "archived": false,
     "owner": "modelcontextprotocol",
     "ownerType": "Organization",
-    "openIssues": 14,
+    "openIssues": 15,
     "created": "2024-11-19T01:10:17Z"
    },
    "risk": {
@@ -510,7 +509,7 @@
     "grade": "A",
     "reasons": []
    },
-   "checkedAt": "2026-12-24T16:52:16.003Z",
+   "checkedAt": "2026-12-25T16:51:57.745Z",
    "permissions": "Writes a local knowledge-graph file",
    "publisher": "reference"
   },
@@ -532,7 +531,7 @@
     ],
     "lastPublish": "2026-12-18T07:22:01.258Z",
     "firstPublish": "2024-12-03T13:25:34.621Z",
-    "weeklyDownloads": 256503,
+    "weeklyDownloads": 254657,
     "installScripts": [],
     "dependencies": 4,
     "advisories": [],
@@ -540,13 +539,13 @@
    },
    "github": {
     "found": true,
-    "stars": 93146,
+    "stars": 93175,
     "license": "NOASSERTION",
     "lastCommit": "2026-12-21T03:41:25Z",
     "archived": false,
     "owner": "modelcontextprotocol",
     "ownerType": "Organization",
-    "openIssues": 14,
+    "openIssues": 15,
     "created": "2024-11-19T01:10:17Z"
    },
    "risk": {
@@ -554,7 +553,7 @@
     "grade": "A",
     "reasons": []
    },
-   "checkedAt": "2026-12-24T16:52:16.618Z",
+   "checkedAt": "2026-12-25T16:51:58.171Z",
    "permissions": "None",
    "publisher": "reference"
   },
@@ -572,7 +571,7 @@
     ],
     "lastPublish": "2026-12-22T18:29:35.819Z",
     "firstPublish": "2025-02-21T00:19:45.254Z",
-    "weeklyDownloads": 218137,
+    "weeklyDownloads": 171862,
     "installScripts": [],
     "dependencies": 5,
     "advisories": [],
@@ -580,13 +579,13 @@
    },
    "github": {
     "found": true,
-    "stars": 8135,
+    "stars": 8137,
     "license": "MIT",
-    "lastCommit": "2026-12-24T12:14:22Z",
+    "lastCommit": "2026-12-25T05:44:48Z",
     "archived": false,
     "owner": "firecrawl",
     "ownerType": "Organization",
-    "openIssues": 224,
+    "openIssues": 223,
     "created": "2024-12-06T07:50:27Z"
    },
    "risk": {
@@ -596,7 +595,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:17.232Z",
+   "checkedAt": "2026-12-25T16:51:58.656Z",
    "permissions": "Web scraping via Firecrawl API key; sends URLs to Firecrawl",
    "publisher": "vendor"
   },
@@ -615,7 +614,7 @@
     ],
     "lastPublish": "2026-12-19T03:35:56.567Z",
     "firstPublish": "2024-12-17T14:43:41.806Z",
-    "weeklyDownloads": 28633,
+    "weeklyDownloads": 28809,
     "installScripts": [],
     "dependencies": 5,
     "advisories": [],
@@ -623,7 +622,7 @@
    },
    "github": {
     "found": true,
-    "stars": 5371,
+    "stars": 5372,
     "license": "MIT",
     "lastCommit": "2026-12-19T03:34:34Z",
     "archived": false,
@@ -639,7 +638,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:17.818Z",
+   "checkedAt": "2026-12-25T16:51:59.113Z",
    "permissions": "Web search via Exa API key; sends queries to Exa",
    "publisher": "vendor"
   },
@@ -665,7 +664,7 @@
     ],
     "lastPublish": "2026-08-05T16:49:02.196Z",
     "firstPublish": "2025-01-27T17:58:17.629Z",
-    "weeklyDownloads": 26075,
+    "weeklyDownloads": 26276,
     "installScripts": [],
     "dependencies": 4,
     "advisories": [],
@@ -673,7 +672,7 @@
    },
    "github": {
     "found": true,
-    "stars": 2547,
+    "stars": 2549,
     "license": "MIT",
     "lastCommit": "2026-12-24T10:10:44Z",
     "archived": false,
@@ -689,7 +688,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:18.355Z",
+   "checkedAt": "2026-12-25T16:51:59.843Z",
    "permissions": "Web search via Tavily API key; sends queries to Tavily",
    "publisher": "vendor"
   },
@@ -711,7 +710,7 @@
     ],
     "lastPublish": "2025-09-16T12:51:59.811Z",
     "firstPublish": "2024-12-03T13:13:09.051Z",
-    "weeklyDownloads": 1187,
+    "weeklyDownloads": 1499,
     "installScripts": [],
     "dependencies": 28,
     "advisories": [],
@@ -737,7 +736,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:19.232Z",
+   "checkedAt": "2026-12-25T16:52:00.828Z",
    "permissions": "Manages Neon Postgres projects and runs SQL",
    "publisher": "vendor"
   },
@@ -762,7 +761,7 @@
     ],
     "lastPublish": "2026-12-15T17:05:17.784Z",
     "firstPublish": "2025-04-23T10:48:16.351Z",
-    "weeklyDownloads": 481996,
+    "weeklyDownloads": 491228,
     "installScripts": [],
     "dependencies": 16,
     "advisories": [],
@@ -772,11 +771,11 @@
     "found": true,
     "stars": 1176,
     "license": "Apache-2.0",
-    "lastCommit": "2026-12-24T11:55:57Z",
+    "lastCommit": "2026-12-24T18:28:13Z",
     "archived": false,
     "owner": "mongodb-js",
     "ownerType": "Organization",
-    "openIssues": 40,
+    "openIssues": 41,
     "created": "2025-04-04T14:10:44Z"
    },
    "risk": {
@@ -786,7 +785,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:19.793Z",
+   "checkedAt": "2026-12-25T16:52:01.539Z",
    "permissions": "Connects to your database; use read-only mode on production",
    "publisher": "vendor"
   },
@@ -810,7 +809,7 @@
     ],
     "lastPublish": "2026-01-23T23:13:33.015Z",
     "firstPublish": "2025-07-28T00:48:10.056Z",
-    "weeklyDownloads": 815,
+    "weeklyDownloads": 816,
     "installScripts": [],
     "dependencies": 8,
     "advisories": [],
@@ -837,7 +836,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:20.598Z",
+   "checkedAt": "2026-12-25T16:52:02.211Z",
    "permissions": "Controls cloud browsers with your Browserbase key",
    "publisher": "vendor"
   },
@@ -859,7 +858,7 @@
     ],
     "lastPublish": "2025-05-12T21:29:35.151Z",
     "firstPublish": "2024-11-19T14:14:39.500Z",
-    "weeklyDownloads": 27388,
+    "weeklyDownloads": 26759,
     "installScripts": [],
     "dependencies": 2,
     "advisories": [],
@@ -886,7 +885,7 @@
      "no commits in over a year"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:21.356Z",
+   "checkedAt": "2026-12-25T16:52:02.599Z",
    "permissions": "Controls a local browser; archived and deprecated in favor of Playwright",
    "publisher": "reference"
   },
@@ -905,7 +904,7 @@
     ],
     "lastPublish": "2026-12-17T15:58:41.904Z",
     "firstPublish": "2025-05-13T11:39:56.873Z",
-    "weeklyDownloads": 3696770,
+    "weeklyDownloads": 3419558,
     "installScripts": [],
     "dependencies": 0,
     "advisories": [],
@@ -913,9 +912,9 @@
    },
    "github": {
     "found": true,
-    "stars": 64539,
+    "stars": 64703,
     "license": "BSD-3-Clause",
-    "lastCommit": "2026-12-24T10:13:33Z",
+    "lastCommit": "2026-12-25T12:44:42Z",
     "archived": false,
     "owner": "ChromeDevTools",
     "ownerType": "Organization",
@@ -929,7 +928,7 @@
      "published by the product's own vendor"
     ]
    },
-   "checkedAt": "2026-12-24T16:52:22.008Z",
+   "checkedAt": "2026-12-25T16:52:03.010Z",
    "permissions": "Drives and inspects a local Chrome instance",
    "publisher": "vendor"
   },
@@ -946,7 +945,7 @@
     ],
     "lastPublish": "2026-12-23T11:37:10.342Z",
     "firstPublish": "2025-07-06T19:58:15.039Z",
-    "weeklyDownloads": 50990,
+    "weeklyDownloads": 49250,
     "installScripts": [],
     "dependencies": 13,
     "advisories": [],
@@ -954,13 +953,13 @@
    },
    "github": {
     "found": true,
-    "stars": 23450,
+    "stars": 23455,
     "license": "MIT",
     "lastCommit": "2026-12-23T11:09:49Z",
     "archived": false,
     "owner": "czlonkowski",
     "ownerType": "User",
-    "openIssues": 65,
+    "openIssues": 67,
     "created": "2025-06-07T12:15:57Z"
    },
    "risk": {
@@ -968,7 +967,7 @@
     "grade": "A",
     "reasons": []
    },
-   "checkedAt": "2026-12-24T16:52:22.552Z",
+   "checkedAt": "2026-12-25T16:52:03.582Z",
    "permissions": "Reads n8n node docs; optional API access to your n8n instance",
    "publisher": "community"
   }
