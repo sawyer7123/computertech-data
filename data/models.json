@@ -932,8 +932,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.075,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image",
@@ -968,8 +968,8 @@
       "released": "2026-06-04",
       "context": 262144,
       "maxOutput": null,
-      "priceIn": 0.6,
-      "priceOut": 2.4,
+      "priceIn": 0.5,
+      "priceOut": 2.2,
       "modalities": [
         "text"
       ],
@@ -1001,7 +1001,7 @@
       "context": 262144,
       "maxOutput": 32768,
       "priceIn": 0.14,
-      "priceOut": 0.37,
+      "priceOut": 0.34,
       "modalities": [
         "text",
         "image"
@@ -1035,8 +1035,8 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.1,
-      "priceOut": 0.42,
+      "priceIn": 0.09,
+      "priceOut": 0.385,
       "modalities": [
         "text"
       ],
@@ -1513,9 +1513,90 @@
       "uses": [],
       "auto": true,
       "priceSource": "first-party"
+    },
+    {
+      "id": "kimi-k3-2-flash",
+      "name": "Kimi K3.2 Flash",
+      "lab": "Moonshot AI",
+      "open": false,
+      "released": "2026-12-25",
+      "context": 1048576,
+      "maxOutput": 943718,
+      "priceIn": 0.3,
+      "priceOut": 1.2,
+      "modalities": [
+        "text",
+        "image",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Added automatically from OpenRouter on 2026-12-25. Quality score pending.",
+      "sources": [
+        "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
+      ],
+      "openrouter": "moonshotai/kimi-k3.2-flash",
+      "uses": [],
+      "auto": true
     }
   ],
   "news": [
+    {
+      "date": "2026-12-25",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price cut",
+      "summary": "Input $0.6 -> $0.5/1M (-16.7%); Output $2.4 -> $2.2/1M (-8.3%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Output $0.37 -> $0.34/1M (-8.1%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price cut",
+      "summary": "Input $0.1 -> $0.09/1M (-10.0%); Output $0.42 -> $0.385/1M (-8.3%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-25",
+      "lab": "Moonshot AI",
+      "type": "new_model",
+      "title": "New model: Kimi K3.2 Flash",
+      "summary": "$0.3 in / $1.2 out per 1M tokens, 1.04858M context",
+      "model": "kimi-k3-2-flash",
+      "url": "https://openrouter.ai/moonshotai/kimi-k3.2-flash",
+      "auto": true
+    },
     {
       "date": "2026-12-24",
       "lab": "Tencent",

@@ -45,8 +45,8 @@
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.025,
-      "out": 0.15
+      "in": 0.027,
+      "out": 0.159
     }
   },
   {
@@ -57,16 +57,6 @@
     "prices": {
       "in": 0.21,
       "out": 1.1
-    }
-  },
-  {
-    "slug": "openai/gpt-6.3-astra:batch",
-    "name": "OpenAI: GPT-6.3 Astra (batch)",
-    "created": "2026-12-11",
-    "context": 1050000,
-    "prices": {
-      "in": 4.0,
-      "out": 20.0
     }
   }
 ]
