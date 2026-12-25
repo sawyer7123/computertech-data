@@ -44,6 +44,16 @@ CANDIDATE_WINDOW_DAYS = 14
 PRICE_CHANGE_THRESHOLD = 0.05
 MAX_NEWS = 40
 REQUEST_TIMEOUT_SECONDS = 30
+# OpenRouter's top-level price is whichever provider is cheapest that day, so it jumps as resellers
+# come and go. We show the lab's own (first-party) price when OpenRouter lists it, else the median
+# of the live provider endpoints, else the top-level price.
+ENDPOINTS_URL = "https://openrouter.ai/api/v1/models/{slug}/endpoints"
+FIRST_PARTY = {
+    "openai": ("openai", "azure"), "anthropic": ("anthropic",), "google": ("google",), "x-ai": ("xai",),
+    "deepseek": ("deepseek",), "qwen": ("alibaba",), "meta-llama": ("meta",), "mistralai": ("mistral",),
+    "moonshotai": ("moonshot",), "z-ai": ("zai", "zhipu"), "minimax": ("minimax",), "amazon": ("amazon",),
+    "nvidia": ("nvidia",), "xiaomi": ("xiaomi",), "tencent": ("tencent",),
+}
 
 
 def fetch_openrouter_models() -> list[dict[str, Any]] | None:
@@ -66,6 +76,43 @@ def fetch_openrouter_models() -> list[dict[str, Any]] | None:
         print(f"Unexpected OpenRouter response shape; keeping existing {MODELS_PATH}.")
         return None
     return [m for m in models if isinstance(m, dict)]
+
+
+def fetch_endpoints(slug: str) -> list[dict[str, Any]] | None:
+    req = urllib.request.Request(
+        ENDPOINTS_URL.format(slug=slug),
+        headers={"Accept": "application/json", "User-Agent": "ai-leaderboard-refresh/1.0"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT_SECONDS) as resp:
+            payload = json.loads(resp.read().decode("utf-8"))
+    except (urllib.error.URLError, TimeoutError, OSError, ValueError):
+        return None
+    data = payload.get("data") if isinstance(payload, dict) else None
+    eps = data.get("endpoints") if isinstance(data, dict) else None
+    return [e for e in eps if isinstance(e, dict)] if isinstance(eps, list) else None
+
+
+def pick_price(slug: str, endpoints: list[dict[str, Any]] | None, fallback: dict[str, Any]) -> tuple[float | None, float | None, str]:
+    """Return (priceIn, priceOut, source) per 1M tokens. source: first-party | median | openrouter."""
+    priced = []
+    for e in endpoints or []:
+        pr = e.get("pricing") if isinstance(e.get("pricing"), dict) else {}
+        p_in, p_out = parse_price_per_m(pr.get("prompt")), parse_price_per_m(pr.get("completion"))
+        status = e.get("status")
+        if p_in is None or p_out is None or (isinstance(status, (int, float)) and status < 0):
+            continue
+        priced.append((_norm(str(e.get("provider_name") or e.get("name") or "")), p_in, p_out))
+    lab = slug.split("/", 1)[0]
+    own = [(i, o) for name, i, o in priced if any(name.startswith(pre) for pre in FIRST_PARTY.get(lab, ()))]
+    if own:
+        return min(own, key=lambda t: (t[1], t[0])) + ("first-party",)
+    if priced:
+        ins = sorted(i for _, i, _ in priced)
+        outs = sorted(o for _, _, o in priced)
+        mid = lambda xs: xs[len(xs) // 2]  # a real price someone charges; with two, the higher one
+        return mid(ins), mid(outs), "median"
+    return parse_price_per_m(fallback.get("prompt")), parse_price_per_m(fallback.get("completion")), "openrouter"
 
 
 def parse_price_per_m(raw: Any) -> float | None:
@@ -287,10 +334,11 @@ def main() -> int:
             model["context"] = ctx
 
         pricing = or_model.get("pricing") if isinstance(or_model.get("pricing"), dict) else {}
-        new_in = parse_price_per_m(pricing.get("prompt"))
-        new_out = parse_price_per_m(pricing.get("completion"))
+        new_in, new_out, source = pick_price(slug, fetch_endpoints(slug), pricing)
+        source_changed = model.get("priceSource") != source  # a switch of price source is not a real price move
+        model["priceSource"] = source
 
-        news_item = build_price_news(
+        news_item = None if source_changed else build_price_news(
             model=model,
             slug=slug,
             today_iso=today_iso,
