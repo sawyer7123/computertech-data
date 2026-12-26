@@ -1,6 +1,6 @@
 {
   "note": "Quality scores applied on every daily refresh, keyed by model id. Source of aaIndex: Artificial Analysis Intelligence Index (v5.1 since Dec 18 2026; scores fell ~3 points vs v5.0). Kept current by the daily quality-score routine.",
-  "updated": "2026-12-23",
+  "updated": "2026-12-26",
   "scores": {
     "claude-fable-5-2": {
       "aaIndex": 62,
@@ -117,6 +117,11 @@
       "source": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6",
       "index": "v5.1",
       "setting": "max"
+    },
+    "kimi-k3-2-flash": {
+      "aaIndex": 43,
+      "source": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
+      "index": "v5.1"
     }
   }
 }
