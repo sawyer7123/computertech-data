@@ -27,6 +27,10 @@ import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 
+# Some affiliate targets (e.g. higgsfield.ai) send >100 response headers; stdlib's default
+# limit raises HTTPException and looked like an outage. Browsers have no such cap.
+http.client._MAXHEADERS = 1000
+
 SITE = "https://computertech.co"
 HOST = "computertech.co"
 UA = "computertech-health-check-bot/1.0 (+https://computertech.co)"  # "bot" so the money hub flags our /go/ hits as bots
