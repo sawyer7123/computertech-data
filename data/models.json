@@ -1531,13 +1531,13 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": null,
+        "aaIndex": 43,
         "gpqa": null,
         "hle": null,
         "swe": null,
         "arena": null
       },
-      "notes": "Added automatically from OpenRouter on 2026-12-25. Quality score pending.",
+      "notes": "Added automatically from OpenRouter on 2026-12-25.",
       "sources": [
         "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
       ],
