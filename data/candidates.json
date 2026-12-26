@@ -1,5 +1,15 @@
 [
   {
+    "slug": "tencent/hy4.1-flash:tee",
+    "name": "Tencent: Hy4.1 flash (TEE)",
+    "created": "2026-12-24",
+    "context": 1048576,
+    "prices": {
+      "in": 0.15,
+      "out": 0.6
+    }
+  },
+  {
     "slug": "anthropic/claude-opus-5.6:batch",
     "name": "Anthropic: Claude Opus 5.6 (batch)",
     "created": "2026-12-21",
@@ -45,8 +55,8 @@
     "created": "2026-12-14",
     "context": 1048576,
     "prices": {
-      "in": 0.027,
-      "out": 0.159
+      "in": 0.03,
+      "out": 0.176
     }
   },
   {
