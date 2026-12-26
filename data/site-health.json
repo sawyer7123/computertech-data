@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-25T21:56:55Z",
+ "updated": "2026-12-26T02:58:03Z",
  "status": "ok",
  "problems": [],
  "warnings": [],
  "home": {
   "code": 200,
-  "ms": 357
+  "ms": 180
  },
  "certDaysLeft": 81,
  "pagesChecked": 57,
@@ -200,6 +200,15 @@
    "ok": true,
    "homeCode": 200,
    "homeMs": 357,
+   "problems": 0,
+   "pagesChecked": 57,
+   "goChecked": 0
+  },
+  {
+   "t": "2026-12-26T02:58:03Z",
+   "ok": true,
+   "homeCode": 200,
+   "homeMs": 180,
    "problems": 0,
    "pagesChecked": 57,
    "goChecked": 0
