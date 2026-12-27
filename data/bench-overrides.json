@@ -1,6 +1,6 @@
 {
   "note": "Quality scores applied on every daily refresh, keyed by model id. Source of aaIndex: Artificial Analysis Intelligence Index (v5.1 since Dec 18 2026; scores fell ~3 points vs v5.0). Kept current by the daily quality-score routine.",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "scores": {
     "claude-fable-5-2": {
       "aaIndex": 62,
@@ -122,6 +122,12 @@
       "aaIndex": 43,
       "source": "https://artificialanalysis.ai/articles/kimi-k3-2-flash",
       "index": "v5.1"
+    },
+    "qwen4-35b-a3b": {
+      "aaIndex": 24,
+      "source": "https://hwbusters.com/systems/gemini-helium-vs-sonnet-5-5-gpt-6-2-sol-qwen4-deepseek-benchmarks/4/",
+      "index": "v5.1",
+      "note": "23.9 (Xhigh)"
     }
   }
 }
