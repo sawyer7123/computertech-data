@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -1001,7 +1001,7 @@
       "context": 262144,
       "maxOutput": 32768,
       "priceIn": 0.14,
-      "priceOut": 0.37,
+      "priceOut": 0.34,
       "modalities": [
         "text",
         "image"
@@ -1035,7 +1035,7 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.13,
+      "priceIn": 0.12,
       "priceOut": 0.6,
       "modalities": [
         "text"
@@ -1275,13 +1275,13 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": null,
+        "aaIndex": 24,
         "gpqa": null,
         "hle": null,
         "swe": null,
         "arena": null
       },
-      "notes": "Added automatically from OpenRouter on 2026-12-20. Quality score pending.",
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
       "sources": [
         "https://openrouter.ai/qwen/qwen4-35b-a3b"
       ],
@@ -1531,13 +1531,13 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": null,
+        "aaIndex": 43,
         "gpqa": null,
         "hle": null,
         "swe": null,
         "arena": null
       },
-      "notes": "Added automatically from OpenRouter on 2026-12-25. Quality score pending.",
+      "notes": "Added automatically from OpenRouter on 2026-12-25.",
       "sources": [
         "https://openrouter.ai/moonshotai/kimi-k3.2-flash"
       ],
@@ -1548,6 +1548,26 @@
     }
   ],
   "news": [
+    {
+      "date": "2026-12-27",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Output $0.37 -> $0.34/1M (-8.1%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
+      "date": "2026-12-27",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price cut",
+      "summary": "Input $0.13 -> $0.12/1M (-7.7%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
     {
       "date": "2026-12-26",
       "lab": "Google",
@@ -1926,16 +1946,6 @@
       "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
       "model": "minimax-m3-1-flash",
       "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-11",
-      "lab": "Google",
-      "type": "price",
-      "title": "Gemma 4 31B price increase",
-      "summary": "Input $0.1 -> $0.2/1M (+100.0%); Output $0.34 -> $0.4/1M (+17.6%)",
-      "model": "gemma-4-31b",
-      "url": "https://openrouter.ai/google/gemma-4-31b-it",
       "auto": true
     }
   ],
