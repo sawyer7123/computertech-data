@@ -261,10 +261,27 @@ def src_huggingface(log):
     return out
 
 
+def lab_baseline():
+    """Tracked models' published prices (lab price since PR 27), keyed by OpenRouter slug."""
+    try:
+        models = json.load(open(os.path.join(DATA, "models.json"))).get("models", [])
+    except (OSError, ValueError):
+        return {}
+    return {m["openrouter"]: [m.get("priceIn"), m.get("priceOut"), m.get("priceSource")]
+            for m in models if isinstance(m, dict) and m.get("openrouter")}
+
+
 def src_openrouter(log, state):
+    # OpenRouter's top-level price is the cheapest reseller of the day, so it jumps without any real change.
+    # A top-level move only marks a candidate; the item uses the lab's own price (else median provider,
+    # else top-level), as refresh_models.pick_price does, and skips moves where only the source changed.
+    sys.path.insert(0, ROOT)
+    from refresh_models import fetch_endpoints, pick_price
     out = []
     data = json.loads(fetch("https://openrouter.ai/api/v1/models")).get("data", [])
     old_prices = state.get("openrouter_prices", {})
+    lab_prices = state.get("openrouter_lab_prices", {})
+    baseline = lab_baseline()
     new_prices = {}
     for m in data:
         p = m.get("pricing") or {}
@@ -280,9 +297,21 @@ def src_openrouter(log, state):
                             extra={"price_per_m": price}))
         elif (old_prices and m["id"] in old_prices and price != [0, 0]
               and any(abs(n - o) / max(o, 1e-9) >= 0.10 for n, o in zip(price, old_prices[m["id"]]))):
+            p_in, p_out, src = pick_price(m["id"], fetch_endpoints(m["id"]), p)
+            if p_in is None or p_out is None:
+                continue
+            old = lab_prices.get(m["id"]) or baseline.get(m["id"])
+            lab_prices[m["id"]] = [round(p_in, 4), round(p_out, 4), src]
+            if not old or old[2] != src or None in old[:2]:
+                continue
+            o_in, o_out = round(float(old[0]), 4), round(float(old[1]), 4)
+            n_in, n_out = round(p_in, 4), round(p_out, 4)
+            if not any(abs(n - o) / max(o, 1e-9) >= 0.10 for n, o in ((n_in, o_in), (n_out, o_out))):
+                continue
             out.append(item("openrouter", f"Price change: {m.get('name') or m['id']} "
-                            f"${old_prices[m['id']][0]}/${old_prices[m['id']][1]} -> ${price[0]}/${price[1]} per 1M",
+                            f"${o_in}/${o_out} -> ${n_in}/${n_out} per 1M ({src} price)",
                             f"https://openrouter.ai/{m['id']}", NOW, 70, kind="pricing"))
+    state["openrouter_lab_prices"] = lab_prices
     state["openrouter_prices"] = new_prices
     # Provider prices wobble daily; keep only the 3 biggest relative moves, and only 30%+ swings.
     def move(i):
