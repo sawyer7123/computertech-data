@@ -96,7 +96,7 @@ def item(source, title, url, ts, engagement, kind=None, extra=None):
         "title": " ".join(title.split())[:220],
         "url": url,
         "ts": int(ts),
-        "engagement": int(engagement or 0),
+        "engagement": max(0, int(engagement or 0)),  # Stack Exchange scores can be negative
         "kind": kind or kind_of(title),
     }
     if extra:
