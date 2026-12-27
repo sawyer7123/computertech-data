@@ -1275,13 +1275,13 @@
       ],
       "reasoning": true,
       "bench": {
-        "aaIndex": null,
+        "aaIndex": 24,
         "gpqa": null,
         "hle": null,
         "swe": null,
         "arena": null
       },
-      "notes": "Added automatically from OpenRouter on 2026-12-20. Quality score pending.",
+      "notes": "Added automatically from OpenRouter on 2026-12-20.",
       "sources": [
         "https://openrouter.ai/qwen/qwen4-35b-a3b"
       ],
