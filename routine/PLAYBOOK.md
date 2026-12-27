@@ -22,17 +22,17 @@ Keep an item only if all are true:
 - We can add something unique: tested steps, our tool's output, or our own data.
 Prefer, in order: an addition to an existing page (error fixer entry, /errors/ guide section, leaderboard/checker entry) > data refresh > new page (only if the shared 4-a-week new-URL cap has room). Check /mnt/project-files/first-to-publish/history.json so nothing is picked twice.
 
-## 3. Build with Sonnet
-For each pick, spawn an Agent with model "sonnet" and give it: the signal links, the target page URL (or "new page"), and these rules:
-- Self-contained title; the answer in the first two sentences; plain HTML that reads without JavaScript; visible "Updated <date>" and author "Sawyer, computertech.co".
+## 3. Write with Gemini Neon
+Sawyer (Dec 27 2026): all writing is done by Gemini. For each pick, send a Gemini Neon job through the relay (repo sawyer7123/event-horizon-ai, branch gemini-relay-ct, job name ct-ftp-<date>-<n>, --effort high; scripts in /mnt/project-files/gemini-pack/scripts/). Put the keyword brief, the verified facts and the source links inline in the prompt, plus the target page URL (or "new page") and these rules (small tools may still be coded by Claude):
+- Self-contained title; the answer in the first two sentences; plain HTML that reads without JavaScript; visible "Updated <date>" and byline "ComputerTech Team".
 - Every claim backed by a primary source link (issue thread, release notes, vendor page). No filler, no invented numbers.
 - Small tools: one self-contained HTML file, runs in the browser, $0 to run, matches tokens in /mnt/project-files/design-references/.
 - Error-fixer entries: same JSON shape as data/error-fixes.json.
-Then Claude checks each draft against its sources and the 6-question quality gate in the plan, and fixes or drops it.
+Then Claude fact-checks each draft against its sources, edits it, runs the full writing gate (/mnt/project-files/skills/PLAYBOOK.md step 3) and the 6-question quality gate in the plan, and fixes or drops it.
 Save drafts to `/mnt/project-files/first-to-publish/<YYYY-MM-DD>/` (one file per pick + `shortlist.md`).
 
 ## 4. Ask, then publish
-Post each draft in the project thread with a preview and a one-tap OK (decision card). Don't stack new drafts while earlier ones wait. After his yes, publish:
+Post each draft in the project thread with a preview and ask Sawyer to type a short reply such as "publish" (the laptop publishing session needs his typed words; a card tap alone is not accepted). Check every model-size claim against the checker's own verdicts first. Don't stack new drafts while earlier ones wait. After his yes, publish:
 Through the laptop (C:\Users\sawye\clawd, scripts/ct_api.py, WP App Password) via Remote Control. Back up each page first, update existing pages in place where possible, then ping IndexNow for every changed URL. Error-fixer and checker data: update wherever the live tool reads its data (check the page before editing).
 
 ## 5. Report
@@ -42,4 +42,4 @@ Post one short note in the thread: what went live (links), what was skipped and 
 Each run also lists pieces published 7 and 30 days ago with their Bing/GSC impressions if available; at 30 days with zero impressions, suggest merging or updating. Review the whole routine Jan 4 2027.
 
 ## Budget
-Cloud searches ~6 per run; Sonnet drafts 2-3 per run; max 3 pieces a week from this routine.
+Cloud searches ~6 per run; Gemini drafts 2-3 per run (relay down or quota hit: hold the draft and say so); max 3 pieces a week from this routine.
