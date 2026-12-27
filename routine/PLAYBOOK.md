@@ -23,7 +23,7 @@ Keep an item only if all are true:
 Prefer, in order: an addition to an existing page (error fixer entry, /errors/ guide section, leaderboard/checker entry) > data refresh > new page (only if the shared 4-a-week new-URL cap has room). Check /mnt/project-files/first-to-publish/history.json so nothing is picked twice.
 
 ## 3. Write with Gemini Neon
-Sawyer (Dec 27 2026): all writing is done by Gemini. For each pick, send a Gemini Neon job through the relay (repo sawyer7123/event-horizon-ai, branch gemini-relay-ct, job name ct-ftp-<date>-<n>, --effort high; scripts in /mnt/project-files/gemini-pack/scripts/). Put the keyword brief, the verified facts and the source links inline in the prompt, plus the target page URL (or "new page") and these rules (small tools may still be coded by Claude):
+Sawyer (Dec 27 2026): all writing is done by Gemini. For each pick, send a Gemini Neon job using the anthropic-skills:gemini-and-gpt skill (Sawyer's Gemini on the VPS, main gemini-relay branch; not the old gemini-relay-ct mailbox). If a heartbeat looks old, send a tiny test job before calling Gemini down. Put the keyword brief, the verified facts and the source links inline in the prompt, plus the target page URL (or "new page") and these rules (small tools may still be coded by Claude):
 - Self-contained title; the answer in the first two sentences; plain HTML that reads without JavaScript; visible "Updated <date>" and byline "ComputerTech Team".
 - Every claim backed by a primary source link (issue thread, release notes, vendor page). No filler, no invented numbers.
 - Small tools: one self-contained HTML file, runs in the browser, $0 to run, matches tokens in /mnt/project-files/design-references/.
@@ -42,4 +42,4 @@ Post one short note in the thread: what went live (links), what was skipped and 
 Each run also lists pieces published 7 and 30 days ago with their Bing/GSC impressions if available; at 30 days with zero impressions, suggest merging or updating. Review the whole routine Jan 4 2027.
 
 ## Budget
-Cloud searches ~6 per run; Gemini drafts 2-3 per run (relay down or quota hit: hold the draft and say so); max 3 pieces a week from this routine.
+Cloud searches ~6 per run; Gemini drafts 2-3 per run (only if a tiny test job really fails or quota is hit: hold the draft and say so); max 3 pieces a week from this routine.
