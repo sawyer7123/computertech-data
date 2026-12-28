@@ -1,8 +1,8 @@
 {
- "generated_at": "2026-12-21T20:06:23+00:00",
+ "generated_at": "2026-12-28T11:18:28+00:00",
  "summary": {
-  "pages": 20,
-  "pages_with_dead_links": 3,
+  "pages": 34,
+  "pages_with_dead_links": 5,
   "unlinked_mentions": 0,
   "already_link_us": 0,
   "awesome_lists": 26,
@@ -36,6 +36,77 @@
    "fit": 1.15,
    "score": 89,
    "first_seen": "2026-12-17"
+  },
+  {
+   "url": "https://guides.lib.uiowa.edu/AIStudentGuide/Tools",
+   "note": "UIowa AI tools guide",
+   "domain": "guides.lib.uiowa.edu",
+   "final_url": "https://guides.lib.uiowa.edu/AIStudentGuide/Tools",
+   "title": "Tools by Category - AI: Student Guide to ChatGPT, CoPilot and Other AI Resources - Guides at University of Iowa",
+   "words": 1597,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [
+    {
+     "url": "https://docs.quivr.app/privacy-and-compliance",
+     "anchor": "Quivr Privacy &amp; Compliance",
+     "reason": "unreachable (URLError)",
+     "replacement": "https://computertech.co/category/ai-tools/"
+    },
+    {
+     "url": "https://klingai.io/",
+     "anchor": "Kling AI.io",
+     "reason": "domain does not resolve",
+     "replacement": "https://computertech.co/category/ai-tools/"
+    },
+    {
+     "url": "https://blog.lib.uiowa.edu/",
+     "anchor": "UI Libraries blogs",
+     "reason": "unreachable (URLError)",
+     "replacement": "https://computertech.co/category/ai-tools/"
+    }
+   ],
+   "contact": {
+    "emails": [
+     "andrea-anderson@uiowa.edu",
+     "lib-webmaster@uiowa.edu"
+    ],
+    "page": null
+   },
+   "suggested_target": "https://computertech.co/category/ai-tools/",
+   "fit": 1.0,
+   "score": 85,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://deckary.com/blog/tome-review",
+   "note": "Tome shutdown",
+   "domain": "deckary.com",
+   "final_url": "https://ocor.ai/blog/tome-review",
+   "title": "What Happened to Tome AI? Shutdown Timeline & 5 Alternatives | OCOR",
+   "words": 3487,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [
+    {
+     "url": "https://climate.stripe.com/M9MJdf",
+     "anchor": "Stripe Climate Member",
+     "reason": "HTTP 404",
+     "replacement": "https://computertech.co/canva-ai-alternatives/"
+    }
+   ],
+   "contact": {
+    "emails": [],
+    "page": "https://ocor.ai/contact"
+   },
+   "suggested_target": "https://computertech.co/canva-ai-alternatives/",
+   "fit": 1.0,
+   "score": 85,
+   "first_seen": "2026-12-28"
   },
   {
    "url": "https://www.hivenet.com/post/cuda-out-of-memory",
@@ -304,6 +375,75 @@
    "first_seen": "2026-12-21"
   },
   {
+   "url": "https://library.mohawkcollege.ca/topic-guide/generative-ai/tools",
+   "note": "Mohawk College AI tools",
+   "domain": "library.mohawkcollege.ca",
+   "final_url": "https://library.mohawkcollege.ca/topic-guide/generative-ai/tools",
+   "title": "AI Tools - Generative Artificial Intelligence  - Library Guides at Mohawk College Library",
+   "words": 1356,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [
+     "christine.chiasson1@mohawkcollege.ca",
+     "library@mohawkcollege.ca"
+    ],
+    "page": "https://library.mohawkcollege.ca/contact-us"
+   },
+   "suggested_target": "https://computertech.co/tools/image-to-text/",
+   "fit": 1.15,
+   "score": 49,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://www.techradar.com/news/the-best-free-text-to-speech-software",
+   "note": "free TTS roundup",
+   "domain": "techradar.com",
+   "final_url": "https://www.techradar.com/news/the-best-free-text-to-speech-software",
+   "title": "Best free text-to-speech software | TechRadar",
+   "words": 10371,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [
+     "ecommerce-b2b@futurenet.com",
+     "springboard@darylbaxter.com"
+    ],
+    "page": "https://www.techradar.com/news/about-us"
+   },
+   "suggested_target": "https://computertech.co/tools/text-to-speech/",
+   "fit": 1.15,
+   "score": 49,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://toolradar.com/guides/best-free-text-to-speech-tools",
+   "note": "free TTS roundup",
+   "domain": "toolradar.com",
+   "final_url": "https://toolradar.com/guides/best-free-text-to-speech-tools",
+   "title": "Best Free Text to Speech Tools (2026): 8 Picks | Toolradar",
+   "words": 3884,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": "https://toolradar.com/about"
+   },
+   "suggested_target": "https://computertech.co/tools/can-my-pc-run-it/",
+   "fit": 1.15,
+   "score": 49,
+   "first_seen": "2026-12-28"
+  },
+  {
    "url": "https://pinggy.io/blog/run_llm_in_browser_webgpu/",
    "note": "WebGPU LLM: Lab",
    "domain": "pinggy.io",
@@ -323,6 +463,50 @@
    "fit": 1.0,
    "score": 45,
    "first_seen": "2026-12-21"
+  },
+  {
+   "url": "https://runaihome.com/blog/cuda-out-of-memory-local-ai-fix-2026/",
+   "note": "CUDA OOM guide",
+   "domain": "runaihome.com",
+   "final_url": "https://runaihome.com/blog/cuda-out-of-memory-local-ai-fix-2026/",
+   "title": "CUDA Out of Memory on Local AI? Every Fix That Works for Ollama, llama.cpp, ComfyUI, and vLLM (2026)",
+   "words": 2392,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [
+     "alphaletsgo123@gmail.com"
+    ],
+    "page": "https://runaihome.com/about/"
+   },
+   "suggested_target": "https://computertech.co/errors/",
+   "fit": 1.0,
+   "score": 45,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://aimultiple.com/llm-pricing",
+   "note": "LLM pricing",
+   "domain": "aimultiple.com",
+   "final_url": "https://aimultiple.com/llm-pricing",
+   "title": "LLM Pricing: Top 15+ Providers Compared",
+   "words": 7954,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": "https://aimultiple.com/about"
+   },
+   "suggested_target": "https://computertech.co/blog/",
+   "fit": 1.0,
+   "score": 45,
+   "first_seen": "2026-12-28"
   },
   {
    "url": "https://flaviocopes.com/llm-vram-requirements/",
@@ -371,6 +555,27 @@
    "first_seen": "2026-12-21"
   },
   {
+   "url": "https://virtualizationreview.com/articles/2026/06/30/running-ai-locally-part-2-from-vmware-context-to-hands-on-tools.aspx",
+   "note": "local AI tools",
+   "domain": "virtualizationreview.com",
+   "final_url": "https://virtualizationreview.com/articles/2026/06/30/running-ai-locally-part-2-from-vmware-context-to-hands-on-tools.aspx",
+   "title": "Running AI Locally, Part 2: From VMware Context to Hands-On Tools -- Virtualization Review",
+   "words": 2811,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": "https://virtualizationreview.com/pages/contact-us.aspx"
+   },
+   "suggested_target": "https://computertech.co/tools/can-my-pc-run-it/",
+   "fit": 0.65,
+   "score": 34,
+   "first_seen": "2026-12-28"
+  },
+  {
    "url": "https://idaho.pressbooks.pub/airesourceguide/chapter/chapter-1/",
    "note": "edu AI resource guide",
    "domain": "idaho.pressbooks.pub",
@@ -390,6 +595,69 @@
    "fit": 1.15,
    "score": 29,
    "first_seen": "2026-12-21"
+  },
+  {
+   "url": "https://www.ghacks.net/2023/02/21/what-is-tome-ai-everything-you-need-to-know/",
+   "note": "Tome article maybe dead links",
+   "domain": "ghacks.net",
+   "final_url": "https://www.ghacks.net/2023/02/21/what-is-tome-ai-everything-you-need-to-know/",
+   "title": "What Is Tome AI? The Presentation Tool and Its Shutdown | gHacks",
+   "words": 962,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": null
+   },
+   "suggested_target": "https://computertech.co/best-ai-presentation-tools/",
+   "fit": 1.15,
+   "score": 24,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://insiderllm.com/guides/cuda-out-of-memory-fix/",
+   "note": "CUDA OOM guide",
+   "domain": "insiderllm.com",
+   "final_url": "https://insiderllm.com/guides/cuda-out-of-memory-fix/",
+   "title": "CUDA Out of Memory: What It Means and How to Fix It | InsiderLLM",
+   "words": 1779,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": null
+   },
+   "suggested_target": "https://computertech.co/errors/gpu-cuda-out-of-memory/",
+   "fit": 0.8,
+   "score": 19,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://inference.net/content/llm-api-pricing-comparison/",
+   "note": "LLM pricing table",
+   "domain": "inference.net",
+   "final_url": "https://inference.net/content/llm-api-pricing-comparison/",
+   "title": "LLM API Pricing Comparison (2026): Cheapest APIs | Inference.net",
+   "words": 4106,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": null
+   },
+   "suggested_target": "https://computertech.co/tools/ai-cost-calculator/",
+   "fit": 0.65,
+   "score": 14,
+   "first_seen": "2026-12-28"
   },
   {
    "url": "https://swosu.edu/ai-resources/tools-resources.php",
@@ -413,6 +681,50 @@
    "first_seen": "2026-12-21"
   },
   {
+   "url": "https://guides.lib.utexas.edu/AI/tools",
+   "note": "UT library AI tools",
+   "domain": "guides.lib.utexas.edu",
+   "final_url": "https://guides.lib.utexas.edu/AI/tools",
+   "title": "Generative AI Tools - Artificial Intelligence (AI) - LibGuides at University of Texas at Austin",
+   "words": 688,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [
+     "lib-tis@lib.utexas.edu"
+    ],
+    "page": null
+   },
+   "suggested_target": null,
+   "fit": 0,
+   "score": 10,
+   "first_seen": "2026-12-28"
+  },
+  {
+   "url": "https://adineo.neocities.org/notes/local-llm-resources",
+   "note": "local llm resources page",
+   "domain": "adineo.neocities.org",
+   "final_url": "https://adineo.neocities.org/notes/local-llm-resources/",
+   "title": "Local LLMs & AI Resources | Notes | Aditya Yadav",
+   "words": 288,
+   "links_us": false,
+   "our_links": [],
+   "dofollow": false,
+   "unlinked_mention": false,
+   "dead_links": [],
+   "contact": {
+    "emails": [],
+    "page": null
+   },
+   "suggested_target": "https://computertech.co/local-ai-lab/",
+   "fit": 0.65,
+   "score": 9,
+   "first_seen": "2026-12-28"
+  },
+  {
    "url": "https://www.unite.ai/?p=296524",
    "note": "local LLM roundup",
    "domain": "unite.ai",
@@ -421,7 +733,7 @@
   },
   {
    "url": "https://pasqualepillitteri.it/en/news/12683/tools-check-pc-run-ai-locally",
-   "note": "can-my-pc-run-it tools list",
+   "note": "8 tools can PC run AI",
    "domain": "pasqualepillitteri.it",
    "error": "HTTP 520",
    "first_seen": "2026-12-21"
@@ -432,18 +744,25 @@
    "domain": "websiterating.com",
    "error": "HTTP 404",
    "first_seen": "2026-12-21"
+  },
+  {
+   "url": "https://alternativeto.net/list/42964/local-ai/",
+   "note": "local AI list",
+   "domain": "alternativeto.net",
+   "error": "HTTP 403",
+   "first_seen": "2026-12-28"
   }
  ],
  "awesome_lists": [
   {
    "repo": "punkpeye/awesome-mcp-servers",
    "url": "https://github.com/punkpeye/awesome-mcp-servers",
-   "stars": 99448,
-   "pushed_at": "2026-12-16T21:59:06Z",
+   "stars": 99677,
+   "pushed_at": "2026-12-23T01:38:15Z",
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 8433,
+   "open_issues": 9176,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -455,12 +774,12 @@
   {
    "repo": "dipakkr/awesome-ai-engineering",
    "url": "https://github.com/dipakkr/awesome-ai-engineering",
-   "stars": 22748,
+   "stars": 22788,
    "pushed_at": "2026-10-21T16:19:25Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 111,
+   "open_issues": 131,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -477,12 +796,12 @@
   {
    "repo": "steven2358/awesome-generative-ai",
    "url": "https://github.com/steven2358/awesome-generative-ai",
-   "stars": 12909,
+   "stars": 12929,
    "pushed_at": "2026-12-19T22:58:24Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 1418,
+   "open_issues": 1409,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -494,7 +813,7 @@
   {
    "repo": "ai-collection/ai-collection",
    "url": "https://github.com/ai-collection/ai-collection",
-   "stars": 9321,
+   "stars": 9330,
    "pushed_at": "2026-12-21T13:55:00Z",
    "kind": "AI tools",
    "already_lists_us": false,
@@ -509,14 +828,31 @@
    ]
   },
   {
+   "repo": "punkpeye/awesome-remote-mcp-servers",
+   "url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
+   "stars": 6935,
+   "pushed_at": "2026-12-24T14:49:16Z",
+   "kind": "MCP",
+   "already_lists_us": false,
+   "has_contributing": true,
+   "open_issues": 7425,
+   "suggest": [
+    {
+     "name": "computertech-mcp",
+     "url": "https://github.com/sawyer7123/computertech-data",
+     "blurb": "MCP server: AI model prices, local model fit, error fixes"
+    }
+   ]
+  },
+  {
    "repo": "mahseema/awesome-ai-tools",
    "url": "https://github.com/mahseema/awesome-ai-tools",
-   "stars": 6739,
+   "stars": 6770,
    "pushed_at": "2025-12-31T14:46:19Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 2211,
+   "open_issues": 2309,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -528,12 +864,12 @@
   {
    "repo": "ikaijua/Awesome-AITools",
    "url": "https://github.com/ikaijua/Awesome-AITools",
-   "stars": 6456,
-   "pushed_at": "2026-12-19T15:43:48Z",
+   "stars": 6480,
+   "pushed_at": "2026-12-28T06:05:40Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 204,
+   "open_issues": 253,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -545,7 +881,7 @@
   {
    "repo": "dontriskit/awesome-ai-system-prompts",
    "url": "https://github.com/dontriskit/awesome-ai-system-prompts",
-   "stars": 6342,
+   "stars": 6351,
    "pushed_at": "2026-09-29T20:38:31Z",
    "kind": "AI tools",
    "already_lists_us": false,
@@ -560,31 +896,14 @@
    ]
   },
   {
-   "repo": "punkpeye/awesome-remote-mcp-servers",
-   "url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
-   "stars": 6340,
-   "pushed_at": "2026-12-20T07:25:56Z",
-   "kind": "MCP",
-   "already_lists_us": false,
-   "has_contributing": true,
-   "open_issues": 6713,
-   "suggest": [
-    {
-     "name": "computertech-mcp",
-     "url": "https://github.com/sawyer7123/computertech-data",
-     "blurb": "MCP server: AI model prices, local model fit, error fixes"
-    }
-   ]
-  },
-  {
    "repo": "tensorchord/Awesome-LLMOps",
    "url": "https://github.com/tensorchord/Awesome-LLMOps",
-   "stars": 5993,
+   "stars": 5994,
    "pushed_at": "2026-11-16T01:49:23Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 735,
+   "open_issues": 790,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -601,7 +920,7 @@
   {
    "repo": "wong2/awesome-mcp-servers",
    "url": "https://github.com/wong2/awesome-mcp-servers",
-   "stars": 4434,
+   "stars": 4439,
    "pushed_at": "2026-07-13T12:44:30Z",
    "kind": "MCP",
    "already_lists_us": false,
@@ -618,12 +937,12 @@
   {
    "repo": "rafska/awesome-local-llm",
    "url": "https://github.com/rafska/awesome-local-llm",
-   "stars": 3162,
-   "pushed_at": "2026-12-17T13:02:04Z",
+   "stars": 3175,
+   "pushed_at": "2026-12-23T15:26:09Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 439,
+   "open_issues": 480,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -640,12 +959,12 @@
   {
    "repo": "chatmcp/mcpso",
    "url": "https://github.com/chatmcp/mcpso",
-   "stars": 2127,
+   "stars": 2131,
    "pushed_at": "2026-10-25T03:19:27Z",
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 7082,
+   "open_issues": 7537,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -657,12 +976,12 @@
   {
    "repo": "vonzosten/awesome-LangGraph",
    "url": "https://github.com/vonzosten/awesome-LangGraph",
-   "stars": 2052,
+   "stars": 2054,
    "pushed_at": "2026-10-15T14:52:47Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 74,
+   "open_issues": 78,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -677,31 +996,14 @@
    ]
   },
   {
-   "repo": "mikbry/awesome-webgpu",
-   "url": "https://github.com/mikbry/awesome-webgpu",
-   "stars": 2033,
-   "pushed_at": "2026-09-10T09:00:23Z",
-   "kind": "WebGPU",
-   "already_lists_us": false,
-   "has_contributing": false,
-   "open_issues": 90,
-   "suggest": [
-    {
-     "name": "Local AI Lab",
-     "url": "https://computertech.co/local-ai-lab/",
-     "blurb": "WebGPU LLM speed test that runs fully in the browser"
-    }
-   ]
-  },
-  {
    "repo": "composio-community/awesome-claude-plugins",
    "url": "https://github.com/composio-community/awesome-claude-plugins",
-   "stars": 2029,
+   "stars": 2039,
    "pushed_at": "2026-11-05T04:02:31Z",
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 889,
+   "open_issues": 916,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -711,14 +1013,31 @@
    ]
   },
   {
+   "repo": "mikbry/awesome-webgpu",
+   "url": "https://github.com/mikbry/awesome-webgpu",
+   "stars": 2035,
+   "pushed_at": "2026-09-10T09:00:23Z",
+   "kind": "WebGPU",
+   "already_lists_us": false,
+   "has_contributing": false,
+   "open_issues": 102,
+   "suggest": [
+    {
+     "name": "Local AI Lab",
+     "url": "https://computertech.co/local-ai-lab/",
+     "blurb": "WebGPU LLM speed test that runs fully in the browser"
+    }
+   ]
+  },
+  {
    "repo": "Prat011/awesome-llm-skills",
    "url": "https://github.com/Prat011/awesome-llm-skills",
-   "stars": 1934,
+   "stars": 1943,
    "pushed_at": "2026-07-14T09:53:56Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 325,
+   "open_issues": 345,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -735,12 +1054,12 @@
   {
    "repo": "Danielskry/Awesome-RAG",
    "url": "https://github.com/Danielskry/Awesome-RAG",
-   "stars": 1445,
+   "stars": 1452,
    "pushed_at": "2026-12-16T18:35:41Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 219,
+   "open_issues": 232,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -752,12 +1071,12 @@
   {
    "repo": "0xSojalSec/LLMs-local",
    "url": "https://github.com/0xSojalSec/LLMs-local",
-   "stars": 1209,
+   "stars": 1210,
    "pushed_at": "2026-06-10T20:19:16Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 21,
+   "open_issues": 23,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -774,12 +1093,12 @@
   {
    "repo": "Anil-matcha/awesome-generative-ai-apps",
    "url": "https://github.com/Anil-matcha/awesome-generative-ai-apps",
-   "stars": 915,
+   "stars": 940,
    "pushed_at": "2026-10-22T18:33:42Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 11,
+   "open_issues": 13,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -791,12 +1110,12 @@
   {
    "repo": "spring-ai-community/awesome-spring-ai",
    "url": "https://github.com/spring-ai-community/awesome-spring-ai",
-   "stars": 877,
+   "stars": 878,
    "pushed_at": "2026-09-17T11:19:03Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 32,
+   "open_issues": 37,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -808,7 +1127,7 @@
   {
    "repo": "rohitg00/awesome-ai-apps",
    "url": "https://github.com/rohitg00/awesome-ai-apps",
-   "stars": 855,
+   "stars": 857,
    "pushed_at": "2026-02-10T23:20:36Z",
    "kind": "local AI",
    "already_lists_us": false,
@@ -831,11 +1150,11 @@
    "repo": "vince-lam/awesome-local-llms",
    "url": "https://github.com/vince-lam/awesome-local-llms",
    "stars": 826,
-   "pushed_at": "2026-12-21T07:40:56Z",
+   "pushed_at": "2026-12-28T08:33:34Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 2,
+   "open_issues": 3,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -852,12 +1171,12 @@
   {
    "repo": "EndoTheDev/Awesome-Ollama",
    "url": "https://github.com/EndoTheDev/Awesome-Ollama",
-   "stars": 508,
+   "stars": 509,
    "pushed_at": "2026-11-30T19:36:00Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 107,
+   "open_issues": 135,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -874,8 +1193,8 @@
   {
    "repo": "forrany/Awesome-Ollama-Server",
    "url": "https://github.com/forrany/Awesome-Ollama-Server",
-   "stars": 393,
-   "pushed_at": "2026-12-21T19:36:58Z",
+   "stars": 394,
+   "pushed_at": "2026-12-28T03:35:39Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
@@ -896,12 +1215,12 @@
   {
    "repo": "glincker/awesome-selfhosted-ai",
    "url": "https://github.com/glincker/awesome-selfhosted-ai",
-   "stars": 340,
-   "pushed_at": "2026-12-21T05:21:22Z",
+   "stars": 359,
+   "pushed_at": "2026-12-28T05:21:25Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 12,
+   "open_issues": 19,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -918,12 +1237,12 @@
   {
    "repo": "Sami-Uysal/awesome-open-ai-developer-tools",
    "url": "https://github.com/Sami-Uysal/awesome-open-ai-developer-tools",
-   "stars": 94,
+   "stars": 96,
    "pushed_at": "2026-12-19T13:37:44Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 22,
+   "open_issues": 54,
    "suggest": [
     {
      "name": "Local AI Lab",
