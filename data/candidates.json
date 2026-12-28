@@ -48,25 +48,5 @@
       "in": 0.0,
       "out": 0.0
     }
-  },
-  {
-    "slug": "deepseek/deepseek-v4.1-flash-1214:batch",
-    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (batch)",
-    "created": "2026-12-14",
-    "context": 1048576,
-    "prices": {
-      "in": 0.017,
-      "out": 0.101
-    }
-  },
-  {
-    "slug": "deepseek/deepseek-v4.1-flash-1214:tee",
-    "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (TEE)",
-    "created": "2026-12-14",
-    "context": 1048576,
-    "prices": {
-      "in": 0.21,
-      "out": 1.1
-    }
   }
 ]
