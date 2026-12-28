@@ -1,10 +1,15 @@
 {
- "updated": "2026-12-27T16:38:22.925Z",
+ "updated": "2026-12-28T20:20:31.461Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
    "name": "inclusionAI: LingSante 3.1 Air VL",
    "expirationDate": "2027-01-10"
+  },
+  {
+   "openrouterId": "inclusionai/ling-3.2-flash",
+   "name": "inclusionAI: Ling 3.2 Flash",
+   "expirationDate": "2027-01-04"
   },
   {
    "openrouterId": "fireworks/ember-1",
@@ -37,16 +42,6 @@
    "expirationDate": "2027-01-28"
   },
   {
-   "openrouterId": "google/gemini-3.1-flash-lite-preview",
-   "name": "Google: Gemini 3.1 Flash Lite Preview",
-   "expirationDate": "2026-12-28"
-  },
-  {
-   "openrouterId": "google/gemini-3.1-flash-image-preview",
-   "name": "Google: Nano Banana 2 (Gemini 3.1 Flash Image Preview)",
-   "expirationDate": "2026-12-28"
-  },
-  {
    "openrouterId": "moonshotai/kimi-k2.5",
    "name": "MoonshotAI: Kimi K2.5",
    "expirationDate": "2027-01-26"
@@ -60,11 +55,6 @@
    "openrouterId": "openai/gpt-audio-mini",
    "name": "OpenAI: GPT Audio Mini",
    "expirationDate": "2027-01-20"
-  },
-  {
-   "openrouterId": "google/gemini-3-pro-image-preview",
-   "name": "Google: Nano Banana Pro (Gemini 3 Pro Image Preview)",
-   "expirationDate": "2026-12-28"
   },
   {
    "openrouterId": "google/gemini-2.5-flash-image",
@@ -87,11 +77,6 @@
    "expirationDate": "2027-01-08"
   },
   {
-   "openrouterId": "anthropic/claude-opus-4.1:batch",
-   "name": "Anthropic: Claude Opus 4.1 (batch)",
-   "expirationDate": "2026-12-28"
-  },
-  {
    "openrouterId": "mistralai/codestral-2508",
    "name": "Mistral: Codestral 2508",
    "expirationDate": "2026-12-31"
@@ -100,11 +85,6 @@
    "openrouterId": "mistralai/codestral-2508:batch",
    "name": "Mistral: Codestral 2508 (batch)",
    "expirationDate": "2026-12-31"
-  },
-  {
-   "openrouterId": "google/gemini-2.5-pro-preview",
-   "name": "Google: Gemini 2.5 Pro Preview 06-05",
-   "expirationDate": "2026-12-28"
   },
   {
    "openrouterId": "openai/gpt-4.1-mini",
