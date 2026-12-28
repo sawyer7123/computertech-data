@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T11:18:28+00:00",
+ "generated_at": "2026-12-28T21:24:22+00:00",
  "summary": {
   "pages": 34,
   "pages_with_dead_links": 5,
@@ -757,12 +757,12 @@
   {
    "repo": "punkpeye/awesome-mcp-servers",
    "url": "https://github.com/punkpeye/awesome-mcp-servers",
-   "stars": 99677,
+   "stars": 99687,
    "pushed_at": "2026-12-23T01:38:15Z",
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 9176,
+   "open_issues": 9226,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -774,7 +774,7 @@
   {
    "repo": "dipakkr/awesome-ai-engineering",
    "url": "https://github.com/dipakkr/awesome-ai-engineering",
-   "stars": 22788,
+   "stars": 22791,
    "pushed_at": "2026-10-21T16:19:25Z",
    "kind": "local AI",
    "already_lists_us": false,
@@ -796,7 +796,7 @@
   {
    "repo": "steven2358/awesome-generative-ai",
    "url": "https://github.com/steven2358/awesome-generative-ai",
-   "stars": 12929,
+   "stars": 12931,
    "pushed_at": "2026-12-19T22:58:24Z",
    "kind": "AI tools",
    "already_lists_us": false,
@@ -830,12 +830,12 @@
   {
    "repo": "punkpeye/awesome-remote-mcp-servers",
    "url": "https://github.com/punkpeye/awesome-remote-mcp-servers",
-   "stars": 6935,
+   "stars": 6983,
    "pushed_at": "2026-12-24T14:49:16Z",
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 7425,
+   "open_issues": 7489,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -847,12 +847,12 @@
   {
    "repo": "mahseema/awesome-ai-tools",
    "url": "https://github.com/mahseema/awesome-ai-tools",
-   "stars": 6770,
+   "stars": 6771,
    "pushed_at": "2025-12-31T14:46:19Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 2309,
+   "open_issues": 2314,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -865,11 +865,11 @@
    "repo": "ikaijua/Awesome-AITools",
    "url": "https://github.com/ikaijua/Awesome-AITools",
    "stars": 6480,
-   "pushed_at": "2026-12-28T06:05:40Z",
+   "pushed_at": "2026-12-28T15:26:32Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 253,
+   "open_issues": 257,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -881,7 +881,7 @@
   {
    "repo": "dontriskit/awesome-ai-system-prompts",
    "url": "https://github.com/dontriskit/awesome-ai-system-prompts",
-   "stars": 6351,
+   "stars": 6353,
    "pushed_at": "2026-09-29T20:38:31Z",
    "kind": "AI tools",
    "already_lists_us": false,
@@ -898,12 +898,12 @@
   {
    "repo": "tensorchord/Awesome-LLMOps",
    "url": "https://github.com/tensorchord/Awesome-LLMOps",
-   "stars": 5994,
+   "stars": 5995,
    "pushed_at": "2026-11-16T01:49:23Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 790,
+   "open_issues": 794,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -920,7 +920,7 @@
   {
    "repo": "wong2/awesome-mcp-servers",
    "url": "https://github.com/wong2/awesome-mcp-servers",
-   "stars": 4439,
+   "stars": 4438,
    "pushed_at": "2026-07-13T12:44:30Z",
    "kind": "MCP",
    "already_lists_us": false,
@@ -937,12 +937,12 @@
   {
    "repo": "rafska/awesome-local-llm",
    "url": "https://github.com/rafska/awesome-local-llm",
-   "stars": 3175,
+   "stars": 3176,
    "pushed_at": "2026-12-23T15:26:09Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 480,
+   "open_issues": 482,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -964,7 +964,7 @@
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 7537,
+   "open_issues": 7554,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -981,7 +981,7 @@
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 78,
+   "open_issues": 73,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -998,12 +998,12 @@
   {
    "repo": "composio-community/awesome-claude-plugins",
    "url": "https://github.com/composio-community/awesome-claude-plugins",
-   "stars": 2039,
+   "stars": 2040,
    "pushed_at": "2026-11-05T04:02:31Z",
    "kind": "MCP",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 916,
+   "open_issues": 915,
    "suggest": [
     {
      "name": "computertech-mcp",
@@ -1020,7 +1020,7 @@
    "kind": "WebGPU",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 102,
+   "open_issues": 105,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -1037,7 +1037,7 @@
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 345,
+   "open_issues": 348,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -1054,12 +1054,12 @@
   {
    "repo": "Danielskry/Awesome-RAG",
    "url": "https://github.com/Danielskry/Awesome-RAG",
-   "stars": 1452,
+   "stars": 1453,
    "pushed_at": "2026-12-16T18:35:41Z",
    "kind": "AI tools",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 232,
+   "open_issues": 233,
    "suggest": [
     {
      "name": "ComputerTech",
@@ -1071,7 +1071,7 @@
   {
    "repo": "0xSojalSec/LLMs-local",
    "url": "https://github.com/0xSojalSec/LLMs-local",
-   "stars": 1210,
+   "stars": 1211,
    "pushed_at": "2026-06-10T20:19:16Z",
    "kind": "local AI",
    "already_lists_us": false,
@@ -1149,12 +1149,12 @@
   {
    "repo": "vince-lam/awesome-local-llms",
    "url": "https://github.com/vince-lam/awesome-local-llms",
-   "stars": 826,
+   "stars": 827,
    "pushed_at": "2026-12-28T08:33:34Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 3,
+   "open_issues": 4,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -1176,7 +1176,7 @@
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": true,
-   "open_issues": 135,
+   "open_issues": 139,
    "suggest": [
     {
      "name": "Local AI Lab",
@@ -1194,7 +1194,7 @@
    "repo": "forrany/Awesome-Ollama-Server",
    "url": "https://github.com/forrany/Awesome-Ollama-Server",
    "stars": 394,
-   "pushed_at": "2026-12-28T03:35:39Z",
+   "pushed_at": "2026-12-28T20:25:53Z",
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
@@ -1242,7 +1242,7 @@
    "kind": "local AI",
    "already_lists_us": false,
    "has_contributing": false,
-   "open_issues": 54,
+   "open_issues": 56,
    "suggest": [
     {
      "name": "Local AI Lab",
