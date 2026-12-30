@@ -38,15 +38,5 @@
       "in": 0.75,
       "out": 3.75
     }
-  },
-  {
-    "slug": "google/lyria-4",
-    "name": "Google: Lyria 4",
-    "created": "2026-12-15",
-    "context": 1048576,
-    "prices": {
-      "in": 0.0,
-      "out": 0.0
-    }
   }
 ]
