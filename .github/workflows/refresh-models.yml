@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: refresh-models
@@ -31,6 +32,8 @@ jobs:
         run: python scripts/snapshot_models.py
 
       - name: Commit updated data
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -42,6 +45,8 @@ jobs:
             for f in models.json bench-overrides.json history/models-changes.json; do
               curl -fsS "https://purge.jsdelivr.net/gh/sawyer7123/computertech-data@main/data/$f" > /dev/null || true
             done
+            # Pushes made with GITHUB_TOKEN don't start other workflows, so redeploy Pages (API copy, badges) here.
+            gh workflow run pages.yml --ref main || true
           else
             echo "No changes in data/."
           fi

@@ -10,6 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node scripts/sync-data.mjs
+      - run: node scripts/build_embeds.mjs
       - uses: actions/upload-pages-artifact@v3
         with: { path: site }
       - id: d
