@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -1001,7 +1001,7 @@
       "context": 262144,
       "maxOutput": 32768,
       "priceIn": 0.14,
-      "priceOut": 0.34,
+      "priceOut": 0.4,
       "modalities": [
         "text",
         "image"
@@ -1035,8 +1035,8 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.12,
-      "priceOut": 0.6,
+      "priceIn": 0.1,
+      "priceOut": 0.42,
       "modalities": [
         "text"
       ],
@@ -1549,6 +1549,76 @@
   ],
   "news": [
     {
+      "date": "2026-12-30",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price cut",
+      "summary": "Input $0.6 -> $0.5/1M (-16.7%); Output $2.4 -> $2.2/1M (-8.3%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price increase",
+      "summary": "Output $0.34 -> $0.4/1M (+17.6%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price increase",
+      "summary": "Input $0.09 -> $0.1/1M (+11.1%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price increase",
+      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "lab": "NVIDIA",
+      "type": "price",
+      "title": "Nemotron 3 Ultra price increase",
+      "summary": "Input $0.5 -> $0.6/1M (+20.0%); Output $2.2 -> $2.4/1M (+9.1%)",
+      "model": "nemotron-3-ultra",
+      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
+      "auto": true
+    },
+    {
+      "date": "2026-12-30",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price cut",
+      "summary": "Input $0.12 -> $0.09/1M (-25.0%); Output $0.6 -> $0.42/1M (-30.0%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
       "date": "2026-12-29",
       "lab": "OpenAI",
       "type": "price",
@@ -1876,76 +1946,6 @@
       "summary": "Input $0.09 -> $0.037/1M (-58.9%); Output $0.36 -> $0.17/1M (-52.8%)",
       "model": "gpt-oss-120b",
       "url": "https://openrouter.ai/openai/gpt-oss-120b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "lab": "Amazon",
-      "type": "price",
-      "title": "Amazon Ergo price cut",
-      "summary": "Input $1 -> $0.78/1M (-22.0%); Output $3 -> $2.34/1M (-22.0%)",
-      "model": "amazon-ergo",
-      "url": "https://openrouter.ai/amazon/ergo-1.0",
-      "auto": true
-    },
-    {
-      "date": "2026-12-18",
-      "lab": "Google",
-      "type": "price",
-      "title": "Gemma 4 31B price cut",
-      "summary": "Input $0.2 -> $0.1/1M (-50.0%); Output $0.4 -> $0.34/1M (-15.0%)",
-      "model": "gemma-4-31b",
-      "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-17",
-      "lab": "NVIDIA",
-      "type": "price",
-      "title": "Nemotron 3 Ultra price cut",
-      "summary": "Input $0.5 -> $0.3/1M (-40.0%); Output $2.2 -> $1.2/1M (-45.5%)",
-      "model": "nemotron-3-ultra",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-16",
-      "lab": "MiniMax",
-      "type": "price",
-      "title": "MiniMax M3.1 Flash price cut",
-      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
-      "model": "minimax-m3-1-flash",
-      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-16",
-      "lab": "NVIDIA",
-      "type": "price",
-      "title": "Nemotron 3 Ultra price increase",
-      "summary": "Input $0.3 -> $0.5/1M (+66.7%); Output $1.2 -> $2.2/1M (+83.3%)",
-      "model": "nemotron-3-ultra",
-      "url": "https://openrouter.ai/nvidia/nemotron-3-ultra-550b-a55b",
-      "auto": true
-    },
-    {
-      "date": "2026-12-15",
-      "lab": "Moonshot AI",
-      "type": "price",
-      "title": "Kimi K3.1 Pro price cut",
-      "summary": "Input $0.253 -> $0.21/1M (-17.0%)",
-      "model": "kimi-k3-1-pro",
-      "url": "https://openrouter.ai/moonshotai/kimi-k3.1-pro",
-      "auto": true
-    },
-    {
-      "date": "2026-12-15",
-      "lab": "MiniMax",
-      "type": "price",
-      "title": "MiniMax M3.1 Flash price increase",
-      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
-      "model": "minimax-m3-1-flash",
-      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
       "auto": true
     }
   ],
