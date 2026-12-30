@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free live AI model price badges and leaderboard widget | ComputerTech</title>
+<meta name="description" content="Embed live AI API prices and a 'smartest AI for the money' leaderboard on your site or README. Free, updated daily from each lab's own prices.">
+<link rel="canonical" href="https://sawyer7123.github.io/computertech-data/embed/">
+<style>body{font:16px/1.55 system-ui,sans-serif;background:#04070B;color:#E8F7FC;max-width:820px;margin:40px auto;padding:0 16px}
+a{color:#3FE0FF}h2{margin-top:36px}.light{background:#fff;padding:12px;border-radius:6px;display:inline-block}
+textarea{width:100%;height:76px;background:#0A131B;color:#E8F7FC;border:1px solid #16323F;border-radius:6px;font:13px monospace;padding:8px;box-sizing:border-box}
+select{background:#0A131B;color:#E8F7FC;border:1px solid #16323F;border-radius:4px;padding:6px 8px;font:14px system-ui}
+button{background:#3FE0FF;color:#04070B;border:0;border-radius:4px;padding:6px 12px;font-weight:700;cursor:pointer;margin:4px 0 0}
+iframe{border:1px solid #16323F;border-radius:8px;width:100%;max-width:520px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:10px 0}</style></head>
+<body><h1>Live AI price badges and leaderboard widget</h1>
+<p>Free to embed on any site, blog or GitHub README. Prices refresh every day from each lab's own API price (or the median provider when the lab doesn't sell it directly), and quality scores come from the Artificial Analysis Intelligence Index. Please keep the "Data: ComputerTech" credit link. Full data: <a href="https://computertech.co/tools/ai-model-leaderboard/">ComputerTech AI model leaderboard</a>.</p>
+
+<h2>Price badge</h2>
+<div class="row"><label>Model <select id="m"></select></label><label>Theme <select id="t"><option value="">Dark</option><option value="-light">Light</option></select></label></div>
+<div class="row"><span id="pv"></span></div>
+<p>HTML</p><textarea id="ch" readonly></textarea><button data-c="ch">Copy HTML</button>
+<p>Markdown (GitHub README)</p><textarea id="cm" readonly></textarea><button data-c="cm">Copy Markdown</button>
+
+<h2>Leaderboard widget</h2>
+<div class="row"><label>Show <select id="s"><option value="value">Smartest for the money</option><option value="smart">Smartest overall</option></select></label>
+<label>Rows <select id="n"><option>5</option><option>10</option></select></label>
+<label>Theme <select id="wt"><option value="auto">Auto</option><option value="dark">Dark</option><option value="light">Light</option></select></label></div>
+<iframe id="wf" title="AI models for the money, data by ComputerTech" height="300" loading="lazy"></iframe>
+<textarea id="cw" readonly></textarea><button data-c="cw">Copy embed code</button>
+
+<script>
+const base=location.href.replace(/embed\/.*$/,'');
+const $=id=>document.getElementById(id);
+function badge(){const id=$('m').value,f=`${base}badge/${id}${$('t').value}.svg`,link=`https://computertech.co/tools/token-counter/`,name=$('m').selectedOptions[0].text;
+  const alt=`${name} API price, data by ComputerTech`;
+  $('pv').innerHTML=`<span class="${$('t').value?'light':''}"><img src="${f}" alt="${alt}"></span>`;
+  $('ch').value=`<a href="${link}" title="${alt}"><img src="${f}" alt="${alt}"></a>`;
+  $('cm').value=`[![${alt}](${f})](${link})`}
+function widget(){const u=`${base}widget/leaderboard.html?sort=${$('s').value}&n=${$('n').value}&theme=${$('wt').value}`,h=$('n').value==='10'?440:270;
+  $('wf').src=u;$('wf').height=h;
+  $('cw').value=`<iframe src="${u}" title="AI models for the money, data by ComputerTech" width="100%" height="${h}" style="border:0;max-width:520px" loading="lazy"></iframe>\n<p style="font-size:12px"><a href="https://computertech.co/tools/ai-model-leaderboard/">AI model leaderboard by ComputerTech</a></p>`}
+fetch(`${base}badge/index.json`).then(r=>r.json()).then(d=>{$('m').innerHTML=d.models.map(m=>`<option value="${m.id}"${m.id==='claude-sonnet-5-6'?' selected':''}>${m.name}</option>`).join('');badge()});
+['m','t'].forEach(i=>$(i).onchange=badge);['s','n','wt'].forEach(i=>$(i).onchange=widget);widget();
+document.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText($(b.dataset.c).value);b.textContent='Copied';setTimeout(()=>b.textContent=b.dataset.c==='cw'?'Copy embed code':'Copy '+(b.dataset.c==='ch'?'HTML':'Markdown'),1500)});
+document.querySelectorAll('textarea').forEach(t=>t.onclick=()=>t.select());
+</script></body></html>

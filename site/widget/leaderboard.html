@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI models for the money: ComputerTech leaderboard widget</title><meta name="robots" content="noindex">
+<style>
+:root{--bg:#04070B;--card:#0A131B;--line:#16323F;--text:#E8F7FC;--mute:#93AEB9;--acc:#3FE0FF}
+.light{--bg:#FFFFFF;--card:#F4F7F8;--line:#D5E0E5;--text:#0B1418;--mute:#4A5E66;--acc:#007A99}
+@media (prefers-color-scheme:light){.auto{--bg:#FFFFFF;--card:#F4F7F8;--line:#D5E0E5;--text:#0B1418;--mute:#4A5E66;--acc:#007A99}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:14px/1.4 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+.w{padding:12px 14px}h1{font-size:15px;margin:0 0 8px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th{font-size:11px;color:var(--mute);font-weight:600;text-align:right;padding:4px 6px;border-bottom:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}td{padding:6px;text-align:right;border-bottom:1px solid var(--line)}
+td:first-child,th:first-child{width:22px;color:var(--mute);text-align:left}.lab{color:var(--mute);font-size:12px}
+.f{display:flex;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px;color:var(--mute)}a{color:var(--acc)}
+</style></head><body><div class="w" id="w"><h1 id="h">AI models for the money</h1>
+<table><thead><tr><th>#</th><th>Model</th><th title="Artificial Analysis Intelligence Index">Quality</th><th>$ in / out per 1M</th></tr></thead><tbody id="b"><tr><td></td><td>Loading…</td><td></td><td></td></tr></tbody></table>
+<div class="f"><span id="u"></span><a id="credit" href="https://computertech.co/tools/ai-model-leaderboard/" target="_blank" rel="noopener">Data: ComputerTech AI leaderboard</a></div></div>
+<script>
+const p=new URLSearchParams(location.search);
+const theme=['dark','light','auto'].includes(p.get('theme'))?p.get('theme'):'auto';document.body.className=theme;
+const n=Math.min(Math.max(parseInt(p.get('n'))||5,3),15);const sort=p.get('sort')==='smart'?'smart':'value';
+document.getElementById('h').textContent=sort==='smart'?'Smartest AI models right now':'Smartest AI for the money';
+const m$=v=>v>=10?'$'+(Math.round(v*10)/10):v>=1?'$'+(Math.round(v*100)/100):'$'+Number(v.toPrecision(2));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+fetch('../api/models.json').then(r=>r.json()).then(d=>{
+  const q=m=>(m.bench&&m.bench.aaIndex)||0, blend=m=>(m.priceIn||0)*.75+(m.priceOut||0)*.25;
+  let pool=d.models.filter(m=>q(m)>0&&m.priceIn>0&&m.priceOut>0);
+  pool.sort(sort==='smart'?(a,b)=>q(b)-q(a):(a,b)=>q(b)/blend(b)-q(a)/blend(a));
+  document.getElementById('b').innerHTML=pool.slice(0,n).map((m,i)=>`<tr><td>${i+1}</td><td><a href="https://computertech.co/tools/token-counter/" target="_blank" rel="noopener">${esc(m.name)}</a> <span class="lab">${esc(m.lab||'')}</span></td><td>${q(m)}</td><td>${m$(m.priceIn)} / ${m$(m.priceOut)}</td></tr>`).join('');
+  document.getElementById('u').textContent='Updated '+d.updated;
+}).catch(()=>{document.getElementById('b').innerHTML='<tr><td></td><td colspan="3">Live data unavailable. See the full leaderboard.</td></tr>'});
+</script></body></html>
