@@ -334,6 +334,10 @@ def main() -> int:
             model["context"] = ctx
 
         pricing = or_model.get("pricing") if isinstance(or_model.get("pricing"), dict) else {}
+        hold = model.get("priceHoldUntil")  # hand-set price for an announced change OpenRouter hasn't shown yet
+        if isinstance(hold, str) and today_iso < hold:
+            continue
+        model.pop("priceHoldUntil", None)
         new_in, new_out, source = pick_price(slug, fetch_endpoints(slug), pricing)
         source_changed = model.get("priceSource") != source  # a switch of price source is not a real price move
         model["priceSource"] = source
