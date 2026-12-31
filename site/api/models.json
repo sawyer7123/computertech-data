@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -360,6 +360,85 @@
         "chat"
       ],
       "priceSource": "first-party"
+    },
+    {
+      "id": "gemini-3-8-flash",
+      "name": "Gemini 3.8 Flash",
+      "lab": "Google",
+      "open": false,
+      "released": "2026-09-02",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Google doubled its paid API price on Jan 1 2027 (was $0.75 in / $3.75 out per 1M). Scored 59 on AA's older index at launch; current v5.1 score pending. Artificial Analysis lists Gemini 4 Hydrogen as its successor.",
+      "sources": [
+        "https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://artificialanalysis.ai/articles/gemini-3-8-flash",
+        "https://openrouter.ai/google/gemini-3.8-flash"
+      ],
+      "openrouter": "google/gemini-3.8-flash",
+      "uses": [
+        "chat",
+        "coding"
+      ],
+      "priceSource": "first-party",
+      "warning": "Price doubled on Jan 1 2027",
+      "priceHoldUntil": "2027-01-02"
+    },
+    {
+      "id": "gemini-3-6-flash",
+      "name": "Gemini 3.6 Flash",
+      "lab": "Google",
+      "open": false,
+      "released": "2026-07-21",
+      "context": 1048576,
+      "maxOutput": 65536,
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "reasoning": true,
+      "bench": {
+        "aaIndex": null,
+        "gpqa": null,
+        "hle": null,
+        "swe": null,
+        "arena": null
+      },
+      "notes": "Google doubled its paid API price on Jan 1 2027 (was $0.75 in / $3.75 out per 1M). Scored 50-52 on AA's older index at launch; current v5.1 score pending.",
+      "sources": [
+        "https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+        "https://ai.google.dev/gemini-api/docs/pricing",
+        "https://vercel.com/ai-gateway/models/gemini-3.6-flash/about"
+      ],
+      "openrouter": "google/gemini-3.6-flash",
+      "uses": [
+        "chat",
+        "coding"
+      ],
+      "priceSource": "first-party",
+      "warning": "Price doubled on Jan 1 2027",
+      "priceHoldUntil": "2027-01-02"
     },
     {
       "id": "muse-wonder",
@@ -1001,7 +1080,7 @@
       "context": 262144,
       "maxOutput": 32768,
       "priceIn": 0.14,
-      "priceOut": 0.4,
+      "priceOut": 0.34,
       "modalities": [
         "text",
         "image"
@@ -1549,6 +1628,16 @@
   ],
   "news": [
     {
+      "date": "2026-12-31",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Output $0.4 -> $0.34/1M (-15.0%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
       "date": "2026-12-30",
       "lab": "MiniMax",
       "type": "price",
@@ -1936,16 +2025,6 @@
       "summary": "Input $0.1 -> $0.2/1M (+100.0%); Output $0.34 -> $0.4/1M (+17.6%)",
       "model": "gemma-4-31b",
       "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-19",
-      "lab": "OpenAI",
-      "type": "price",
-      "title": "gpt-oss-120b price cut",
-      "summary": "Input $0.09 -> $0.037/1M (-58.9%); Output $0.36 -> $0.17/1M (-52.8%)",
-      "model": "gpt-oss-120b",
-      "url": "https://openrouter.ai/openai/gpt-oss-120b",
       "auto": true
     }
   ],
