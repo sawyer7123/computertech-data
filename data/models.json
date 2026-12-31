@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -1080,7 +1080,7 @@
       "context": 262144,
       "maxOutput": 32768,
       "priceIn": 0.14,
-      "priceOut": 0.4,
+      "priceOut": 0.34,
       "modalities": [
         "text",
         "image"
@@ -1628,6 +1628,16 @@
   ],
   "news": [
     {
+      "date": "2026-12-31",
+      "lab": "Google",
+      "type": "price",
+      "title": "Gemma 4 31B price cut",
+      "summary": "Output $0.4 -> $0.34/1M (-15.0%)",
+      "model": "gemma-4-31b",
+      "url": "https://openrouter.ai/google/gemma-4-31b-it",
+      "auto": true
+    },
+    {
       "date": "2026-12-30",
       "lab": "MiniMax",
       "type": "price",
@@ -2015,16 +2025,6 @@
       "summary": "Input $0.1 -> $0.2/1M (+100.0%); Output $0.34 -> $0.4/1M (+17.6%)",
       "model": "gemma-4-31b",
       "url": "https://openrouter.ai/google/gemma-4-31b-it",
-      "auto": true
-    },
-    {
-      "date": "2026-12-19",
-      "lab": "OpenAI",
-      "type": "price",
-      "title": "gpt-oss-120b price cut",
-      "summary": "Input $0.09 -> $0.037/1M (-58.9%); Output $0.36 -> $0.17/1M (-52.8%)",
-      "model": "gpt-oss-120b",
-      "url": "https://openrouter.ai/openai/gpt-oss-120b",
       "auto": true
     }
   ],
