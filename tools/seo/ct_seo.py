@@ -166,7 +166,8 @@ def gsc_rows(dimensions, days=28):
 def gsc_queries():
     d = gsc_rows(["query"])
     d["rows"] = {r["keys"][0]: {"impressions": r["impressions"], "clicks": r["clicks"],
-                                "position": round(r["position"], 1)} for r in d["rows"]}
+                                "position": round(r["position"], 1)} for r in d["rows"]
+                 if not r["keys"][0].startswith("site:")}  # someone inspecting the site, not a reader
     return d
 
 
