@@ -57,6 +57,7 @@ class Tests(unittest.TestCase):
             self.skipTest("no shortlist here")
         self.assertEqual(r["superheat calculator"], "1K-10K")
         self.assertIn("manual j", r)
+        self.assertNotIn("lennox", r)
         self.assertNotIn("furnace/heat pump error codes", r)
 
 

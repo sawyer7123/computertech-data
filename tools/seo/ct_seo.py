@@ -189,6 +189,9 @@ def planner_ranges(path):
         for k, v in (n.get("monthly_volume_us") or {}).items():
             if re.match(r"^[\d.]+K?-[\d.]+[KM]?\b", str(v)):
                 for part in k.split(" / "):
+                    # "lennox / trane furnace codes": the range is not for bare "lennox"
+                    if " / " in k and " " not in part.strip():
+                        continue
                     out[part.strip().lower()] = str(v)
     return out
 
