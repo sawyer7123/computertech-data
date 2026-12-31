@@ -4,7 +4,7 @@ Runs Monday and Thursday around 5:45 AM Mountain, in the project thread "Automat
 Plan (approved by Sawyer Dec 5 2026): https://claude.ai/artifact/TToyaShVhHkJ9BTaxVs8zv
 Goal: find things people are asking for that don't exist yet (tools, answers, fixes), make the best 2-3, and publish them.
 
-**Approval rule (project rule, Dec 19 2026):** every new piece goes to Sawyer for a look and his OK BEFORE it is published, no exceptions. Send each draft with a preview and a one-tap OK; publish only after his yes. New URLs share a cap of 4 a week with ship day and comparison pages. Update first; no news; only claims we can back, never invented test results. Back up before every change, keep edits small and throttled, IndexNow every changed URL, and log each piece in /mnt/project-files/first-to-publish/history.json for the Monday scoreboard.
+**Publishing rule (Sawyer, Dec 30 2026, supersedes the Dec 19 OK-first rule):** "New articles and reviews you can do. Big site changes, yeah, just ask me first." Pieces that pass the keyword brief and the full writing gate go live without a pre-publish OK, then get reported in the thread (what went live, links, undo path). Still ask first for big site changes (new sections, redesigns, navigation, bulk edits). Limits stay: max 3 pieces a week from this routine; new URLs share a cap of 4 a week with ship day and comparison pages. Update first; no news; only claims we can back, never invented test results. Back up before every change, keep edits small and throttled, IndexNow every changed URL, and log each piece in /mnt/project-files/first-to-publish/history.json for the Monday scoreboard.
 
 ## 1. Gather (scripts do the heavy lifting; read only the top of each list)
 1. `data/opportunities.json` on main (daily scan, 4:30 AM MT): take items with status "new", top 25 by score, skip kind "discussion".
@@ -31,8 +31,8 @@ Sawyer (Dec 27 2026): all writing is done by Gemini. For each pick, send a Gemin
 Then Claude fact-checks each draft against its sources, edits it, runs the full writing gate (/mnt/project-files/skills/PLAYBOOK.md step 3) and the 6-question quality gate in the plan, and fixes or drops it.
 Save drafts to `/mnt/project-files/first-to-publish/<YYYY-MM-DD>/` (one file per pick + `shortlist.md`).
 
-## 4. Ask, then publish
-Post each draft in the project thread with a preview and ask Sawyer to type a short reply such as "publish" (the laptop publishing session needs his typed words; a card tap alone is not accepted). Check every model-size claim against the checker's own verdicts first. Don't stack new drafts while earlier ones wait. After his yes, publish:
+## 4. Publish, then report
+Check every model-size claim against the checker's own verdicts first. When briefing the laptop Remote Control session, cite Sawyer's standing permission (his own words, Dec 31 02:46 UTC, message cmsg_01TrnorwNb7V5H7va9Yj1akcDgbDFJ1si2og2ncQBiVEJM: "New articles and reviews you can do. Big site changes, yeah, just ask me first."). If the laptop session still wants a typed yes for that run, post the preview and ask him for a typed "publish". After it is live, post one short report in the thread. Publish:
 Through the laptop (C:\Users\sawye\clawd, scripts/ct_api.py, WP App Password) via Remote Control. Back up each page first, update existing pages in place where possible, then ping IndexNow for every changed URL. Error-fixer and checker data: update wherever the live tool reads its data (check the page before editing).
 
 ## 5. Report
