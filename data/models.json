@@ -398,7 +398,8 @@
         "coding"
       ],
       "priceSource": "first-party",
-      "warning": "Price doubled on Jan 1 2027"
+      "warning": "Price doubled on Jan 1 2027",
+      "priceHoldUntil": "2027-01-02"
     },
     {
       "id": "gemini-3-6-flash",
@@ -436,7 +437,8 @@
         "coding"
       ],
       "priceSource": "first-party",
-      "warning": "Price doubled on Jan 1 2027"
+      "warning": "Price doubled on Jan 1 2027",
+      "priceHoldUntil": "2027-01-02"
     },
     {
       "id": "muse-wonder",
