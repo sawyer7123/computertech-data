@@ -28,15 +28,5 @@
       "in": 1.0,
       "out": 5.0
     }
-  },
-  {
-    "slug": "google/gemini-helium:batch",
-    "name": "Google: Gemini Helium (batch)",
-    "created": "2026-12-18",
-    "context": 1048576,
-    "prices": {
-      "in": 0.75,
-      "out": 3.75
-    }
   }
 ]
