@@ -11,6 +11,7 @@ Keyword research, rank tracking and backlink checks at $0. One Python file, no p
 | `links` | Who links to us, new and lost domains | Bing |
 
 Bing demand is measured **Bing** impressions, not Google volume. An empty answer means "no data", never zero.
+Bing often returns an empty backlink list, and its related phrases drift off topic for rare phrases.
 There are no difficulty scores and no competitor data: no free source provides them.
 
 ## Setup

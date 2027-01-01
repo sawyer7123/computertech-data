@@ -29,6 +29,16 @@ class Tests(unittest.TestCase):
         with mock.patch.object(s, "bing", return_value=rows):
             self.assertEqual(s.bing_queries()["rows"]["q"], {"impressions": 4, "clicks": 1, "position": 4.0})
 
+    def test_old_reports_across_a_gap_and_site_lookups_are_left_out(self):
+        rows = [{"Query": q, "Date": ms(d), "Impressions": 5, "Clicks": 0, "AvgImpressionPosition": 2}
+                for q, d in (("old", 20000), ("new", 20200), ("new", 20221), ("x site:a.com", 20221))]
+        with mock.patch.object(s, "bing", return_value=rows):
+            self.assertEqual(s.bing_queries()["rows"], {"new": {"impressions": 10, "clicks": 0, "position": 2.0}})
+
+    def test_empty_link_list_is_unavailable(self):
+        with mock.patch.object(s, "bing", return_value={"Links": [], "TotalPages": 0}):
+            self.assertRaises(s.SourceError, s.bing_links)
+
     def test_failed_pull_is_not_saved_and_movement_sign(self):
         with tempfile.TemporaryDirectory() as t, mock.patch.object(s, "HOME", Path(t)):
             h = Path(t, "history"); h.mkdir()
