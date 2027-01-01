@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T17:31:21.499Z",
+ "updated": "2027-01-01T17:44:13.137Z",
  "candidates": [
   {
    "openrouterId": "inclusionai/lingsante-3.1-air-vl",
@@ -42,6 +42,21 @@
    "expirationDate": "2027-01-28"
   },
   {
+   "openrouterId": "openai/gpt-5.4-nano",
+   "name": "OpenAI: GPT-5.4 Nano",
+   "expirationDate": "2027-04-01"
+  },
+  {
+   "openrouterId": "openai/gpt-5.4-nano:batch",
+   "name": "OpenAI: GPT-5.4 Nano (batch)",
+   "expirationDate": "2027-04-01"
+  },
+  {
+   "openrouterId": "openai/gpt-5.3-codex",
+   "name": "OpenAI: GPT-5.3-Codex",
+   "expirationDate": "2027-04-01"
+  },
+  {
    "openrouterId": "moonshotai/kimi-k2.5",
    "name": "MoonshotAI: Kimi K2.5",
    "expirationDate": "2027-01-26"
@@ -55,6 +70,16 @@
    "openrouterId": "openai/gpt-audio-mini",
    "name": "OpenAI: GPT Audio Mini",
    "expirationDate": "2027-01-20"
+  },
+  {
+   "openrouterId": "openai/gpt-5.1",
+   "name": "OpenAI: GPT-5.1",
+   "expirationDate": "2027-04-01"
+  },
+  {
+   "openrouterId": "openai/gpt-5.1:batch",
+   "name": "OpenAI: GPT-5.1 (batch)",
+   "expirationDate": "2027-04-01"
   },
   {
    "openrouterId": "google/gemini-2.5-flash-image",
