@@ -109,12 +109,15 @@ def bing_related(phrase, country, lang, limit=15):
 
 
 def bing_queries():
-    """Our Bing queries, summed over the last 4 reported weeks."""
+    """Our Bing queries over the 4 weeks up to Bing's newest report (top ~100 queries a week)."""
     rows = bing("GetQueryStats", siteUrl=SITE) or []
-    dates = sorted({bing_date(r.get("Date")) for r in rows} - {None})[-4:]
+    dates = sorted({bing_date(r.get("Date")) for r in rows} - {None})
+    if dates:  # Bing has gaps of months, so go by date and not by number of reports
+        start = (dt.date.fromisoformat(dates[-1]) - dt.timedelta(days=21)).isoformat()
+        dates = [d for d in dates if d >= start]
     agg = {}
     for r in rows:
-        if bing_date(r.get("Date")) not in dates:
+        if bing_date(r.get("Date")) not in dates or "site:" in r["Query"]:
             continue
         a = agg.setdefault(r["Query"], {"impressions": 0, "clicks": 0, "_p": 0})
         n = r.get("Impressions", 0)
@@ -167,7 +170,7 @@ def gsc_queries():
     d = gsc_rows(["query"])
     d["rows"] = {r["keys"][0]: {"impressions": r["impressions"], "clicks": r["clicks"],
                                 "position": round(r["position"], 1)} for r in d["rows"]
-                 if not r["keys"][0].startswith("site:")}  # someone inspecting the site, not a reader
+                 if "site:" not in r["keys"][0]}  # someone inspecting the site, not a reader
     return d
 
 
@@ -283,6 +286,8 @@ def bing_links(max_targets=60):
         page += 1
         if page >= min(d.get("TotalPages") or 0, 20):
             break
+    if not pages:
+        raise SourceError("Bing returned no link list (this does not mean we have no links)")
     own = urllib.parse.urlsplit(SITE).hostname
     links = {}
     for t in pages[:max_targets]:
