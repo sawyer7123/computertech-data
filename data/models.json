@@ -397,9 +397,8 @@
         "chat",
         "coding"
       ],
-      "priceSource": "first-party",
-      "warning": "Price doubled on Jan 1 2027",
-      "priceHoldUntil": "2027-01-02"
+      "priceSource": "lab-page",
+      "warning": "Price doubled on Jan 1 2027"
     },
     {
       "id": "gemini-3-6-flash",
@@ -436,9 +435,8 @@
         "chat",
         "coding"
       ],
-      "priceSource": "first-party",
-      "warning": "Price doubled on Jan 1 2027",
-      "priceHoldUntil": "2027-01-02"
+      "priceSource": "lab-page",
+      "warning": "Price doubled on Jan 1 2027"
     },
     {
       "id": "muse-wonder",
@@ -1410,8 +1408,8 @@
       "released": "2026-12-17",
       "context": 1048576,
       "maxOutput": 262144,
-      "priceIn": 0.084,
-      "priceOut": 0.24,
+      "priceIn": 0.21,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image"
@@ -1431,7 +1429,7 @@
       "openrouter": "mistralai/mistral-5-flash",
       "uses": [],
       "auto": true,
-      "priceSource": "first-party"
+      "priceSource": "lab-page"
     },
     {
       "id": "mistral-5-nano",
@@ -1441,8 +1439,8 @@
       "released": "2026-12-17",
       "context": 1048576,
       "maxOutput": 262144,
-      "priceIn": 0.042,
-      "priceOut": 0.12,
+      "priceIn": 0.105,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image"
@@ -1462,7 +1460,7 @@
       "openrouter": "mistralai/mistral-5-nano",
       "uses": [],
       "auto": true,
-      "priceSource": "first-party"
+      "priceSource": "lab-page"
     },
     {
       "id": "claude-sonnet-5-6",
