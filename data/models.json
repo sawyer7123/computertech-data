@@ -1009,8 +1009,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.15,
-      "priceOut": 0.6,
+      "priceIn": 0.075,
+      "priceOut": 0.3,
       "modalities": [
         "text",
         "image",
@@ -1629,6 +1629,16 @@
       "date": "2027-01-02",
       "lab": "MiniMax",
       "type": "price",
+      "title": "MiniMax M3.1 Flash price cut",
+      "summary": "Input $0.15 -> $0.075/1M (-50.0%); Output $0.6 -> $0.3/1M (-50.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2027-01-02",
+      "lab": "MiniMax",
+      "type": "price",
       "title": "MiniMax M3.1 Flash price increase",
       "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
       "model": "minimax-m3-1-flash",
@@ -2013,16 +2023,6 @@
       "summary": "$0.084 in / $0.24 out per 1M tokens, 1.04858M context",
       "model": "mistral-5-flash",
       "url": "https://openrouter.ai/mistralai/mistral-5-flash",
-      "auto": true
-    },
-    {
-      "date": "2026-12-20",
-      "lab": "Mistral AI",
-      "type": "new_model",
-      "title": "New model: Mistral 5 Nano",
-      "summary": "$0.042 in / $0.12 out per 1M tokens, 1.04858M context",
-      "model": "mistral-5-nano",
-      "url": "https://openrouter.ai/mistralai/mistral-5-nano",
       "auto": true
     }
   ],
