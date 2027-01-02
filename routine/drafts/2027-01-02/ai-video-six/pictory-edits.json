@@ -1,0 +1,50 @@
+{
+ "post": 2283,
+ "url": "https://computertech.co/pictory-ai-review/",
+ "title": "Pictory AI Review (January 2027): Pricing per Minute, Features and Limits",
+ "replace_in_seo_title_and_description": [
+  [
+   "Dec 2026",
+   "January 2027"
+  ],
+  [
+   "December 2026",
+   "January 2027"
+  ]
+ ],
+ "card_price_date": [
+  "(Dec 2026)",
+  "(Jan 2027)"
+ ],
+ "edits": [
+  {
+   "find": "plans page on December 23, 2026",
+   "replace": "plans page on January 2, 2027"
+  },
+  {
+   "find": "<h2>Pictory pricing (checked Dec 23, 2026)</h2>",
+   "replace": "<h2>Pictory pricing (checked Jan 2, 2027)</h2>"
+  },
+  {
+   "find": "40% off Pro yearly on December 23.",
+   "replace": "40% off Pro yearly on January 2."
+  },
+  {
+   "find": "<li><strong>AI video agent and scene editor</strong> for changing the result.</li>\n</ul>\n",
+   "replace": "<li><strong>AI video agent and scene editor</strong> for changing the result.</li>\n</ul>\n<p>According to Pictory’s <a href=\"https://pictory.ai/plans\" target=\"_blank\" rel=\"noopener\">plans page</a>, Starter includes the PixVerse and Wan 3.0 AI video models, while Professional and Teams add Veo 3.1, Omni Flash, Kling 4.0, and Seedance 2.5 and 2.6. If you mainly want AI clips, see <a href=\"https://computertech.co/best-ai-video-generators/\">our list of the best AI video generators</a>.</p>\n"
+  },
+  {
+   "find": "<li><strong>Max 1080p.</strong> No 4K export is listed.</li>",
+   "replace": "<li><strong>Max 1080p.</strong> No 4K export is listed.</li>\n<li><strong>No API in the plans.</strong> API access isn’t part of any Pictory plan and is priced separately.</li>"
+  },
+  {
+   "find": "or frame-by-frame timeline control.",
+   "replace": "or frame-by-frame timeline control. If you want an AI presenter instead, see <a href=\"https://computertech.co/synthesia-vs-heygen/\">Synthesia vs HeyGen</a> for cost per minute."
+  },
+  {
+   "find": "<h2>Update log</h2>\n<ul>\n",
+   "replace": "<h2>Update log</h2>\n<ul>\n<li><strong>Jan 2, 2027:</strong> Rechecked Pictory’s prices (unchanged since December 23) and added the AI video models and the API note.</li>\n"
+  }
+ ],
+ "seo_title": "Pictory AI Review 2027: Plans, Real Cost per Minute"
+}

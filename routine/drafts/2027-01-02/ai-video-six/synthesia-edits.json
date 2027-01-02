@@ -1,0 +1,50 @@
+{
+ "post": 2219,
+ "url": "https://computertech.co/synthesia-review/",
+ "title": "Synthesia Review (January 2027): Pricing per Minute, Plans and Who It Suits",
+ "replace_in_seo_title_and_description": [
+  [
+   "Dec 2026",
+   "January 2027"
+  ],
+  [
+   "December 2026",
+   "January 2027"
+  ]
+ ],
+ "card_price_date": [
+  "(Dec 2026)",
+  "(Jan 2027)"
+ ],
+ "edits": [
+  {
+   "find": "product updates on December 23, 2026",
+   "replace": "product updates on January 2, 2027"
+  },
+  {
+   "find": "<h2>Synthesia pricing (checked Dec 23, 2026)</h2>",
+   "replace": "<h2>Synthesia pricing (checked Jan 2, 2027)</h2>"
+  },
+  {
+   "find": "<td>About 10 min/mo, with watermark</td>",
+   "replace": "<td>About 10 min/mo, with watermark, no MP4 download</td>"
+  },
+  {
+   "find": ">Pictory</a>, it costs more per minute.</p>",
+   "replace": ">Pictory</a>, it costs more per minute.</p>\n<p>At normal monthly prices, Synthesia Starter is $1.58 a minute, while HeyGen’s $29 Creator plan is about $0.97 a minute with its newer Avatar 6 Turbo mode at 1080p (our math, using every credit). See <a href=\"https://computertech.co/synthesia-vs-heygen/\">Synthesia vs HeyGen</a> for how the two plans compare. During Synthesia’s sale through January 11, 2027, a first year of Pro at $528 drops the cost to about $0.73 a minute (our math, based on 720 minutes).</p>"
+  },
+  {
+   "find": "so heavy dubbing leaves less for new videos.</li>",
+   "replace": "so heavy dubbing leaves less for new videos. Syren clips draw from the same credits, and Synthesia’s pricing page puts that at up to about 3 Syren videos a month on Starter and 11 on Pro.</li>\n<li><strong>Stock avatars can’t go in paid social ads.</strong> Synthesia’s <a href=\"https://www.synthesia.io/legal/acceptable-use-policy\" target=\"_blank\" rel=\"noopener\">acceptable use policy</a> bans them in promoted, boosted, or paid ads on social media or similar without written consent, though your own custom avatar is fine with that person’s consent.</li>\n<li><strong>Fees aren’t refundable.</strong> Synthesia’s <a href=\"https://www.synthesia.io/legal/customer-terms-of-service\" target=\"_blank\" rel=\"noopener\">customer terms</a> say fees are non-refundable unless the contract says otherwise, so try the free plan first.</li>"
+  },
+  {
+   "find": "9 avatars and a watermark.</p>",
+   "replace": "9 avatars and a watermark. You share those videos by link, because Basic has no MP4 download.</p>"
+  },
+  {
+   "find": "<h2>Update log</h2>\n<ul>\n",
+   "replace": "<h2>Update log</h2>\n<ul>\n<li><strong>Jan 2, 2027:</strong> Rechecked Synthesia’s prices (standard prices haven’t changed) and added the stock avatar ad rule, the refund terms, the free plan’s download limit, and the HeyGen cost comparison.</li>\n"
+  }
+ ],
+ "seo_title": "Synthesia Review 2027: Real Cost per Minute and Plans"
+}
