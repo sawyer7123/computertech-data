@@ -13,6 +13,8 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/models"
 MODELS_PATH = Path("data/models.json")
 CANDIDATES_PATH = Path("data/candidates.json")
 BENCH_OVERRIDES_PATH = Path("data/bench-overrides.json")
+# Lab prices checked by hand on the lab's own pricing page, for when OpenRouter lags or shows a promo.
+PRICE_OVERRIDES_PATH = Path("data/price-overrides.json")
 
 WATCHLIST_LABS = frozenset(
     {
@@ -308,6 +310,9 @@ def main() -> int:
     existing_news = data.get("news") if isinstance(data.get("news"), list) else []
 
     auto_match_slugs(models, or_models)
+    price_overrides = {}
+    if PRICE_OVERRIDES_PATH.exists():
+        price_overrides = json.loads(PRICE_OVERRIDES_PATH.read_text(encoding="utf-8")).get("prices", {})
 
     now = datetime.now(timezone.utc)
     today_iso = now.date().isoformat()
@@ -338,7 +343,11 @@ def main() -> int:
         if isinstance(hold, str) and today_iso < hold:
             continue
         model.pop("priceHoldUntil", None)
-        new_in, new_out, source = pick_price(slug, fetch_endpoints(slug), pricing)
+        po = price_overrides.get(model.get("id"))
+        if isinstance(po, dict) and isinstance(po.get("priceIn"), (int, float)) and isinstance(po.get("priceOut"), (int, float)):
+            new_in, new_out, source = float(po["priceIn"]), float(po["priceOut"]), "lab-page"
+        else:
+            new_in, new_out, source = pick_price(slug, fetch_endpoints(slug), pricing)
         source_changed = model.get("priceSource") != source  # a switch of price source is not a real price move
         model["priceSource"] = source
 

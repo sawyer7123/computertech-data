@@ -1,0 +1,32 @@
+{
+  "note": "Lab API prices checked by hand on each lab's own pricing page (standard tier, per 1M tokens). The daily refresh uses these instead of OpenRouter. Remove an entry once OpenRouter's lab endpoint shows the same price; recheck monthly.",
+  "updated": "2027-01-02",
+  "prices": {
+    "mistral-5-flash": {
+      "priceIn": 0.21,
+      "priceOut": 0.6,
+      "source": "https://docs.mistral.ai/inference/pricing",
+      "checked": "2027-01-02"
+    },
+    "mistral-5-nano": {
+      "priceIn": 0.105,
+      "priceOut": 0.3,
+      "source": "https://docs.mistral.ai/inference/pricing",
+      "checked": "2027-01-02"
+    },
+    "gemini-3-8-flash": {
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "source": "https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+      "checked": "2027-01-02",
+      "note": "Google doubled the price on Jan 1 2027; OpenRouter still shows $0.75/$3.75."
+    },
+    "gemini-3-6-flash": {
+      "priceIn": 1.5,
+      "priceOut": 7.5,
+      "source": "https://forkast.news/google-schedules-gemini-3-8-and-3-6-flash-api-price-increases-for-january-1-2027/",
+      "checked": "2027-01-02",
+      "note": "Google doubled the price on Jan 1 2027; OpenRouter still shows $0.75/$3.75."
+    }
+  }
+}

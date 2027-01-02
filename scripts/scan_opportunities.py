@@ -282,6 +282,13 @@ def src_openrouter(log, state):
     old_prices = state.get("openrouter_prices", {})
     lab_prices = state.get("openrouter_lab_prices", {})
     baseline = lab_baseline()
+    # Models whose lab price we set by hand (data/price-overrides.json): OpenRouter lags there, so no items.
+    try:
+        ov = json.load(open(os.path.join(DATA, "price-overrides.json"))).get("prices", {})
+        models = json.load(open(os.path.join(DATA, "models.json"))).get("models", [])
+        overridden = {m.get("openrouter") for m in models if isinstance(m, dict) and m.get("id") in ov}
+    except (OSError, ValueError):
+        overridden = set()
     new_prices = {}
     for m in data:
         p = m.get("pricing") or {}
@@ -295,7 +302,7 @@ def src_openrouter(log, state):
             out.append(item("openrouter", f"New on OpenRouter: {m.get('name') or m['id']}",
                             f"https://openrouter.ai/{m['id']}", created, 80, kind="launch",
                             extra={"price_per_m": price}))
-        elif (old_prices and m["id"] in old_prices and price != [0, 0]
+        elif (m["id"] not in overridden and old_prices and m["id"] in old_prices and price != [0, 0]
               and any(abs(n - o) / max(o, 1e-9) >= 0.10 for n, o in zip(price, old_prices[m["id"]]))):
             p_in, p_out, src = pick_price(m["id"], fetch_endpoints(m["id"]), p)
             if p_in is None or p_out is None:
