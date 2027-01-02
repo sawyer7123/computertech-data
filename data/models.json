@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "models": [
     {
       "id": "claude-fable-5-2",
@@ -1009,8 +1009,8 @@
       "released": "2026-10-19",
       "context": 1048576,
       "maxOutput": 524288,
-      "priceIn": 0.075,
-      "priceOut": 0.3,
+      "priceIn": 0.15,
+      "priceOut": 0.6,
       "modalities": [
         "text",
         "image",
@@ -1112,8 +1112,8 @@
       "released": "2025-08-05",
       "context": 131072,
       "maxOutput": 131072,
-      "priceIn": 0.12,
-      "priceOut": 0.6,
+      "priceIn": 0.1,
+      "priceOut": 0.5,
       "modalities": [
         "text"
       ],
@@ -1626,6 +1626,26 @@
   ],
   "news": [
     {
+      "date": "2027-01-02",
+      "lab": "MiniMax",
+      "type": "price",
+      "title": "MiniMax M3.1 Flash price increase",
+      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
+      "model": "minimax-m3-1-flash",
+      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
+      "auto": true
+    },
+    {
+      "date": "2027-01-02",
+      "lab": "OpenAI",
+      "type": "price",
+      "title": "gpt-oss-120b price cut",
+      "summary": "Input $0.12 -> $0.1/1M (-16.7%); Output $0.6 -> $0.5/1M (-16.7%)",
+      "model": "gpt-oss-120b",
+      "url": "https://openrouter.ai/openai/gpt-oss-120b",
+      "auto": true
+    },
+    {
       "date": "2027-01-01",
       "lab": "OpenAI",
       "type": "price",
@@ -2003,26 +2023,6 @@
       "summary": "$0.042 in / $0.12 out per 1M tokens, 1.04858M context",
       "model": "mistral-5-nano",
       "url": "https://openrouter.ai/mistralai/mistral-5-nano",
-      "auto": true
-    },
-    {
-      "date": "2026-12-20",
-      "lab": "Amazon",
-      "type": "price",
-      "title": "Amazon Ergo price increase",
-      "summary": "Input $0.78 -> $1/1M (+28.2%); Output $2.34 -> $3/1M (+28.2%)",
-      "model": "amazon-ergo",
-      "url": "https://openrouter.ai/amazon/ergo-1.0",
-      "auto": true
-    },
-    {
-      "date": "2026-12-19",
-      "lab": "MiniMax",
-      "type": "price",
-      "title": "MiniMax M3.1 Flash price increase",
-      "summary": "Input $0.075 -> $0.15/1M (+100.0%); Output $0.3 -> $0.6/1M (+100.0%)",
-      "model": "minimax-m3-1-flash",
-      "url": "https://openrouter.ai/minimax/minimax-m3.1-flash",
       "auto": true
     }
   ],
