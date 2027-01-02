@@ -1,15 +1,17 @@
 {
- "updated": "2027-01-02T03:27:50Z",
+ "updated": "2027-01-02T12:11:32Z",
  "status": "ok",
  "problems": [],
- "warnings": [],
+ "warnings": [
+  "/errors/ollama-connection-refused-localhost/ slow (4198 ms)"
+ ],
  "home": {
   "code": 200,
-  "ms": 571
+  "ms": 629
  },
  "certDaysLeft": 74,
- "pagesChecked": 61,
- "sitemapUrls": 132,
+ "pagesChecked": 73,
+ "sitemapUrls": 133,
  "goLinks": {
   "/go/byword/": {
    "state": "ok",
@@ -388,6 +390,15 @@
    "homeMs": 571,
    "problems": 0,
    "pagesChecked": 61,
+   "goChecked": 0
+  },
+  {
+   "t": "2027-01-02T12:11:32Z",
+   "ok": true,
+   "homeCode": 200,
+   "homeMs": 629,
+   "problems": 0,
+   "pagesChecked": 73,
    "goChecked": 0
   }
  ]
